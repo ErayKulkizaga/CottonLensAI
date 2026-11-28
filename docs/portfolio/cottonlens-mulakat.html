@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CottonLensAI · Mülakat rehberi</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --paper: #101113;
+      --surface: #17191d;
+      --ink: #f5f6f6;
+      --muted: #b5bac4;
+      --line: #353b43;
+      --accent: #b4fb9f;
+      --blue: #a8c2ff;
+      font: 100%/1.65 system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); overflow-wrap: anywhere; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: .14em; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .shell { width: min(74rem, calc(100% - 3rem)); margin-inline: auto; }
+    .skip { position: absolute; left: 1rem; top: 1rem; z-index: 2; transform: translateY(-180%); }
+    .skip:focus { transform: none; background: var(--paper); padding: .5rem; }
+    header { border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 90% 0%, #25392d, transparent 58%); }
+    .brand { margin: 0; padding-block: 1.4rem; border-bottom: 1px solid var(--line); font-weight: 750; }
+    .hero { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 2rem; padding-block: clamp(2.4rem, 6vw, 5rem); }
+    h1, h2, h3 { line-height: 1.12; text-wrap: balance; margin: 0 0 .8rem; }
+    h1 { font-size: clamp(2.75rem, 6vw, 5.25rem); letter-spacing: -.065em; }
+    h2 { font-size: clamp(1.8rem, 3.5vw, 2.75rem); letter-spacing: -.04em; }
+    h3 { font-size: 1.25rem; letter-spacing: -.025em; }
+    p { margin: 0 0 .9rem; }
+    .muted, .source, figcaption { color: var(--muted); }
+    .source, figcaption { font-size: .9rem; }
+    .hero p { max-width: 46ch; }
+    .cta { display: inline-block; padding: .55rem .95rem; border-radius: .55rem; background: var(--accent); color: #132118; font-weight: 750; text-decoration: none; }
+    .panel, .lesson, details { background: var(--surface); border: 1px solid var(--line); border-radius: .8rem; }
+    .panel, .lesson { padding: clamp(1rem, 2.4vw, 1.5rem); margin: 0; }
+    .panel p:last-child, .lesson p:last-child, .answer p:last-child { margin-bottom: 0; }
+    .bars { margin: .65rem 0 .85rem; }
+    .bars div + div { margin-top: .65rem; }
+    .bars div { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .8rem; }
+    .bars dd { margin: 0; font-variant-numeric: tabular-nums; }
+    .bars div::after { content: ""; grid-column: 1 / -1; margin-top: .2rem; height: .45rem; border-radius: 1rem; background: linear-gradient(to right, var(--bar-color, var(--accent)) var(--width), var(--line) var(--width)); }
+    .bars div:first-child { --bar-color: var(--blue); }
+    .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
+    nav { position: sticky; top: 1rem; margin-top: 2.6rem; }
+    nav ul { list-style: none; padding: 0; margin: 0; }
+    nav a { display: block; padding: .35rem .55rem; color: var(--muted); text-decoration: none; border-radius: .4rem; }
+    nav a:hover { color: var(--accent); background: var(--surface); }
+    main { min-width: 0; }
+    section { padding-block: clamp(2.3rem, 5vw, 3.8rem); border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-block: 1rem; }
+    .stack { display: grid; gap: .6rem; margin-block: 1rem; }
+    ul, ol { margin-block: .5rem 1rem; padding-left: 1.4rem; }
+    li + li { margin-top: .3rem; }
+    blockquote { margin: .75rem 0; padding: .75rem 1rem; background: #1b2621; border-left: .2rem solid var(--accent); border-radius: 0 .55rem .55rem 0; }
+    details summary { padding: .75rem 1rem; cursor: pointer; font-weight: 650; }
+    details summary::marker { color: var(--accent); }
+    details[open] summary { border-bottom: 1px solid var(--line); }
+    .answer { padding: .9rem 1rem; }
+    .follow { color: var(--blue); }
+    code { background: #252a31; padding: .1em .25em; border-radius: .2em; font-size: .94em; }
+    .formula { font-size: clamp(1rem, 3vw, 1.2rem); color: var(--accent); font-variant-numeric: tabular-nums; }
+    .recipe { margin: .5rem 0 1rem; }
+    .recipe div { border-top: 1px solid var(--line); padding-block: .45rem; }
+    .recipe dt { color: var(--accent); font-weight: 700; }
+    .recipe dd { margin: .1rem 0 0; }
+    .term-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; margin: 0; }
+    .term-list div { border-bottom: 1px solid var(--line); padding-block: .65rem; }
+    .term-list dt { font-weight: 750; color: var(--accent); }
+    .term-list dd { margin: .08rem 0 0; }
+    footer { padding-block: 1.1rem; font-size: .9rem; }
+    @media (max-width: 54rem) {
+      .layout { display: block; }
+      nav { position: static; margin-top: 1rem; }
+      nav ul { display: flex; flex-wrap: wrap; gap: .1rem .35rem; }
+    }
+    @media (max-width: 39rem) {
+      .shell { width: calc(100% - 2rem); }
+      .hero, .grid, .term-list { grid-template-columns: 1fr; }
+      .hero { gap: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#icerik">İçeriğe geç</a>
+  <header>
+    <div class="shell">
+      <p class="brand">CottonLensAI</p>
+      <div class="hero">
+        <div>
+          <h1>Mülakat rehberi</h1>
+          <p class="muted">Pamuk rekoltesini ve makine öğrenmesini sıfırdan öğren. Ardından projeyi bir CEO’ya iki dakikada anlatmayı ve teknik takip sorularını yanıtlamayı prova et.</p>
+          <a class="cta" href="#basla">Çalışmaya başla</a>
+        </div>
+        <figure class="panel">
+          <h2 style="font-size:1.35rem">Teksas’ta hasat alanı hatası</h2>
+          <dl class="bars">
+            <div style="--width:76.3%"><dt>USDA</dt><dd>%11,44</dd></div>
+            <div style="--width:46.5%"><dt>CottonLensAI</dt><dd>%6,98</dd></div>
+          </dl>
+          <figcaption>2008–2025 · 70 rapor ayı-sezon karşılaştırması · Teksas modelin geliştirildiği eyalet. <a href="../prereg/T51_AREA_PRODUCTION_PREREG_20261116.md">T51 ön kaydı ve sonucu</a></figcaption>
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell layout">
+    <nav aria-label="Rehber bölümleri">
+      <ul>
+        <li><a href="#basla">Başlangıç</a></li>
+        <li><a href="#vaka">Proje vakası</a></li>
+        <li><a href="#ml">ML dersleri</a></li>
+        <li><a href="#modeller">Model eğitim kayıtları</a></li>
+        <li><a href="#istatistik">İstatistik ve kanıt</a></li>
+        <li><a href="#ceo">CEO soruları</a></li>
+        <li><a href="#teknik">Teknik sorular</a></li>
+        <li><a href="#prova">Mülakat provası</a></li>
+        <li><a href="#kaynaklar">Kaynaklar</a></li>
+        <li><a href="#sozluk">Terim sözlüğü</a></li>
+      </ul>
+    </nav>
+
+    <main id="icerik">
+      <section id="basla">
+        <h2>Nereden başlayacaksın?</h2>
+        <ol>
+          <li><strong>Birinci oturum · 45 dakika.</strong> Proje vakasını ve ML derslerini oku. Bir eğitim adımını ve hata ölçümünü kâğıtta hesapla.</li>
+          <li><strong>İkinci oturum · 60 dakika.</strong> Fiyat, risk ve tarım kayıtlarından birer model seç. Girdi, hedef, ayar, referans ve sonucu kendi cümlelerinle anlat.</li>
+          <li><strong>Üçüncü oturum · 45 dakika.</strong> Sekiz olası işaretle p-değerini elle hesapla. T51’in gerçek hesabı ve HAR’ın bootstrap aralıklarıyla karşılaştır.</li>
+          <li><strong>Son prova · 25 dakika.</strong> CEO ve teknik sorulara cevapları açmadan yanıt ver. Takıldığın terimleri sözlükten tekrar et.</li>
+        </ol>
+        <h3>30 saniyelik açılış</h3>
+        <blockquote>“CottonLensAI, ABD pamuk verileriyle yürüttüğüm bir tahmin araştırması. Önce kısa vadeli pamuk fiyatında basit bir referansı hedeflediğim ölçüde geçemedim. Sonra USDA’nın sezon içi tahminlerini inceledim. Teksas’ta hasat alanında belirgin bir iyileşme buldum. Toplam üretim ve piyasa değeri için aynı güçte kanıtım yok. Şu an araştırmanın çıktısını veri kontrolleriyle ve kayıt geçmişiyle yayımlayan bir rapor monitörü var.”</blockquote>
+        <details><summary>İki dakikalık proje anlatımını aç</summary><div class="answer">
+          <p>“İlk sorum, ABD pamuk vadelisinin bir ve beş işlem günü sonrasını geçmiş bilgilerden tahmin edip edemeyeceğimdi. ‘Son fiyat aynı kalır’ referansına karşı en iyi seçili hata kazancı %0,22 idi. Hedef %5’ti. Bu sonuç, fiyat aşamasından sonra daha açıklanabilir bir soruya geçmemi sağladı.”</p>
+          <p>“Sezon içinde Teksas’ta ne kadar alanın hasat edileceğine baktım. USDA’nın alan tahminini, o gün kamuya açık olan zayıf ürün payıyla düzelttik. Her test sezonunda önceki sezonlarla öğrenerek ilerledik. 2008–2025 karşılaştırmasında alan hatası %11,44’ten %6,98’e indi. Teksas modelin geliştirildiği yer. Üretimde alan ve verim hataları birbirini kısmen dengelediği için toplam üretim sonucu aynı ölçüde güçlü değildi.”</p>
+          <p>“Benim aldığım kararlardan biri [kendi kararın]. Bunun gerekçesi [risk veya ölçüm]. Bugün gösterebileceğim somut çıktı rapor monitörü. Raporu ve model sürümünü kayda alıyor, veri kontrolünden geçmeyen uygun çıktılarda USDA’ya dönüyor. 2026 ileri kilitlerinin puanını bekliyoruz. Kullanıcı değeri için de bir analistin gerçek rapor günü iş akışında neyin değiştiğini ölçmek isterim.”</p>
+        </div></details>
+      </section>
+
+      <section id="vaka">
+        <h2>Pamuk vakası</h2>
+        <p>USDA, ABD Tarım Bakanlığıdır. İstatistik birimi NASS, <em>Crop Production</em> raporunda sezonun alan, verim ve üretim tahminlerini yayımlar. <em>Crop Progress</em> ise ürün durumunu izler. Bir raporun tahmini, sonraki raporda yeni bilgiyle değişebilir. Bu değişime <strong>revizyon</strong> denir. <a href="https://www.nass.usda.gov/publications/reports-by-date">NASS rapor takvimi</a></p>
+        <div class="grid">
+          <article class="lesson">
+            <h3>Alan, verim, üretim</h3>
+            <p>Bin akre ekildiğini, 800 akrenin hasat edildiğini düşün. Hasat edilmeyen pay %20. Hasat edilen akre başına 600 libre pamuk alınırsa toplam 480.000 libre elde edilir.</p>
+            <p class="formula">800 akre × 600 libre/akre ÷ 480 libre/balya = 1.000 balya</p>
+            <p class="source">Öğretim örneği. Resmî birimler için <a href="https://www.nass.usda.gov/Quick_Stats/Ag_Overview/stateOverview.php?state=Texas&amp;year=2025">NASS Teksas tablosu</a>.</p>
+          </article>
+          <article class="lesson">
+            <h3>İki aşama, farklı hedefler</h3>
+            <p><strong>Fiyat araştırması:</strong> ICE pamuk vadelisinde 1 ve 5 işlem günü sonrası. Basit referans son gözlenen fiyat. Ana özette en iyi seçili MAE kazancı %0,22, kabul hedefi %5.</p>
+            <p><strong>Rekolte araştırması:</strong> sezon bitmeden nihai üretimi veya hasat alanını tahmin et. Aynı ayın USDA tahmini temel referans. Sonraki USDA revizyonunun yönü ayrı bir hedef. <a href="../../README.md">Proje özeti</a></p>
+          </article>
+        </div>
+        <h3>Bir tahmin baştan sona</h3>
+        <ol>
+          <li>Kasım 2026 USDA Teksas hasat alanı tahmini <strong>3.900.000 akre</strong>. Rapor kesiminde kullanılabilen zayıf ve çok zayıf ürün payı <strong>%52</strong>.</li>
+          <li>Önceki sezonlardan öğrenilen Kasım katsayılarıyla USDA alanına çarpımsal düzeltme uygula. Yaklaşık hesap <code>3.900.000 × exp(0,08514 − 0,50961 × 0,52)</code>. Sonuç <strong>3.258.029 akre</strong>.</li>
+          <li>Tahmini 16 Kasım’da kayda al. Mayıs 2027’de beklenen NASS nihai tahminiyle hem modelin hem USDA’nın hatasını ölç. CAL1 yöntemiyle aynı nokta için %80 aralığı <strong>2,62–4,06 milyon akre</strong>. USDA’nın 3,90 milyonu da bu aralıkta. <a href="../FORWARD_LOCK_2026.md">2026 tahmin kilidi</a></li>
+        </ol>
+        <h3>Hangi sonuç hangi iddiayı taşır?</h3>
+        <div class="grid">
+          <article class="lesson"><h3>Teksas hasat alanı</h3><p>%11,44 → %6,98. Yaklaşık 4,46 yüzde puanı ve %39 göreli hata azalması. Bu ilk T51 hesabında hata tahmine bölündü (p ≈ 0,00045). Nihai alana bölünen standart MAPE ile USDA %14,55, CottonLensAI %8,03 (T51 ek-1, p = 0,0003). Teksas keşif eyaleti. Oklahoma ve Kansas Eylül–Aralık testi, eksik sıfır kategorileri düzeltildiğinde eşiği geçti (p = 0,045). 2026 OK/KS kilitleri ileri doğrulama sağlayacak. <a href="../CROP_NOWCAST_TRIALS.md">T49 ve T51 kayıtları</a></p></article>
+          <article class="lesson"><h3>Toplam üretim</h3><p>Eski kör dönemlerde, eşitlikler hariç, 23 sezonda 88/128 karşılaştırma (p = 0,007). Dönemleri birleştirme kararı sonuçtan sonra alındı. Güncel dönem odaklı üretim testleri ön kayıt eşiğini geçmedi (p ≈ 0,12–0,19). <a href="../paper/WORKING_PAPER.md">Çalışma makalesi</a></p></article>
+          <article class="lesson"><h3>Sonraki USDA revizyonu</h3><p>“Son revizyonla aynı yön” kuralı eski kör pamuk döneminde %67 (p = 0,012), 2012 sonrasında %43. Burada ölçülen yön USDA’nın sonraki revizyonuna ait. <a href="../prereg/T50_REVISION_DIRECTION_PREREG_20261116.md">T50</a></p></article>
+          <article class="lesson"><h3>Piyasa değeri</h3><p>Rapor gününde daha büyük fiyat hareketi gözlenmesi, yönü önceden bilmek için yeterli kanıt sağlamıyor. T52 ve T55 piyasa denemeleri kabul ölçütlerini karşılamadı. <a href="../CROP_NOWCAST_TRIALS.md">Deney kaydı</a></p></article>
+        </div>
+      </section>
+
+      <section id="ml">
+        <h2>Sıfırdan makine öğrenmesi</h2>
+        <p>Bir veri satırından başla. Önce modelin hangi cevabı öğrenmeye çalıştığını belirle, sonra eğitimi ve testi takip et.</p>
+        <div class="stack">
+          <article class="lesson">
+            <h3>1. Model ne öğrenir?</h3>
+            <p>Hayalî bir tablo düşün. Birinci satırda zayıf ürün payı %20, USDA alanı 100 akre ve nihai alan 95 akre. İkinci satırda sırasıyla %50, 100 ve 80. Tahmin gününde ilk iki sütunu biliyoruz. Son sütun aylar sonra geliyor. Geçmiş sezonların bu tamamlanmış satırlarından, yeni sezonda o son sütunu kestirmeyi öğreniyoruz.</p>
+            <p>Bir <strong>gözlem</strong>, örneğin Teksas’ın bir sezonundaki Kasım raporudur. <strong>Özellik</strong> modele verilen bilgidir. Burada tek açıklayıcı özellik zayıf ve çok zayıf ürün payı. <strong>Etiket</strong>, daha sonra öğrenilen doğru cevaptan türetilir. Burada <code>log(nihai alan / USDA alanı)</code>. Modelin öğrendiği <code>a</code> ve <code>b</code> katsayıları, girdiyi tahmine bağlar.</p>
+            <p>Bu bir <strong>denetimli regresyon</strong> problemi. Geçmiş örneklerde etiket var ve çıktı sayısal. “Sonraki rapor yukarı mı aşağı mı?” sorusu ise <strong>sınıflandırma</strong>. Fiyatın seviyesi, fiyatın yönü, fiyatın oynaklığı ve alanın büyüklüğü farklı hedeflerdir.</p>
+            <p><strong>Log neden var?</strong> <code>log(nihai / USDA)</code> sıfırsa oran 1. Tahmin −0,18 ise <code>exp(−0,18) ≈ 0,835</code>; USDA sayısının yaklaşık %83,5’ini alırsın. Doğrusal regresyon, log oranının ürün payıyla ilişkisine bir doğru uydurur. Bu çalışmada en küçük kareler yöntemi kare hataları küçültür. <a href="../FORWARD_LOCK_2026.md">Model tanımı</a></p>
+          </article>
+          <article class="lesson">
+            <h3>2. Bir eğitim adımını elle hesapla</h3>
+            <p>En küçük sayısal örnekte model <code>tahmin = w × x</code>. Tek eğitim satırı <code>x = 2</code>, gerçek <code>y = 6</code>. Başlangıç ağırlığı <code>w = 1</code> iken tahmin 2. Kare kayıp <code>(2 − 6)² = 16</code>. Eğitim, bu kaybı azaltacak bir ağırlık bulma işidir.</p>
+            <p><strong>Gradyan</strong>, ağırlığı küçük miktarda oynattığımızda kaybın nasıl değişeceğini söyler. Burada <code>L(w) = (2w − 6)²</code> ve eğim <code>4 × (2w − 6) = −16</code>. Negatif eğim, ağırlığı biraz artırmanın kaybı düşüreceğini söyler. <strong>Learning rate</strong>, adım büyüklüğünü ayarlar. <code>0,1</code> ile yeni ağırlık <code>1 − 0,1 × (−16) = 2,6</code>. Yeni tahmin 5,2 ve kayıp 0,64.</p>
+            <p>Adım <code>0,5</code> olsaydı ağırlık 9’a sıçrar, kayıp 144 olurdu. Küçük adım eğitimi yavaşlatabilir. <strong>Adam</strong>, ağlarda gradyanların hareketli özetlerini kullanarak ağırlık başına güncellemeyi uyarlayan optimizasyon algoritmasıdır. Bu örnek basit gradyan inişiyle çözüldü. Teksas’ın OLS hesabı doğrudan doğrusal cebirle çözülür. <a href="https://keras.io/api/optimizers/adam/">Keras · Adam</a></p>
+            <details><summary>Kendin hesapla · Aynı başlangıçta learning rate 0,01 olursa?</summary><div class="answer">Yeni ağırlık 1,16, tahmin 2,32 ve kare kayıp 13,5424. Adım 0,1’e göre daha küçük bir değişiklik.</div></details>
+          </article>
+          <article class="lesson">
+            <h3>3. Ağırlık, eğitim turu ve erken durdurma</h3>
+            <p><strong>Parametre</strong> modelin öğrendiği ağırlık gibi bir değerdir. <strong>Hiperparametre</strong> eğitim tarifinin ayarıdır. Örneğin 640 satır, 64’lük <strong>batch</strong> ile bölünürse bir <strong>epoch</strong> içinde 10 ağırlık güncellemesi yapılır. Epoch, eğitim satırlarının üzerinden bir tam geçiştir. Ağaç boosting’inde tur, modele ağaç ekleme adımıdır.</p>
+            <p><strong>Early stopping</strong> için eğitim dışındaki doğrulama kaybını izle. Örnek kayıplar <code>0,90 → 0,80 → 0,82 → 0,83</code>. <code>patience = 2</code> ve gereken iyileşme sıfırken dördüncü turda durursun. <code>restore_best_weights</code> açıksa ikinci turdaki ağırlıklarla tahmin edersin. Test seti o ana kadar kapalı kalır. <a href="https://keras.io/api/callbacks/early_stopping/">Keras · EarlyStopping</a></p>
+            <p><strong>Dropout</strong> eğitim sırasında bazı ara aktivasyonları rastgele devre dışı bırakır. <strong>Weight decay</strong> büyük ağırlıkları sınırlamaya yardım eder. <strong>Seed</strong>, başlangıç ve karıştırma gibi rastgele seçimleri denetler. Birden çok seed ile eğitim, kurulumun rastgele başlangıca duyarlılığını gösterir. Farklı sezonlara genellemek için dış test gerekir.</p>
+          </article>
+          <article class="lesson">
+            <h3>4. Eğitmek, ayarlamak, sınamak</h3>
+            <p><strong>Eğitim</strong> katsayıları öğrenir. <strong>Doğrulama</strong> model seçimine ve hiperparametre ayarına yarar. Örneğin XGBoost’ta ağaç derinliği önceden seçilen bir ayardır. <strong>Test</strong>, seçimden sonra performansı ölçer. Teste tekrar tekrar bakarak modeli değiştirirsen test de model seçiminde kullanılmış olur.</p>
+            <p><strong>Aşırı öğrenme</strong>, modelin geçmişin rastlantısal ayrıntılarını da öğrenmesi. Eğitim hatası düşerken görülmemiş yıllarda hata büyüyebilir. <strong>Düzenlileştirme</strong> karmaşıklığı sınırlamak için kullanılır. Ridge büyük katsayıları cezalandırır. Derinlik sınırı ağaçları, erken durdurma eğitim süresini sınırlar.</p>
+          </article>
+          <article class="lesson">
+            <h3>5. Zaman sızıntısı ve yürüyen test</h3>
+            <p>2023 Ekim tahminini canlandırıyorsan yalnızca o tarihe kadar yayımlanmış veri sürümlerini ve o tarihte sonucu bilinen geçmiş sezonları kullan. Daha sonra düzeltilen bir tablo, üzerinde 2023 yazsa bile o gün elde bulunmamış olabilir.</p>
+            <p>Öğretim örneği: önce 2010–2020 ile öğren, 2021’i tahmin et. 2021 etiketi yayımlandıktan sonra 2010–2021 ile öğrenip 2022’yi tahmin et. Buna <strong>rolling origin</strong> denir. Fiyatın T+5 etiketi için beşinci işlem gününün gerçekleşmesini bekle. Bölme sınırını aşan etiketleri eğitimden çıkarma işlemine <strong>purge</strong> denir.</p>
+            <p>Veriyi ölçekliyorsan ortalama ve standart sapmayı her eğitim parçasından öğren. Doğrulama ve testte bu değerleri uygula. <a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn · Veri sızıntısı</a> · <a href="https://otexts.com/fpp3/tscv.html">OTexts · Zaman serisi doğrulaması</a></p>
+          </article>
+          <article class="lesson">
+            <h3>6. Hata, referans ve yüzde</h3>
+            <p><strong>Hedefi dönüştürmek.</strong> Bugünkü fiyat 80, ilerideki fiyat 84 olsun. Fiyat farkı 4, basit getiri %5, log getiri <code>log(84/80) ≈ 0,0488</code>. Model log getiri tahmin ediyorsa fiyatı <code>80 × exp(tahmin)</code> ile geri bulursun. Ölçekli log getiri kullanıldığında tarifteki ölçeklemeyi önce geri alırsın.</p>
+            <p>Gerçekler 100 ve 120, tahminler 90 ve 125 olsun. Mutlak hatalar 10 ve 5, <strong>MAE</strong> = 7,5. Klasik <strong>MAPE</strong> her hatayı gerçekleşene böler: <code>(10/100 + 5/120) / 2 × 100 ≈ %7,08</code>. Sıfıra yakın gerçekleşenler MAPE’yi bozabilir.</p>
+            <p>T51’in hata tanımı <code>100 × ortalama(|nihai − tahmin| / tahmin)</code>. Bu örnekte yaklaşık %7,56. T51 rakamını verirken paydayı “tahmin” diye belirt. %11,44’ten %6,98’e düşüş <strong>4,46 yüzde puanı</strong>. İlk hataya bölünce <strong>yaklaşık %39 göreli azalma</strong> çıkar.</p>
+            <p>Bir modeli, aynı tarih, hedef ve ufukta güçlü bir <strong>benchmark</strong> ile kıyasla. Fiyat için son gözlenen fiyat, alan için USDA’nın aynı raporu. Yön doğruluğu, fiyat hatası ve işlem kârlılığı farklı sorulara yanıt verir. <a href="https://otexts.com/fpp3/accuracy.html">OTexts · Tahmin hatası</a> · <a href="../prereg/T51_AREA_PRODUCTION_PREREG_20261116.md">T51 metriği</a></p>
+          </article>
+          <article class="lesson">
+            <h3>7. Tahmin aralığını okuma</h3>
+            <p><strong>p-değeri</strong>, sıfır hipotezi ve test varsayımları altında gözlenen kadar veya daha uç bir sonuç çıkma olasılığıdır. Modelin doğru olma olasılığını vermez. T51’de aynı sezondaki ayların bağlantısını korumak için karşılaştırmalar sezon bloklarıyla ele alındı. Çok sayıda deneyde şans eseri iyi görünen sonuç bulma olasılığı artar.</p>
+            <p><strong>Tahmin aralığı</strong>, gelecekteki tek bir sonucun düşebileceği aralığı verir. Benzer koşullarda iyi kalibre edilmiş bir %80 prosedürü uzun vadede yaklaşık 100 tahminden 80’ini kapsar. <strong>Güven aralığı</strong> ise örneğin ortalama hata farkı gibi bir niceliğin tahminindeki belirsizliği ifade eder.</p>
+            <p>CAL1’de 2011–2025’in 58 tarihsel tahmini, her tarihte yalnızca önceki sezonların hatalarıyla canlandırıldı. Eski yöntem %80/%95 aralıklarında %52/%79 kapsadı. Genişletilmiş yöntem %83/%93’e ulaştı ve önceden yazılan kapsama kuralını karşıladı. 58 tahmin 15 sezondan geliyor. Genişlik ve kapsama birlikte değerlendirilmeli. <a href="../prereg/CAL1_INTERVAL_CALIBRATION_PREREG_20261117.md">CAL1 protokolü</a></p>
+          </article>
+          <article class="lesson">
+            <h3>8. Model ailelerinin farkı</h3>
+            <p><strong>Doğrusal regresyon / Ridge:</strong> özellikleri ağırlıklarla toplar; Ridge büyük ağırlıkları cezalandırır. <strong>XGBoost:</strong> sırayla eklenen karar ağaçlarıyla önceki tahminlerin hatasını azaltmaya çalışır, doğrusal olmayan ilişkileri yakalayabilir. <strong>LSTM:</strong> sıralı girdilerde bilgiyi kapılı bir bellekle taşır. <strong>CNN:</strong> ortak filtreleri yerel desenleri bulmak için kullanır; rekolte araştırmasında uydu bantlarının zaman ve histogram gösterimiyle denendi.</p>
+            <p>Bir modeli özelliği ve gözlenen sonucu üzerinden savun. Teksas alanı düzeltmesini az parametreli olması ve sonucu adım adım açıklayabilmen nedeniyle anlat. Derin öğrenme fiyat ve uydu kollarında araştırıldı. Bugünkü alan düzeltmesinin kendisi doğrusal regresyondur. <a href="../research_package/09_INTERVIEW_QA_TR.md">Model denemelerinin ayrıntıları</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="modeller">
+        <h2>Model eğitim kayıtları</h2>
+        <p>Model ailesi algoritmanın türü, tarif belirli bir deneyin ayarları, <em>fit</em> ise o tarifin belirli bir veri parçasına uygulanmasıdır. Aynı tarif, sekiz dış yıl ve üç seed için birçok fit üretir. Aşağıda model ailelerini kayda geçmiş ana tarifleriyle inceleyebilirsin. Tekil ayarlar ve tam özellik listeleri tarif CSV’sinde. <a href="../research_package/04_MODEL_FAMILIES_AND_HYPERPARAMETERS.md">Model envanteri</a> · <a href="../research_package/data/codex_fit_recipes.csv">Fiyat ve risk tarifleri</a> · <a href="../research_package/data/claude_phase_trials.csv">Rekolte denemeleri</a></p>
+
+        <h3>Fiyat · Hangi bilgilerle tahmin ettik?</h3>
+        <div class="panel">
+          <p>Yaygın 24’lü pakette fiyat getirileri ve momentum, geçmiş hareketten türetilen özelliklerdir. SMA hareketli ortalama, volatilite getirilerin oynaklığı, z-skoru ise bir değerin yakın geçmiş ortalamasından kaç standart sapma uzaklıkta olduğunu gösterir.</p>
+          <dl class="recipe">
+            <div><dt>Pamuk · 14 özellik</dt><dd>Log getiriler 1/5/10/20 seans. Basit momentum 5/20. SMA oranları 5/20 ve 20/50. Volatilite 5/20. Gün içi fiyat aralığı. Hacim değişimi ve 20 günlük hacim z-skoru. 20/60 volatilite oranı.</dd></div>
+            <div><dt>Dolar ve petrol · 8 özellik</dt><dd>DXY ve WTI için 1/5/20 seans getirileri. Pamuğun DXY ve WTI ile ayrı ayrı 60 seanslık korelasyonu.</dd></div>
+            <div><dt>Takvim · 2 özellik</dt><dd>Ayın sinüs ve kosinüs bileşenleri. Aralık ve Ocak’ın takvimde komşu olduğunu korur.</dd></div>
+            <div><dt>Ablasyonlar ve dış kaynaklar</dt><dd>24 temel, 14 hacimsiz pamuk odaklı, 39 genişletilmiş OHLCV ve 64 tazelik bilgisi eklenmiş özellik karşılaştırıldı. Ayrı kollar WASDE arz-kullanım, NASS ürün durumu, FAS ihracat, CFTC pozisyon, döviz, hava, diğer ürün fiyatları, AMS fiyat ve on-call verisini denedi. Veri yaşını ve eksikliğini gören kontrolle gerçek sayıları gören kol karşılaştırıldı. L1 ilk uygun işlem seansı, L2 ve L6 sırasıyla 1 ve 5 ek seans gecikme. Bu kaynak taramalarında hiçbir kol fiyat kabul koşulunu geçmedi.</dd></div>
+          </dl>
+          <p class="source"><a href="../../ml/src/cottonlens_ml/config.py">24 özelliğin kod adları</a> · <a href="../../ml/src/cottonlens_ml/features.py">Hesaplar</a> · <a href="../research_package/data/feature_catalog.csv">Özellik ve profil listesi</a> · <a href="../research_package/03_PHASE1_PRICE_AND_RISK.md">Kaynak taramalarının sonuçları</a></p>
+        </div>
+        <p>Fiyat kolları T+1 ve T+5’te son fiyatı referans aldı. Dış yıllardaki kabul koşulları aynı anda sağlanmalıydı. Fiyat MAE’sinde en az %5 iyileşme, yön doğruluğunda sırasıyla %53 ve %55, tam yıl tasarımında 6/8 yıl kazanımı. Dört bloklu eski tasarımda 3/4 gerekiyordu.</p>
+        <div class="stack">
+          <details><summary>XGBoost · Ağaç tarifini, erken durdurmayı ve sonucu aç</summary><div class="answer">
+            <p>Her yeni ağaç modelin hata yönüne göre bir düzeltme öğrenir. <code>max_depth</code> ağacın karar zincirinin derinliği. <code>min_child_weight</code> bir bölünmenin alt dalında gereken asgari ikinci türev ağırlığıdır. Daha yüksek değerler zayıf alt dalları kısıtlar. <code>alpha</code>/<code>lambda</code> yaprak skorlarına L1/L2 cezası. <code>subsample</code> satır, <code>colsample_bytree</code> özellik örnekleme payı. <code>eta</code>, yeni ağacın düzeltmesinin ne kadarının ekleneceğini belirler.</p>
+            <dl class="recipe">
+              <div><dt>Round A · Arama alanı</dt><dd>24 temel özellik, iki ufuk, ufuk başına 128 aday. <code>max_depth 1–8</code>, <code>eta 0,005–0,15</code>, <code>min_child_weight 1–100</code>, <code>alpha 0 veya 10⁻⁶–10</code>, <code>lambda 0,001–100</code>, satır ve sütun oranı 0,60–1,00. Kare ve mutlak kayıp, ölçekli log getiri ve fiyat farkı. Ölçeksiz log getiri de tanı kollarında vardı.</dd></div>
+              <div><dt>Erken durdurma · Round A ve tam yıl</dt><dd>Ortak araştırma kodunda ayar verilmezse en çok 4.000 ağaç turu, patience 150. Düzeltilmiş araştırma kolunda doğrulama fiyat-MAE’si izlenir. İç doğrulamadan seçilen tur sayısıyla yeniden eğitim yapılır. İlk uygulama sürümünde erken durdurma RMSE’ye bakıyordu, sonraki sürümde düzeltildi. Round A’da en iyi beş aday 17/42/101 seed’leriyle değerlendirildi. Tam yıl sabit tarifte derinlik 2, eta 0,03, çocuk ağırlığı 20, alpha 0, lambda 1, en çok 600 tur ve patience 50. Kaynak taramalarında aynı sığ ağaç ayarlarıyla bilgi değişimini ölçen kollar vardı.</dd></div>
+              <div><dt>Ne elde edildi?</dt><dd>Round A dış T+1 −%0,61 ve T+5 −%0,53 MAE kazancı. Özellik ablasyonunda geniş + tazelik T+5 +%0,76, %57,5 yön, 5/8 yıl, güven aralığı sıfırı içeriyor. Aynı kontratta Ridge’e göre +%7,44, fakat Naive’a göre −%0,49. Mutlak kayıpla eğitilen kol kare kayıplı kolu geçti, ikisi de Naive’ın gerisinde kaldı.</dd></div>
+            </dl>
+            <p class="source"><a href="../../ml/src/cottonlens_ml/research/search.py">Arama kodu</a> · <a href="../../ml/src/cottonlens_ml/research/models.py">Eğitim kodu</a> · <a href="../../ml/src/cottonlens_ml/research/full_year.py">Tam yıl tarifi</a> · <a href="https://xgboost.readthedocs.io/en/stable/parameter.html">XGBoost parametreleri</a></p>
+          </div></details>
+          <details><summary>CatBoost · Alternatif ağaç modeli</summary><div class="answer"><p>Round A, aynı 24 özellik ve ufuklarla GPU CatBoost’u XGBoost’a karşı denedi. Ufuk başına 128 aday. Derinlik 4–8, learning rate 0,01–0,15 ve yaprak L2 cezası 1–100. Araştırma motorunda 4.000 üst tur ve doğrulamalı seçimde 150 tur patience. Mutlak hata veya RMSE eğitim kaybı, özel fiyat metriğiyle doğrulama. Round A T+1 −%0,46 ve T+5 −%1,17. Özellik ablasyonunda en iyi T+5 yaklaşık +%0,10. İki ayrı sentetik sicil kaydında derinlik 6, L2 1, learning rate 0,1. <a href="../research_package/04_MODEL_FAMILIES_AND_HYPERPARAMETERS.md">CatBoost kayıtları</a></p></div></details>
+          <details><summary>Ridge ve ElasticNet · Düzenlileştirilmiş doğrusal fiyat modelleri</summary><div class="answer"><p><strong>Ridge</strong>, kare hataya katsayıların kareleri için ceza ekler. <code>alpha</code> ceza şiddeti. Çoğu kaynak deneyinde <code>alpha = 1</code>, tek satırlı pencere ve 21 gözlemde refit. Sicilde 0,1/1/10, Round A’da 10⁻⁵–100 aday aralığı. 24 temel özellik ve deney başına ek kaynak. En iyi seçili temel veri pilotu +%0,22, ham −%6,64. Seçili tahmin <code>Naive + w × (ham − Naive)</code>. İç dönemlerde <code>w ∈ {0; 0,25; 0,5; 0,75; 1}</code> seçildi. Round A T+1/T+5 −%2,14/−%6,34.</p><p><strong>ElasticNet</strong>, mutlak katsayı cezasını (L1) kare katsayı cezasıyla (L2) karıştırır. Tam yıl tarifinde alpha 0,001/0,01, L1 oranı 0,5. Round A’da alpha 10⁻⁵–100, L1 oranı 0,05–0,95 ve ufuk başına 24 aday. 24 temel özellik. Dış kazanç −%0,82/−%3,58. Bu tariflerde ağ tipi epoch, learning rate ve doğrulama tabanlı early stopping yok. ElasticNet çözücüsünün yakınsaması ayrı bir kavram. <a href="../research_package/04_MODEL_FAMILIES_AND_HYPERPARAMETERS.md">Doğrusal tarifler</a></p></div></details>
+          <details><summary>LSTM v1/v2 · Fiyat sırasıyla ne denedik?</summary><div class="answer"><p>Bir girdi, son 60 tutulan gözlemin 24 özellikten oluşan tablosu. LSTM’nin kapıları hangi geçmiş bilginin taşınacağını öğrenir. V1 ağı 32/64 LSTM birimi, dış dropout 0,10/0,20, Dense(32, ReLU), iki doğrusal çıktı. Çıktılar T+1 ve T+5 için standartlaştırılmış log getiriler. Girdi ve hedef ölçekleyicileri eğitimde ayrı öğrenildi.</p><p>Adam learning rate 0,001, batch 64, maksimum 100 epoch, MAE, seed 42, <code>val_loss</code> patience 10, en iyi ağırlığı geri yükleme. Dört genişlik/dropout adayı. Son doğrulama bölmesinde seçilen 32/0,20 adayının epoch 1 eğitim/doğrulama kaybı 0,731/0,922. Epoch 11’de 0,636/0,979. Eğitim iyileşirken doğrulama kötüleşiyor. Diğer dış katlarda en iyi epoch farklı. V1 dış fiyat MAE kazancı −%1,09/−%0,01. Düzeltilmiş V2’de Naive kaldı, LSTM epoch seçimi ölçekli hedef doğrulama MAE’sini izlemeye devam etti. Daha eski +%2,76 iddiası farklı pencereler kullandığı için geçersiz. <a href="../research_package/03_PHASE1_PRICE_AND_RISK.md">V1/V2 ve denetim kaydı</a></p></div></details>
+          <details><summary>MLP ve TCN · Hangi denemeler gerçekten çalıştırıldı?</summary><div class="answer"><p>MLP girdileri yoğun katmanlarla işler. TCN zaman ekseninde evrişim kullanır. Fiyat sicilinde her biri için bir sentetik bilinen-sinyal kontrolü var. Ortak kurulum 24 özellik, T+1, genişlik 32, learning rate 0,003, batch 64, dropout 0. MLP pencere 1, TCN ve sentetik LSTM pencere 20. Kodda bu kontroller sabit 40 eğitim turuyla çağrılıyor. TCN’nin −%23,6 kontrol sonucu, eski <code>passed</code> etiketine rağmen başarısız. Aile başına 48 adaylık piyasa sıralı model turu tasarlandı ve çalıştırılmadı. <a href="../../ml/src/cottonlens_ml/research/diagnostics.py">Sentetik kontrol kodu</a> · <a href="../research_package/03_PHASE1_PRICE_AND_RISK.md">Araştırma kaydı</a></p></div></details>
+          <details><summary>Kantil regresyon · Ortalama yerine medyan</summary><div class="answer"><p>T+1 fiyat farkının koşullu medyanını tahmin etmeyi denedik. Beş girdi 1/5/20 günlük getiri, 20 günlük oynaklık ve fiyat z-skoru. <code>q = 0,5</code>, alpha 0,01, sabit terim, <code>highs</code> çözücüsü, tek thread, 120 saniye limit, 21 gözlemde refit. MAE ile uyumlu medyanı öğrenir. Learning rate ve epoch uygulanmaz. Sonuç −%0,083, 0/8 yıl. <a href="../research_package/data/codex_fit_recipes.csv">price-only-median-t1-v1</a></p></div></details>
+          <details><summary>Naive, drift ve ARIMA · Sadece fiyat geçmişiyle ne oldu?</summary><div class="answer"><p>Naive son fiyatı taşır. Drift geçmiş ortalama günlük log getiriyi ileri ekler. ARIMA’da üç sayı sırasıyla önceki farkların sayısı, fark alma sayısı ve geçmiş yeniliklerin sayısıdır. Tek log fiyat serisinde önceden seçilmiş ARIMA(1,1,0) ve (0,1,1), 100 optimizer iterasyon sınırı, 21 gözlemde refit. Ağ tipi early stopping yok. Geçmişte seçilen Naive/drift/ARIMA stratejisi T+1/T+5’te −%0,287/−%0,088, her ufukta 1/8 yıl. <a href="../archive/RESEARCH_STATUS_20261003.md">İstatistiksel pilot</a></p></div></details>
+        </div>
+
+        <h3>Risk · Yön yerine oynaklık</h3>
+        <p>Ertesi günün log getirisi −0,02 ise kare getiri 0,0004. +0,02 de aynı oynaklık etiketini verir. Bu bir günün varyans vekilidir. <strong>QLIKE</strong> puanı burada <code>log(tahmin) + gerçekleşen / tahmin</code>, tahmin pozitif olmalı ve düşük puan tercih edilir. Negatif de olabildiği için kazanç QLIKE birimiyle raporlanır. <a href="../../ml/src/cottonlens_ml/research/volatility.py">Risk metrik kodu</a></p>
+        <div class="stack">
+          <details><summary>EWMA ve GARCH · İki risk referansı</summary><div class="answer"><p><strong>EWMA</strong> eski varyans tahminine %94, yeni kare getiriye %6 ağırlık verir (<code>λ = 0,94</code>). Bu referansın sabit ayarıdır. Ayrı EWMA ölçek deneyi, referansı çarpanla düzeltmeyi denedi ve iyileşme bulmadı.</p><p><strong>GARCH(1,1)</strong>, yeni varyansı sabit terim, son kare getiri ve önceki varyansla kurar. Doğrudan getiri serisiyle, sıfır ortalama, Student-t hatalar ve <code>rescale=False</code>. 707 tam yıl fiti. İstatistiksel optimizer katsayıları öğrenir. Ağ tipi learning rate ve early stopping ayarı yok. EWMA’yı geçmedi. <a href="../../ml/src/cottonlens_ml/research/volatility.py">GARCH ve EWMA uygulaması</a></p></div></details>
+          <details><summary>HAR · Tarihsel başarı hangi kolda geldi?</summary><div class="answer"><p>HAR, 1/5/22 seanslık gerçekleşmiş varyans bilgilerini birlikte kullanır. Klasik ve log-HAR denendi. EWMA’ya göreli tasarım, üç HAR özetini EWMA seviyesine göre ifade eder. İkincil <em>own-level</em> koluna dördüncü girdi <code>log(pamuk EWMA)</code>, birincil DXY koluna bunun yerine doların beş günlük risk durumu girer. Sabit terimle ikisi de beş parametre. QLIKE ve BFGS sayısal optimizasyonu, geçmiş 3×63 iç doğrulama, 21 gözlemde refit. Ağ tipi learning rate ve early stopping kullanılmadı.</p><p>Birincil DXY kolu belirsiz. Ön kayıtlı ikincil own-level kolu tarihselde <strong>+0,01770 QLIKE</strong> ve 7/8 pozitif yıl. İki blok bootstrap aralığı pozitif. En kötü EWMA hatalarının üst %1’i çıkarılınca +0,0007. Toplam katkının %95,9’u bu 21 büyük hatadan geliyor. Yakın dönem denetimi belirsiz, ileri test iki yayın sonrası durdu ve ileri QLIKE puanı oluşmadı. <a href="../archive/price-phase/CT_LEVEL_DXY_CONTROL_20261030.md">Kilitli HAR tarifi ve sonucu</a></p></div></details>
+        </div>
+
+        <h3>Rekolte · İklim, uydu ve USDA raporları</h3>
+        <p>Uydu modelleri tarlaların görünümünden, rapor düzeltmeleri ise USDA’nın o anki bilgisine eklenen sinyallerden yararlanır. Test hedefi değiştikçe aynı ürünün alanı, balyası ve revizyonu için farklı sonuç görürsün.</p>
+        <div class="stack">
+          <details><summary>Eyalet RidgeCV · Hava ve uyduyla ilk denemeler</summary><div class="answer"><p>T01–T04, ilçe hava z-skorları, hava anomalileri ve MODIS NDVI’yı ayrı ve birleşik biçimlerde denedi. Eyalet girdilerini toplarken önceki yılın ekili alanı ağırlık oldu. Eyalet sürücüsünde log aralıklı 40 alpha (1–100.000). İlçe ve geliştirme RidgeCV tariflerinde 0,1–10.000 arası 30 değer. Önceki yıllar, standartlaştırma, akre başına üretim sapması ve bilinen ekili alanla balyaya dönüş. Erken durdurma ve learning rate uygulanmaz. En iyi T01 Ekim Teksas/ABD hatası %16,1/%11,8, USDA’nın gerisinde. <a href="../../research/crop_nowcast/state_model.py">Eyalet modeli</a> · <a href="../CROP_NOWCAST_TRIALS.md">T01–T04</a></p></div></details>
+          <details><summary>Histogram Gradient Boosting · İlçe NDVI anomalisi</summary><div class="answer"><p>NDVI, bitki örtüsü göstergesidir. İlçenin o yılki maksimum, son, ortalama, sezon birikimi ve p90 özetini kendi geçmişiyle kıyasladık. Kod adları <code>n_max</code>, <code>n_last</code>, <code>n_mean</code>, <code>n_int</code>, <code>n_p90max</code>. Hava, Landsat ve FSA alanı ayrıca varyantlarda denendi. Hedef <code>log(ekilen akre başına üretim / geçmiş ilçe ortalaması)</code>. İlçeler, önceki yıl ekim ağırlıkları ve o gün bilinen alanla eyalete toplanır.</p><p>Learning rate 0,04, en çok 300 tur (geliştirme sürümünde 250), maksimum 15 yaprak, yaprak başına en az 30 örnek, L2 2, seed 0. Çağrı ayrı zaman sıralı erken durdurma verisi veya özel patience vermiyor. 300 bir üst sınır. T06 Ekim Teksas/ABD %12,7/%7,7, FSA alanlı karşılaştırma %10,3/%6,6. ABD’de USDA %6,1. FSA zamanlama hatası nedeniyle T29 iddiası geri çekildi. <a href="../../research/crop_nowcast/county_up.py">İlçe modeli kodu</a> · <a href="../research_package/05_PHASE2_PRODUCTION_VS_USDA.md">Rekolte sonuçları</a></p></div></details>
+          <details><summary>PyTorch CNN · Uydu histogramları ve beş seed</summary><div class="answer"><p>İlçe-yıl girdisi 6 MODIS bandı (NDVI, EVI, kırmızı, yakın kızılötesi, mavi, orta kızılötesi) × zaman bölmesi (Ekim’de 22, Ağustos’ta 14) × 32 histogram kutusu. Örneğin kutular bir ilçede hangi NDVI değerlerinden ne kadar gözlendiğini özetler. Hedef HGB’deki ilçe üretim sapması. Her bandın ortalama ve sapması yalnız eğitim yıllarından. Üç 3×3 evrişim bloğunda 32/64/128 kanal, BatchNorm, ReLU, dropout 0,25. Ardından global ortalama ve 128 → 64 → 1 çıktı katmanları.</p><p>Adam learning rate 0,001, weight decay 0,0001, batch 64, maksimum 60 epoch, MSE. Dış yıl Y ise doğrulama Y−1, eğitim daha eski. Patience 10, en düşük doğrulama MSE’sindeki ağırlıkları geri yükleme. Seed 0–4, tüm koşul gruplarında 120 fit. Ekim Teksas/ABD MAPE %18,4/%9,6; USDA %11,0/%6,1. Teksas seed yayılımı yaklaşık 4,2 puan. Birleşimde ağırlık sıfır. <a href="../../research/deep/train_cnn.py">CNN eğitimi</a> · <a href="../research_package/04_MODEL_FAMILIES_AND_HYPERPARAMETERS.md">T35 kayıtları</a></p></div></details>
+          <details><summary>Sapma, hibrit ve ensemble · Neyi birleştirmeyi denedik?</summary><div class="answer"><p>T14–T27 havuzlanmış USDA hata Ridge’i, standardizasyon ve ceza 1, sabit terim cezasız, en az 10 geçmiş satır. FSA, kuraklık, ürün durumu ve uydu kolları. Zamanlama/ölçekleme sorunu olan T14–T24 geri çekildi. T25 yalnız geçmiş ortalama sapmayı öğrendi; 2025 bekletilmiş T42’de geçmedi. T40 eyalet sapmasını geçmiş veriden tahmin edilen güçle sıfıra yaklaştırdı. T41/T43 Teksas-only Ridge, ceza 1, FSA terk bilgisi veya Landsat başarısız tarla payı denedi. Landsat sinyali terk oranıyla ilişkiliydi, Eylül üretim hatası %16,7 ve USDA %15,5.</p><p>T31–T32 alan ve USDA verimini birleştirdi. T36 geçmiş örneklem dışı tahminlerin kare log hatasıyla bias, HGB, CNN ve USDA ağırlıklarını seçti. Ağırlıkların toplamı 1 ve adım 0,05. Dört üye için 1.771 kombinasyon. Ağ tipi epoch yok. Geliştirme sonucu olumlu olsa da T39’da 2022–2024 mühürlü Ekim ABD hatası %5,2, USDA %4,2. <a href="../research_package/05_PHASE2_PRODUCTION_VS_USDA.md">T14–T43 kanıtları</a></p></div></details>
+          <details><summary>Revizyon momentumu · Üretim tahmini ve yön kuralı</summary><div class="answer"><p><strong>T44/T45.</strong> Girdi ardışık USDA üretim tahminlerinin log oranı. Önce geçmiş revizyonların kare ortalamasının köküyle (RMS) ölçekle, sonra eyaletler üzerinden öğrenilen tek katsayıyı kullan. Sabit terim yok, ridge cezası 1, en az 10 geçmiş satır. Tahmin USDA × exp(düzeltme). Kasım 2026 için dondurulan katsayı 0,01011 ve ölçek 0,08305. Aralık −0,00567 ve 0,07315. Geçmiş kör sonuç 88/128, birleştirme kararı sonradan. T44/T45’in özgün kabul kuralları geçilmedi.</p><p><strong>T50.</strong> En son revizyonla aynı yönü tahmin et. Son veya sonraki revizyon sıfırsa çift puanlanmaz. Öğrenilecek katsayı, learning rate veya erken durdurma yok. Eski kör pamukta 62/93 (%66,7), sezon bloklu p ≈ 0,012. 2012 sonrası %43. <a href="../paper/WORKING_PAPER.md">Revizyon sonuçları</a> · <a href="../../research/crop_nowcast/t50_revision_direction.py">T50 kodu</a></p></div></details>
+          <details><summary>T49/T51 · Tek özellikli Teksas hasat alanı modeli</summary><div class="answer"><p>Girdi NASS’ın zayıf + çok zayıf ürün payı, başlangıç değeri aynı ayın USDA alanı. Hedef nihai alan / USDA alanının logu. Eylül–Aralık için ayrı iki OLS katsayısı, önceki sezonlardan öğrenilir. T51 dış puanlama 2008’den başlar, en az 8 geçmiş sezon ister. 10 yıllık pencere ve geçmiş ortalama sapma karşılaştırmaları var. OLS çözümü doğrudan yapılır. Seed 42 istatistiksel testte kullanıldı.</p><p>Teksas’ta %11,44 → %6,98 ve 20.000 işaret çevirmede p = 0,00045. Geçmiş sapma referansı yaklaşık %9,6. Üretime uygulanan düzeltme dört ayda da hatayı azalttı. Üretim p-değeri 0,135 olduğu için ön kayıtlı 0,05 eşiği geçilmedi. OK/KS’nin Eylül–Aralık sonucunda ilk hesap p = 0,056, düzeltilmiş hesap p = 0,045. <a href="../../research/crop_nowcast/t51_area_production.py">T51 kodu</a> · <a href="../../research/evidence/t51-area-production-20261116.json">Dondurulmuş sonuç</a></p></div></details>
+        </div>
+      </section>
+
+      <section id="istatistik">
+        <h2>İstatistik ve kanıt</h2>
+        <div class="stack">
+          <article class="lesson">
+            <h3>1. “Şans eseri olabilir mi?” sorusunu kur</h3>
+            <p>Önce aynı raporlar için <code>kazanç = referans hatası − model hatası</code> hesapla. Pozitif değer modelin daha az hata yaptığını söyler. <strong>Sıfır hipotezi</strong> altında bu karşılaştırmanın işaretlerini, testin varsaydığı birimler içinde çevirebildiğimizi düşün. Alternatif hipotez modelin daha düşük hata vermesi. Yalnız iyileşme yönünü saydığımız için bu <strong>tek yönlü</strong> test. Hipotezi ve yönü sonucu görmeden seçmek gerekir.</p>
+            <p>Öğretim örneğinde üç bağımsız sezonun ortalama hata kazançları <code>+2, +3, +4</code> yüzde puanı. Gözlenen ortalama 3. Sıfır altında her sezonun işareti eşit şansla pozitif veya negatif olabiliyorsa 2³ = 8 olası düzen var. Üç sezonu birer defa sayıyoruz.</p>
+            <details><summary>Sekiz düzeni ve p hesabını göster</summary><div class="answer"><p>Düzenler <code>+++</code>, <code>++−</code>, <code>+−+</code>, <code>+−−</code>, <code>−++</code>, <code>−+−</code>, <code>−−+</code>, <code>−−−</code>. Toplamları sırasıyla 9, 1, 3, −5, 5, −3, −1, −9. Gözlenen ortalama 3’e ulaşan tek düzen ilkidir. Tam tek yönlü <strong>p = 1/8 = 0,125</strong>. Üçünde de kazanmış olsan bile bu test %5 eşiğini geçemez.</p></div></details>
+            <p>p = 0,125, test varsayımları altında gözlenen kadar veya daha uç sonuç alma olasılığıdır. Modelin doğru olma olasılığını, etkinin büyüklüğünü veya gelecekteki kazanma şansını vermez. Küçük örneklemde etkili bir model bile yeterli kanıt üretemeyebilir. <a href="https://www.amstat.org/asa/files/pdfs/P-ValueStatement.pdf">ASA · p-değeri ilkeleri</a> · <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html">SciPy · Eşleştirilmiş permütasyon</a></p>
+          </article>
+          <article class="lesson">
+            <h3>2. T51’in gerçek p-değeri nereden geldi?</h3>
+            <ol>
+              <li>Her ay ve sezon için iki modeli aynı nihai alanla puanla. USDA hata yüzdesinden CottonLensAI hata yüzdesini çıkar.</li>
+              <li>Aynı sezondaki aylık farkları ortala. 70 ay-sezon satırı 2008–2025 arasındaki 18 sezona ait. Test istatistiği sezon ortalamalarının ortalaması. Başlıkta verilen %11,44 ve %6,98 ise satır ortalamaları.</li>
+              <li>Her sezona rastgele +1 veya −1 uygula, yeni ortalamayı hesapla. T51 kodu bunu seed 42 ile 20.000 kez yaptı. Ayları tek tek karıştırmak aynı sezon içindeki bağımlılığı yok sayardı.</li>
+              <li>Gözlenen ortalamaya ulaşan veya aşan oranı al. Dondurulmuş <code>0,00045 = 9/20.000</code>. Bu kodun Monte Carlo oranı. Aynı alan düzeltmesi üretime uygulandığında yine sezon bloklarıyla p = 0,135.</li>
+            </ol>
+            <p>Kanıtın yorumu, aynı veriye bakarak kaç farklı karar alındığına ve seçilen blokların varsayımlarına bağlı. Sezon blokları aylar arası bağımlılığı ele alır. Sezonlar arası bağımlılık, rejim değişimi ve Teksas’ın keşifte kullanılması ayrıca düşünülür. Başka bölge veya ileri sezon sonucu bu nedenle önem taşır. <a href="../../research/crop_nowcast/t51_area_production.py">T51 · block_p ve grup ortalaması</a> · <a href="../../research/evidence/t51-area-production-20261116.json">T51 · kayıtlı sayılar</a></p>
+          </article>
+          <article class="lesson">
+            <h3>3. Yön testi, kırılma testi ve çoklu karşılaştırma</h3>
+            <p><strong>T50:</strong> Eski kör pamukta 62 doğru / 93 geçerli çift. Kod bir sezondaki isabetleri birlikte çeviriyor (1 ↔ 0). 20.000 simülasyonla gözlenen isabet oranına ulaşma sıklığı p ≈ 0,012. 93 çifti bağımsız yazı tura gibi sayan binom hesabı kodda ayrıca var. Ana yorum sezon bloklu sayıya dayanıyor. <a href="../../research/evidence/t50-revision-direction-20261116.json">T50 · isabet ve blok p-değerleri</a></p>
+            <p><strong>Birleşik kör üretim:</strong> 88/128, kaç karşılaştırmanın daha yakın olduğunu anlatır. p = 0,0069 ise sezon bloklu hata kazancı karşılaştırmasıdır. Sonuçlar görüldükten sonra iki dönemin birleştirilmesi bu çıkarımı keşif bulgusu olarak sınırlıyor. <a href="../../research/evidence/pooled-blind-1987-2011-20261116.json">Birleşik kör sonuç</a></p>
+            <p><strong>Yapısal kırılma:</strong> 2012’yi sabit aldığında Chow testi tek regresyonun hatasını iki dönemli regresyonla karşılaştırır. T51’de p ≈ 0,0005. Olası yıllar taranıp en büyük test istatistiği kullanıldığında tepe 2019 ve tarama p ≈ 0,055. Kırılmanın tam yılı konusunda kanıt daha zayıf. Aynı veride birçok karşılaştırmaya bakmak tesadüfen küçük p görme ihtimalini artırır. Holm gibi yöntemler bir test ailesinde bu riski sınırlar. <a href="../prereg/T51_AREA_PRODUCTION_PREREG_20261116.md">T51 · Sabit yıl ve tarama sonuçları</a></p>
+          </article>
+          <article class="lesson">
+            <h3>4. Bootstrap aralığını HAR üzerinden oku</h3>
+            <p>Permütasyon sıfır hipotezi altında ne kadar uç bir sonuç gördüğünü sorar. <strong>Bootstrap</strong>, eldeki gözlemleri tekrar örnekleyerek etki tahmininin ne kadar oynadığını gösterir. Basit örnekte kâğıtlara 1, 2, 3 yazıp her çekilen kâğıdı geri koy. Üç çekilişte <code>1, 1, 3</code> gelirse ortalama 1,67. <code>2, 3, 3</code> gelirse 2,67. Süreci tekrarlamak örnekleme değişkenliği için bir dağılım üretir.</p>
+            <p>Fiyat ve riskte aynı günün referans ve model kayıplarını eşleştir. Ardışık günler ilişkili olduğu için tek tek gün yerine ardışık 20 veya 60 gözlemlik bloklarla yeniden örnekle. Own-level HAR raporu yıl sınırlarını korudu. 10.000 tekrar, seed 42. Ortalama katkı dağılımının %2,5 ve %97,5 yüzdelikleri %95 aralığını verdi.</p>
+            <p><strong>HAR:</strong> Ortalama +0,01770 QLIKE. Blok 20 aralığı [0,0043; 0,0299], blok 60 [0,0047; 0,0296]. İki alt sınır da pozitif, 7/8 yıl pozitif. Bu aralık ortalama QLIKE farkı için. Gelecekteki bir günün fiyat aralığı için ayrı bir yöntem gerekir. <a href="../archive/price-phase/CT_LEVEL_DXY_CONTROL_20261030.md">HAR · Bootstrap, karar kuralı ve hassasiyet</a></p>
+          </article>
+          <article class="lesson">
+            <h3>5. Mülakatta hangi sonucu nasıl savunursun?</h3>
+            <dl class="recipe">
+              <div><dt>Teksas alanı · En güçlü yerel bulgu</dt><dd>4,46 yüzde puanı ve yaklaşık %39 göreli iyileşme, p = 0,00045. Teksas keşif eyaleti. İleri 2026 kilidi henüz puanlanmadı.</dd></div>
+              <div><dt>Eski revizyon yönü · Geçmişte ölçülen sinyal</dt><dd>Ön kayıtlı T50 eski kör pamukta %67 ve p ≈ 0,012. Sonraki dönemde %43. Birleştirilmiş eski üretim bulgusu ayrı hedef ve sonradan birleştirilmiş analiz.</dd></div>
+              <div><dt>Üretim ve piyasa · Kabul eşiği geçilmedi</dt><dd>T51 üretim p = 0,135. T52/T55 piyasa p = 0,30/0,082. Fiyat modellerinde pratik MAE, yön ve dönem kazanımı birlikte karşılanmadı. Küçük p ile pratik fayda farklı ölçütler.</dd></div>
+              <div><dt>Risk · Tarihsel takip adayı</dt><dd>Ön kayıtlı ikincil HAR kolu olumlu. Getiri yönü, net kâr ve ileri başarı bu sonuçla kurulmaz. Sentetik kontrol ve seed tekrarı da gerçek piyasa performansının yerine geçmez.</dd></div>
+              <div><dt>Yeniden üretim ve ileri doğrulama</dt><dd>Aynı veri, tarif ve kodla aynı sonucu almak hesap zincirini doğrular. Başka bölge, görülmemiş sezon ve önceden kilitlenmiş tahmin modelin yeni koşullardaki davranışını ölçer.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section id="ceo">
+        <h2>CEO ve kurucu soruları</h2>
+        <p>Önce sesli yanıtla. Açınca örnek cevabı ve olası takip sorusunu karşılaştır. Başvurduğun şirket ve rol belli olduğunda motivasyon cevabına ilandaki gerçek bir sorumluluğu ekle.</p>
+        <div class="stack">
+          <details><summary>1. Hangi sorunu çözüyorsun? Neden umursayayım?</summary><div class="answer"><p>“Resmî raporun ilk tahminiyle sezon sonunda görülen sonuç arasında fark olabiliyor. Teksas’ta bu farkın bir kısmı hasat edilmeyecek alanla ilişkili. Bir emtia analistine rapor günü hangi alan varsayımını yeniden incelemesi gerektiğini gösterebilecek bir prototip yaptım.”</p><p class="follow">Takip sorusu: “Hangi kararı değiştirir?” Bir analistin arz senaryolarını hangi durumda güncelleyeceğini somut örnekle anlat. Bu, kullanıcıyla doğrulanacak bir hipotez.</p></div></details>
+          <details><summary>2. İlk müşterin kim olur? Değeri nasıl ölçersin?</summary><div class="answer"><p>“İlk aday düzenli USDA raporu takip eden bir pamuk analisti. Son rapor gününde ne yaptığını ve hangi bilgiyle tahminini değiştirdiğini sorarım. Bir sonraki raporda mevcut iş akışı ile prototipi karşılaştırırım. İnceleme süresi ve varsayımı değiştirmesine yol açan somut bilgi, ilk pilot ölçülerim olur.”</p><p class="follow">Takip sorusu: “İlgi gösteren üç kişi pazar kanıtı mı?” İlk görüşmeler iş akışını öğrenmek için. Tekrar kullanım ve ödeme isteğini ayrıca doğrula.</p></div></details>
+          <details><summary>3. Sizi bir Excel tablosundan ayıran ne?</summary><div class="answer"><p>“Bir tablo USDA sayısını gösterebilir. Benim prototipim hangi sürümün ve modelin kullanıldığını kayda alıyor, veri tazeliğini ve birimleri denetliyor, yeni tahmini aralığıyla veriyor. Pilotun göstereceği değer, bu akışın raporu incelemeyi gerçekten hızlandırıp hızlandırmadığı.”</p></div></details>
+          <details><summary>4. Sonucun en etkileyici tarafı ne? Tek sayı ver.</summary><div class="answer"><p>“Teksas’ta incelenen 70 geçmiş rapor ayı-sezon karşılaştırmasında hasat alanı hatası %11,44’ten %6,98’e indi. Model Teksas’ta geliştirildi. 2026 kilitleri bağımsız ileri kanıt biriktirmeye başlıyor.”</p><p class="follow">Takip sorusu: “Bu %39 daha çok pamuk demek mi?” %39, alan tahmin hatasındaki göreli düşüş.</p></div></details>
+          <details><summary>5. Ne başarısız oldu? Sonra ne yaptın?</summary><div class="answer"><p>“İlk hedef kısa vadeli fiyat tahmininde son fiyatı belirgin biçimde geçmekti. Ana özette en iyi seçili fark %0,22 ve hedef %5’ti. Mühürlü üretim denemelerinde de geçmişteki sapmayı sabit kabul eden düzeltme tutmadı. Kazanç iddiasını daralttım ve hangi hata bileşeninin daha anlaşılır olduğunu araştırdım. Teksas alanı bunun sonucunda öne çıktı.”</p><p class="follow">Takip sorusu: “Tekrar başlasan?” Yayın zamanı ve karşılaştırma kuralını baştan sabitle. Büyük model aramalarına güçlü referans ve veri kontrolünden sonra bütçe ayır.</p></div></details>
+          <details><summary>6. Bu işi sen mi yaptın, yapay zekâ mı?</summary><div class="answer"><p>“Repo kayıtlarına göre fiyat aşamasında Codex, rekolte aşamasında Claude kod ve deney yürütmede rol aldı. Benim sorumluluğum proje hedeflerini ve sınırlarını belirlemek, kritik adımları onaylamak ve sonuç iddialarını kanıta bağlamaktı. Örneğin [aldığın karar], çünkü [değerlendirdiğin risk]. Kararı [dosya, ölçüm veya kayıt] üzerinden gösterebilirim.”</p><p>Köşeli parantezleri gerçekten yaptığın bir işle doldur. Bir girdiyi, bir fonksiyonu ve bir hata durumunu yardımcı olmadan açıklamayı prova et. <a href="../research_package/14_DECISIONS_AND_COMPUTE.md">Kararlar ve hesaplama kaydı</a></p></div></details>
+          <details><summary>7. Sana iki hafta versem ne teslim edersin?</summary><div class="answer"><p>“İlk hafta rapor günü bir analistin iş akışını öğrenir, portfolyo ve monitörle iki örnek raporu yürütürüm. İkinci hafta aynı akışta belirsizlik aralığını ve veri sorunu mesajlarını test ederim. Sonunda hangi bilginin kararını veya inceleme süresini değiştirdiğini ve hangi soruların açık kaldığını gösteren kısa bir pilot raporu sunarım.”</p><p class="follow">Takip sorusu: “Durdurma koşulun?” Kullanıcının somut kararına veya inceleme süresine katkı gözlenmezse satış ve altyapı yatırımı öncesinde problem hipotezine dön.</p></div></details>
+          <details><summary>8. Model yanlış giderse kime ne söylersin?</summary><div class="answer"><p>“Rapor tazeliği veya tutarlılık kontrolü başarısızsa etiketi ve nedeni gösteririm. Uygun durumda USDA sayısını kaynak olarak sunarım. Doğrulanmış bir hata varsa etkilediği kayıtları ve tarihleri paylaşırım. Önceki tahmin kaydını koruyup düzeltmeyi izlenebilir biçimde eklerim.”</p></div></details>
+          <details><summary>9. Neden seni işe alalım? Bu rolde neyi geliştireceksin?</summary><div class="answer"><p>“Tahmin görevini ölçülebilir bir soruya çevirmeyi, güçlü bir referans kurmayı ve başarısız ölçümü görünür tutmayı öğrendim. Bu rolde [ilandaki gerçek iş] üzerinde bunun işe yarayacağını düşünüyorum. [Ekipten öğrenmek istediğin gerçek beceri] konusunda düzenli geri bildirim isterim.”</p><p class="follow">Takip sorusu: “Öğrenme hızına örnek?” Bir sorun, kendi müdahalen, sonucu gösteren kanıt ve sonraki davranış değişikliğini anlat.</p></div></details>
+          <details><summary>10. Benim için hangi soruların var?</summary><div class="answer"><ul><li>“Bu rolde ilk 90 günde iyi ilerleme hangi somut çıktılarla görülür?”</li><li>“Ekibin son dönemde bıraktığı bir model veya ürün fikri oldu mu? Kararı hangi kanıt değiştirdi?”</li><li>“Junior geliştiriciler teknik kararlar ve model değerlendirmesi hakkında geri bildirimi nasıl alıyor?”</li></ul></div></details>
+        </div>
+        <p class="source">Sorular CottonLensAI için uyarlanmış prova soruları. Ürün keşfi için <a href="https://www.ycombinator.com/library/dS-how-to-start-a-startup-building-product-talking-to-users-and-growing">Y Combinator · Kullanıcılarla konuşmak</a>. Davranışsal yanıt için <a href="https://www.aboutamazon.com/news/workplace/amazon-job-interview-tips">Amazon · STAR</a>.</p>
+      </section>
+
+      <section id="teknik">
+        <h2>Teknik mülakat soruları</h2>
+        <div class="stack">
+          <details><summary>1. Teksas modelini tahtada nasıl açıklarsın?</summary><div class="answer"><p>“Her rapor ayı için önceki sezonlarda <code>log(nihai alan / USDA alanı) = a + b × p</code> ilişkisine bir doğru uyduruyorum. <code>p</code> zayıf ve çok zayıf ürün payı. Kasım’da <code>b</code> yaklaşık −0,51. <code>p</code> 10 yüzde puanı yükselirse, diğer girişler sabitken tahmin düzeltmesinin çarpanı <code>exp(−0,51 × 0,10) ≈ 0,95</code> olur. Bu ilişki gözlemsel.”</p><p class="follow">Takip sorusu: “%52’yi 52 mi girersin?” Oran olarak 0,52.</p></div></details>
+          <details><summary>2. Model alanı iyileştiriyorsa üretim neden aynı ölçüde iyileşmedi?</summary><div class="answer"><p>“Üretim hasat alanı ile hasat edilen akre başına verimin çarpımı. Örneğin gerçek 800 × 600 = 480.000 libre; model 960 × 500 = 480.000 diyebilir. Alanı 800’e indirip verimi 500’de bırakırsak 400.000 çıkar. Teksas B2 teşhisinde 2012 sonrası hata bileşenleri ters yönde (r = −0,57). Alan iyileşmesinin yaklaşık %36’sı üretime geçti. Düşük verimli tarlaların terk edilmesi olası açıklama.” <a href="../paper/WORKING_PAPER.md">B2 analizi</a></p></div></details>
+          <details><summary>3. Gelecek bilgisi sızmadığını nasıl gösterirsin?</summary><div class="answer"><p>“Tahmin anını ve her girdinin yayın zamanını eşleştiririm. Daha sonra revize edilen satırlar için kullanılabilir sürümü saklarım. Her dış sezonda yalnız önceki uygun sezonlarla eğitirim. T+5’te hedefi henüz gerçekleşmemiş örnekleri eğitimden çıkarırım. Sentetik bir sınır testiyle geç yayımlanan girdinin reddedildiğini gösteririm.”</p><p class="follow">Takip sorusu: “Hasat yılı 2023 olan nihai 2023 verisini Eylül 2023’te kullanabilir misin?” Nihai veri o tarihte yayımlanmadıysa girdi olamaz. Sonradan puanlamada etiket olabilir.</p></div></details>
+          <details><summary>4. Klasik rastgele K-fold burada niye sorun çıkarır?</summary><div class="answer"><p>“Tahmin yaptığım tarihten sonraki yıllar eğitimde kalabilir. Aynı sezondan benzer aylar iki tarafa da düşebilir. Sezonlar boyunca ileri yürürüm; seçim için iç doğrulama, performans için sonraki dış dönem kullanırım. Ölçekleri de her katın eğitim verisinden öğrenirim.”</p></div></details>
+          <details><summary>5. 70 karşılaştırma neden 70 bağımsız deney sayılmaz?</summary><div class="answer"><p>“Bir sezondaki aylar aynı tarlalara ve sezon sonu sonucuna bakıyor. Ayları tek tek bağımsız saysam belirsizliği olduğundan küçük gösterebilirim. T51’de sezon birimiyle karşılaştırma yapıldı. Dönem değişimi ve Teksas’ın keşifte kullanılmış olması da genelleme sınırları.”</p></div></details>
+          <details><summary>6. Ön kayıt, kör test ve ileri kilit arasındaki ilişki ne?</summary><div class="answer"><p>“Ön kayıt analiz kuralını sonuçtan önce yazar. Kör test geçmişten saklanan bölümde değerlendirme yapar. İleri kilit henüz gerçekleşmemiş sonucu bekler. İki kör dönemi sonuçtan sonra birleştirdiğimiz için 88/128 sonucunda bu kararı açıkça söylüyorum.”</p></div></details>
+          <details><summary>7. Neden XGBoost veya LSTM her şeyi çözmedi?</summary><div class="answer"><p>“Karmaşık model zayıf sinyali otomatik olarak güçlendirmez. Daha çok ayar ve özellik, doğrulama dönemine aşırı uyum riskini artırır. Bu çalışmada, bu hedefler ve testlerle, fiyat için kabul eşiği geçilmedi. Teksas alanında bir değişkenli modelin hesabını ve sınırını gösterebiliyorum.”</p></div></details>
+          <details><summary>8. Tahmin aralığına neden güveneyim?</summary><div class="answer"><p>“Önce tarih sırasına göre geçmiş kapsamasına bakarım. V1’in %80 aralığı %52 kapsadı. CAL1 genişletmesiyle %83’e çıktı. Aralık geniş ve 2026’da USDA tahminini içeriyor. Önümüzdeki sezonlarda kapsama, genişlik ve bölge bazında davranışı yeniden puanlamak gerekir.”</p></div></details>
+          <details><summary>9. Monitörü beş adımda anlat. Bir girdi bozuksa ne olur?</summary><div class="answer"><p>“USDA raporunu ve ürün durumunu alır. Tarih, girdi ve alan-verim-üretim tutarlılığını kontrol eder. Dondurulmuş modelle tahmin yapar veya uygun çıktıda USDA değerine döner. Sürüm, gerekçe ve kaynakla JSONL kaydı ekler. Yayın adımı statik performans sayfası ve <code>latest.json</code> üretir.”</p><p class="follow">Takip sorusu: “Somut hata örneği?” Kasım 2025 tekrarında Ekim raporu yoktu; revizyonda Eylül kullanıldı ve ürün durumu verisi eski olduğu için alan çıktısı USDA’ya döndü. <a href="../adr/0001-usda-forecast-monitor.md">Monitör tasarımı</a></p></div></details>
+          <details><summary>10. Hash zinciri, tekrar çalıştırma ve test neyi sağlar?</summary><div class="answer"><p>“Her kayıt önceki kaydın SHA-256 özetine bağlanır. Doğrulama beklenen zincirdeki düzenlemeleri saptar. Tüm zinciri yeniden üretmeye yetkili birine karşı dışarıda saklanan güvenilir bir referans gerekir. Aynı rapor yeniden gelince ikinci kayıt açılmaz; iş akışı çalışmaları sıraya koyar.”</p><p>“Testte iyi girdi, eski girdi, aynı raporun tekrarı ve değiştirilmiş kayıt senaryolarını ayırırım. Sentetik test boru hattı davranışını, ileri puanlama gerçek tahmin performansını ölçer.” <a href="../../research/monitor/monitor.py">Monitör kodu</a> · <a href="../../.github/workflows/usda-monitor.yml">İş akışı</a></p></div></details>
+          <details><summary>11. Ne yayında? Canlı kayıt ve demo aynı şey mi?</summary><div class="answer"><p>“Monitörde Kasım 2026 raporuna ait gerçek girdiyle oluşturulmuş <code>model_v1</code> kaydı var. <code>model_v2</code> Aralık 2026’dan itibaren kullanılacak sürüm ve geçmiş kayıt v1 olarak duruyor. Zamanlanmış iş akışı ana dalda. 10 Aralık, plandaki ilk otomatik rapor hedefi. Eski FastAPI/Angular uygulaması fiyat aşamasının gösterimi. Monitör statik JSON ve HTML yayımlıyor.” <a href="../monitor/index.html">Performans ekranı</a> · <a href="../monitor/latest.json">Son kayıt</a></p></div></details>
+          <details><summary>12. Küçük bir Python görevi gelse nasıl başlarsın?</summary><div class="answer"><p>“İki eş uzunluklu sayı dizisi için MAE istenirse örneği elle çözerim. Boş veya uzunluğu farklı diziler için hata sözleşmesini sorarım. Her çifti bir kez dolaşırım. Süre O(n), toplama için ek alan O(1). İki eşit tahminde sıfır ve yukarıdaki 7,5 örneğini test ederim.”</p><p><code>sum(abs(a - b) for a, b in zip(actual, predicted, strict=True)) / len(actual)</code> ifadesini kullanmadan önce girdilerin boş olmadığını ve sayı sözleşmesini doğrula.</p></div></details>
+          <details><summary>13. LSTM ve XGBoost’ta learning rate ve early stopping aynı mı?</summary><div class="answer"><p>“İkisi de güncelleme büyüklüğünü denetler. LSTM’de Adam ağ ağırlıklarını güncelliyor. V1’de 0,001 ve patience 10 epoch, ölçeklenmiş hedefin doğrulama MAE’sine göre. Round A XGBoost’ta eta araması 0,005–0,15 ve patience 150 ağaç turu, doğrulama fiyat MAE’siyle. Sabit tam yıl tarifinde eta 0,03 ve patience 50 tur. En iyi ayar dış yıla bakmadan seçildi.”</p></div></details>
+          <details><summary>14. “p = 0,00045, yani modelin doğru olma ihtimali %99,955 mi?”</summary><div class="answer"><p>“T51’de sıfırın işaret çevirme varsayımı altında 20.000 simülasyonun dokuzu gözlenen kazanıma ulaştı. Bu, modele atanmış bir doğruluk olasılığı vermez. Etki 4,46 yüzde puanı. Teksas keşif eyaleti olduğu için 2026 ileri kilidi ve diğer bölgeler ayrı kanıt sağlıyor.”</p></div></details>
+          <details><summary>15. Aynı model kaydında hem artı hem eksi sonuç niye olabilir?</summary><div class="answer"><p>“Önce neyi kıyasladığımı söylerim. Aynı kontrat deneyinde XGBoost Ridge’i geçti ama Naive’a göre %0,49 kaybetti. Kaynak pilotunda ham model ile geçmiş doğrulamada Naive’a yaklaştırılan seçili model de farklı tahminler. İkisini aynı tarih, hedef ve metrikle karşılaştırırım.”</p></div></details>
+        </div>
+        <p class="source">Teknik provada varsayımları belirt, düşünce yolunu açıkla ve sınır durumunu test et. <a href="https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing.html">Microsoft Careers · Teknik mülakat</a></p>
+      </section>
+
+      <section id="prova">
+        <h2>Mülakat provası</h2>
+        <ol>
+          <li><strong>2 dakika:</strong> Açılışını yap. Teksas bulgusu, üretim sınırı ve monitör örneği ekle.</li>
+          <li><strong>6 dakika:</strong> “Müşteri kim?”, “Ne denedin ve vazgeçtin?”, “Senin katkın ne?” sorularını yanıtla. Birini STAR ile anlat: durum, görev, eylem, sonuç.</li>
+          <li><strong>8 dakika:</strong> Teksas formülünü tahtada yaz. Yürüyen testi çiz. Ardından birim dönüşümü, MAE ve alan-verim örneklerini hesapla.</li>
+          <li><strong>5 dakika:</strong> Monitör çıktısında rapor ayını, model sürümünü ve USDA karşılaştırmasını göster. Kasım 2025’teki geri dönüşü ve CAL1’deki aralık değişimini anlat.</li>
+          <li><strong>4 dakika:</strong> İki soru sor. Kaydı dinle ve bir sonraki tekrar için en belirsiz cevabı seç.</li>
+        </ol>
+        <div class="panel">
+          <h3>Cevabını üç ölçütle değerlendir</h3>
+          <p><strong>Açıklık.</strong> İlk cümle soruyu yanıtlıyor mu? <strong>Kanıt.</strong> Sayının hedefi, yeri ve dönemi belli mi? <strong>Sahiplik.</strong> Kendi kararını, yardım aldığın işi ve sonucun sınırını açıklayabiliyor musun?</p>
+        </div>
+        <div class="stack">
+          <details><summary>Davranışsal soru · “Başarısız bir sonucu nasıl ele aldın?”</summary><div class="answer"><p><strong>Durum.</strong> Fiyat aşamasında birçok model denendi. <strong>Görev.</strong> Son fiyat referansını kabul eşiği kadar geçmek. <strong>Eylem.</strong> Bizzat aldığın bir kararı söyle ve nedenini anlat. Örneğin hedefi gevşetmeden başarısız kaydı saklama kararını yalnız gerçekten sen aldıysan kullan. <strong>Sonuç.</strong> Seçili %0,22, %5 eşiğini karşılamadı. Bir sonraki aşamada referansın hata bileşenlerine odaklanıldı.</p></div></details>
+          <details><summary>Kendini sına · 600 akre ve 640 libre/akre kaç balya eder?</summary><div class="answer">600 × 640 ÷ 480 = 800 balya.</div></details>
+          <details><summary>Kendini sına · 10 geçmiş tahminin 8’i %80 aralığına düşerse ne bilirsin?</summary><div class="answer">Bu örnekte kapsama %80. Örneklem küçük. Aralık genişliğini, dönemleri ve gözlemlerin birbirine bağımlılığını da incele.</div></details>
+          <details><summary>Kendini sına · USDA 4,0 milyon, model 3,3 milyon akre diyor. Kazanan kim?</summary><div class="answer">Nihai alan ve hata kuralı olmadan kazananı bilemezsin. Aynı hedef ve aynı rapor tarihiyle puanla. Fark tek başına başarı ölçüsü değildir.</div></details>
+          <details><summary>Kendini sına · “88/128 gösterdiğine göre ürün hazır” denirse?</summary><div class="answer">“Bu sayı geçmiş kör üretim karşılaştırmasının sonucu ve dönemleri sonradan birleştirdik. Ürün kararı için güncel ileri performans ve bir kullanıcının gerçek iş akışındaki etki ayrıca ölçülmeli.”</div></details>
+        </div>
+      </section>
+
+      <section id="kaynaklar">
+        <h2>Bakabileceğin kaynaklar</h2>
+        <ul>
+          <li><a href="../paper/WORKING_PAPER.md">Çalışma makalesi</a> · Sonuçlar, dönem farkı ve B2 teşhisi.</li>
+          <li><a href="../CROP_NOWCAST_TRIALS.md">Deney kaydı</a> · T39–T55 ve başarısız koşular.</li>
+          <li><a href="../FORWARD_LOCK_2026.md">2026 tahmin kilitleri</a> · ABD üretimi, Teksas ve OK/KS alanı.</li>
+          <li><a href="../research_package/07_EVALUATION_PROTOCOL_AND_METRICS.md">Değerlendirme protokolü</a> · Bölmeler, metrikler ve yeniden örnekleme.</li>
+          <li><a href="../research_package/data/hyperparameter_ranges.csv">Hiperparametre aralıkları CSV</a> · Kayıtlı ayar dağılımları.</li>
+          <li><a href="../monitor/index.html">Monitör ekranı</a> · Gösterim için başlangıç noktası.</li>
+          <li><a href="https://otexts.com/fpp3/toolbox.html">Forecasting: Principles and Practice</a> · Referans modeller, hata ölçümleri ve aralıklar.</li>
+          <li><a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn · Yaygın hatalar</a> · Veri sızıntısı ve eğitim dışı dönüşümler.</li>
+          <li><a href="https://www.ycombinator.com/interviews">YC Interview Guide</a> · Kurucu görüşmelerinde ürün, ilerleme ve kullanıcı davranışı. Buradaki iş mülakatı soruları projeye uyarlanmıştır.</li>
+        </ul>
+      </section>
+
+      <section id="sozluk">
+        <h2>Terim sözlüğü</h2>
+        <p>Cotcast’ın açık sayfalarında ICE pamuk vadelileri, WASDE, CFTC, arz-talep ve farklı tahmin ufukları yer alıyor. Şirketin kendi paylaşımı ağaç modelleri, LSTM ve yeniden eğitimden söz ediyor. Aşağıdaki zaman serisi modelleri mülakat hazırlığı için eklenmiştir. <a href="https://cotcast.ai/dashboard">Cotcast · Dashboard</a> · <a href="https://cotcast.ai/blog/ice-contract">Cotcast · ICE kontratı</a> · <a href="https://www.reddit.com/user/CotcastAI/comments/1pq7pkn/the_architecture_behind_cotcast_ai_how_we_use/">Cotcast hesabının mimari paylaşımı</a> · <a href="https://otexts.com/fpp3/arima.html">Zaman serisi modelleri</a></p>
+        <dl class="term-list">
+          <div><dt>Zaman serisi · time series</dt><dd>Zamana göre sıralanmış ölçümler. Günlük pamuk fiyatları örnektir. Geçmiş gözlemler ve yayın zamanları tahmin için önem taşır.</dd></div>
+          <div><dt>Trend / mevsimsellik / döngü</dt><dd>Uzun dönemli yön / belirli takvim aralıklarında tekrarlayan desen / süresi sabit olmak zorunda olmayan iniş çıkışlar. Hasat sezonuyla ilişkili fiyat hareketi mevsimselliğe örnek olabilir.</dd></div>
+          <div><dt>Durağanlık · stationarity</dt><dd>Serinin ortalama, varyans ve zamanlar arası ilişki gibi özelliklerinin zaman içinde kararlı olması. Birçok klasik model için önemli bir varsayımdır.</dd></div>
+          <div><dt>Fark alma · differencing</dt><dd>Bir gözlemden önceki gözlemi çıkarma. 80, 83, 82 fiyatlarının ilk farkları 3 ve −1’dir. Mevsimsel fark, örneğin aylık veride 12 ay önceki değeri çıkarır.</dd></div>
+          <div><dt>Gecikme · lag / otokorelasyon</dt><dd>Önceki bir gözlem / serinin kendi geçmişiyle ilişkisi. Lag 1 günlük veride önceki gözlemdir. ACF farklı gecikmelerdeki otokorelasyonu gösterir, PACF aradaki gecikmelerin etkisini hesaba katar.</dd></div>
+          <div><dt>AR / MA / ARMA</dt><dd>AR geçmiş değerleri, MA geçmiş tahmin hatalarını kullanır. ARMA ikisini birleştirir. Buradaki MA, basit hareketli fiyat ortalamasından farklıdır.</dd></div>
+          <div><dt>ARIMA(p,d,q)</dt><dd>AR ve MA bileşenlerine fark almayı ekleyen model. p geçmiş değerlerin, d fark alma işlemlerinin, q geçmiş hataların derecesi. CottonLens’te (1,1,0) ve (0,1,1) sabit sıralı pilotları denendi ve Naive korundu.</dd></div>
+          <div><dt>SARIMA(p,d,q)(P,D,Q,s)</dt><dd>ARIMA’ya mevsimsel terimler ekler. P, D ve Q mevsimsel AR, fark alma ve MA dereceleri. s dönem uzunluğu. Örneğin aylık yıllık mevsimsellikte s = 12. CottonLens’te bu rehberin incelediği pilot ARIMA üzerinedir.</dd></div>
+          <div><dt>ARIMAX / SARIMAX</dt><dd>ARIMA veya SARIMA’ya dışsal değişkenler ekleyen modeller. Örneğin fiyat geçmişi yanında rapor tarihinde erişilebilir kuraklık göstergesi kullanılabilir. Tahmin ufkundaki dışsal girdilerin nasıl elde edileceği ayrıca belirlenir.</dd></div>
+          <div><dt>ADF / birim kök</dt><dd>ADF testi birim kök içeren seri varsayımına karşı kanıt arar. Birim kök, şokların kalıcı olabildiği durağan olmayan seri davranışlarından biridir. Test sonucu tek başına model seçimini tamamlamaz.</dd></div>
+          <div><dt>Beyaz gürültü / Ljung–Box</dt><dd>Beyaz gürültü, ortalaması ve varyansı kararlı, farklı zamanlarda ilişkisiz hata dizisidir. Ljung–Box, seçilen gecikmelere kadar ortak otokorelasyon olup olmadığını sınar.</dd></div>
+          <div><dt>ETS / üstel düzeltme</dt><dd>Son gözlemlere daha fazla ağırlık vererek seviye, trend veya mevsimselliği modelleyen yöntemler ailesi. Kullanılan bileşenler modele göre değişir.</dd></div>
+          <div><dt>R² · determinasyon katsayısı</dt><dd>Gerçekleşen değerlerin değişkenliğinin model tarafından ne kadar açıklandığını bir karşılaştırmaya göre özetler. Yüksek R², özellikle trendli fiyat seviyelerinde, Naive’ı geçmeyi veya yön tahminini garanti etmez.</dd></div>
+          <div><dt>Hibrit model / ensemble</dt><dd>Birden fazla modelin tahminini veya bileşenini bir araya getiren yaklaşım. Örneğin ağaç ve LSTM çıktıları. Ağırlıklar ve test dönemleri karşılaştırmanın sonucunu etkiler.</dd></div>
+          <div><dt>Veri alımı · data ingestion</dt><dd>Fiyat, hava veya rapor gibi kaynakların sisteme alınması ve işlenmesi. Kaynağın yayın zamanı ve sürümü tarihsel tahminde önemlidir.</dd></div>
+          <div><dt>Dinamik benchmark / yeniden eğitim</dt><dd>Belirli kuralla adayları güncel referansa göre tekrar değerlendirme / yeni olgun verilerle model parametrelerini tekrar öğrenme. Seçimin geçmiş dış testleri kirletmemesi gerekir.</dd></div>
+          <div><dt>Concept drift</dt><dd>Girdi ile hedef arasındaki ilişkinin zamanla değişmesi. Örneğin aynı ürün durumu ile nihai hasat alanı arasındaki ilişkinin farklılaşması.</dd></div>
+          <div><dt>WASDE</dt><dd>USDA’nın Dünya Tarımsal Arz ve Talep Tahminleri raporu. Pamuk dahil ürünler için üretim, tüketim, ticaret ve stok tahminleri içerir.</dd></div>
+          <div><dt>CFTC / COT raporu</dt><dd>ABD Emtia Vadeli İşlemler Komisyonu / vadeli işlem piyasalarındaki katılımcı gruplarının açık pozisyonlarını özetleyen Commitments of Traders raporu.</dd></div>
+          <div><dt>ICE Cotton No. 2 / cent per pound</dt><dd>ICE üzerinde işlem gören standart pamuk vadeli kontratı / fiyatın ABD senti cinsinden libre başına gösterimi. Bir kontrat 50.000 libre pamuğa karşılık gelir.</dd></div>
+          <div><dt>Arz / talep / dönem sonu stok</dt><dd>Piyasaya sunulan miktar / tüketilmek istenen miktar / dönem sonunda kalan miktar. Stok-kullanım oranı dönem sonu stoğun dönem kullanımına bölünmesidir.</dd></div>
+          <div><dt>Spot fiyat / endeks</dt><dd>Belirli bir yerde fiziksel ürünün güncel fiyatı / seçilen fiyatları veya piyasa göstergelerini özetleyen ölçü. Yerel pamuk fiyatı ile vadeli kontrat farklı koşullarda oluşabilir.</dd></div>
+          <div><dt>Vade / kontrat geçişi · roll</dt><dd>Kontratın bağlı olduğu teslim dönemi / bir vadeden başka vadeye geçiş. Birleştirilmiş fiyat serisindeki geçiş, aynı kontratın getirisi gibi değerlendirilmemelidir.</dd></div>
+          <div><dt>Call opsiyonu</dt><dd>Belirli şartlarda bir varlığı veya vadeli kontratı belirli fiyattan alma hakkı sağlayan sözleşme. Bu hak için genellikle prim ödenir.</dd></div>
+          <div><dt>Hedge · riskten korunma</dt><dd>Fiyat değişiminin bir işletmedeki etkisini azaltmak amacıyla ilişkili bir pozisyon kullanma. Sonuç, kullanılan araç ve fiziksel fiyat arasındaki ilişkiye bağlıdır.</dd></div>
+          <div><dt>Micronaire / staple length</dt><dd>Pamuk lifinin inceliği ve olgunluğuyla ilişkili kalite ölçüsü / lif uzunluğu. Kalite farklılıkları fiziksel pamuk fiyatını etkileyebilir. <a href="https://cotcast.ai/blog/cotton-value-critical-factors">Cotcast · Pamuk kalitesi</a></dd></div>
+          <div><dt>Ablasyon · ablation</dt><dd>Bir girdiyi veya bileşeni çıkarıp aynı değerlendirmeyle katkısını ölçme.</dd></div>
+          <div><dt>Adam</dt><dd>Gradyan geçmişine göre ağırlık güncellemelerini uyarlayan sinir ağı optimizasyon algoritması.</dd></div>
+          <div><dt>Akre · acre</dt><dd>ABD raporlarında kullanılan alan birimi. Yaklaşık 4.047 m².</dd></div>
+          <div><dt>API</dt><dd>Yazılımların veri veya işlem isteyebilmesi için tanımlanan arayüz. <code>latest.json</code> makinece okunabilen statik bir çıktı.</dd></div>
+          <div><dt>Artık · residual</dt><dd>Gözlenen değer ile modelin o gözleme uyarladığı değer arasındaki fark. Gelecek veride ölçülen farka tahmin hatası denir.</dd></div>
+          <div><dt>Aşırı öğrenme · overfitting</dt><dd>Eğitim örneklerine çok iyi uyup yeni örneklerde zayıf kalma.</dd></div>
+          <div><dt>Backtest / replay</dt><dd>Geçmiş bir tarihteki bilgiyle tahmini veya sistem çalıştırmasını canlandırma.</dd></div>
+          <div><dt>Balya · bale</dt><dd>Bu NASS tablolarında 480 libre pamuk olarak kullanılan üretim birimi.</dd></div>
+          <div><dt>Batch</dt><dd>Bir ağırlık güncellemesinde birlikte kullanılan eğitim örnekleri.</dd></div>
+          <div><dt>Benchmark / baseline</dt><dd>Performansı kıyasladığın referans. T51’de USDA, fiyat araştırmasında son fiyat.</dd></div>
+          <div><dt>Bias / sapma</dt><dd>Sistematik olarak yüksek veya düşük tahmin verme eğilimi. Model karmaşıklığı bağlamında farklı, daha genel kullanımları da vardır.</dd></div>
+          <div><dt>Bootstrap</dt><dd>Gözlemleri yeniden örnekleyerek istatistiğin belirsizliğini tahmin etme. Bağımlı veride bloklar korunabilir.</dd></div>
+          <div><dt>CNN</dt><dd>Evrişimli sinir ağı. Filtreler veri içindeki yerel desenleri öğrenir.</dd></div>
+          <div><dt>Denetimli öğrenme</dt><dd>Özellikleri ve geçmiş doğru cevapları verilen örneklerden tahmin kuralı öğrenme.</dd></div>
+          <div><dt>Drift / rejim değişimi</dt><dd>Girdi veya hedef dağılımının ya da aralarındaki ilişkinin zaman içinde kayması. Ani ve kalıcı bir kırılma rejim değişimi olabilir.</dd></div>
+          <div><dt>Dropout / weight decay</dt><dd>Eğitimde bazı aktivasyonları rastgele devre dışı bırakma / optimizasyonda büyük ağırlıkları sınırlama.</dd></div>
+          <div><dt>Düzenlileştirme · regularization</dt><dd>Model karmaşıklığını sınırlayan yöntemler. Ridge’de büyük katsayıya ceza verilir.</dd></div>
+          <div><dt>Early stopping / patience</dt><dd>Doğrulama metriği iyileşmeyi bıraktığında eğitimi durdurma / durmadan önce iyileşme beklenen tur sayısı.</dd></div>
+          <div><dt>Epoch</dt><dd>Sinir ağı eğitiminde tüm eğitim verisinin bir defa işlenmesi.</dd></div>
+          <div><dt>Etiket · label</dt><dd>Bir eğitim örneği için gerçekleşenden türetilen doğru cevap. Hedef, tahmin etmeye çalıştığın niceliği ifade eder.</dd></div>
+          <div><dt>Fallback</dt><dd>Normal tahmin üretilemediğinde uygulanan yedek davranış. Monitörde uygun çıktı için USDA değerine dönmek.</dd></div>
+          <div><dt>Forward lock · ileri kilit</dt><dd>Sonuç ortaya çıkmadan önce tahmini veya değişmeyecek tahmin kuralını kayda almak.</dd></div>
+          <div><dt>Genelleme</dt><dd>Modelin yeni sezon, eyalet veya ürün gibi görülmemiş örneklere aktarılabilmesi.</dd></div>
+          <div><dt>Gradyan</dt><dd>Parametreleri küçük miktarda değiştirmenin kayıp üzerindeki yönünü ve hassasiyetini anlatan türevler.</dd></div>
+          <div><dt>Güven aralığı</dt><dd>Ortalama hata farkı gibi bir niceliğin tahmini etrafındaki belirsizliği ifade eden istatistiksel aralık.</dd></div>
+          <div><dt>Hash / SHA-256</dt><dd>Veriye ait sabit uzunlukta özet. Aynı yöntemle yeniden hesaplayarak kayıt değişikliğini denetleyebilirsin.</dd></div>
+          <div><dt>Hasat alanı / terk oranı</dt><dd>Hasat edilen akreler / ekilen alanın hasat edilmeyen payı.</dd></div>
+          <div><dt>Hiperparametre</dt><dd>Model öğrenmeden önce belirlenen ayar. Örnek: maksimum ağaç derinliği veya ceza gücü.</dd></div>
+          <div><dt>İdempotent işlem</dt><dd>Tekrar çağrılsa da ek bir sonuç üretmeyen işlem. Örneğin aynı raporu iki kez eklememek.</dd></div>
+          <div><dt>JSONL</dt><dd>Her satırında bağımsız bir JSON kaydı bulunan dosya biçimi.</dd></div>
+          <div><dt>Kalibrasyon / kapsama</dt><dd>İlan edilen aralık düzeyinin gözlenen kapsama oranıyla uyumu / gerçek değerin aralığa düştüğü pay.</dd></div>
+          <div><dt>Kayıp fonksiyonu · loss</dt><dd>Eğitimde küçültmeye çalışılan değer. Karar için raporlanan ölçüm, eğitim kaybından farklı olabilir.</dd></div>
+          <div><dt>Korelasyon</dt><dd>İki değişkenin birlikte nasıl hareket ettiğini özetler. Gözlemsel korelasyon tek başına neden göstermez.</dd></div>
+          <div><dt>Kör / mühürlü test</dt><dd>Model kurulurken erişilmeyen geçmiş veri bölümüyle yapılan sonradan değerlendirme.</dd></div>
+          <div><dt>Learning rate · öğrenme oranı</dt><dd>Eğitim güncellemesinin adım büyüklüğünü belirleyen ayar. XGBoost’ta <code>eta</code>.</dd></div>
+          <div><dt>Look-ahead / veri sızıntısı</dt><dd>Tahmin anında bulunmayan bilginin eğitim veya tahmine girmesi. Sonradan yayımlanan bir veri sürümü örnektir.</dd></div>
+          <div><dt>LSTM</dt><dd>Sıralı veriler için, önceki adımlardan bilgiyi kapılarla taşıyan tekrarlayan sinir ağı.</dd></div>
+          <div><dt>MAE / MAPE / RMSE</dt><dd>Ortalama mutlak hata / ortalama mutlak yüzde hata / kare hataların ortalamasının karekökü. RMSE büyük hatalara daha duyarlıdır.</dd></div>
+          <div><dt>Momentum</dt><dd>Burada USDA rapor revizyonlarının aynı yönde devam etme eğilimi.</dd></div>
+          <div><dt>Naif tahmin</dt><dd>Gelecek değer için son gözlenen değeri kullanmak.</dd></div>
+          <div><dt>NASS / USDA</dt><dd>ABD Tarım Bakanlığı’nın tarım istatistik birimi / ABD Tarım Bakanlığı.</dd></div>
+          <div><dt>NDVI</dt><dd>Kırmızı ve yakın kızılötesi yansımadan türetilen bitki örtüsü göstergesi.</dd></div>
+          <div><dt>Nowcast</dt><dd>Devam eden veya henüz resmen kesinleşmemiş bir dönemin sonucunu mevcut bilgilerle kestirme.</dd></div>
+          <div><dt>OLS · en küçük kareler</dt><dd>Doğrusal ilişkide kare hata toplamını en aza indiren katsayıları bulma yöntemi.</dd></div>
+          <div><dt>Ön kayıt · preregistration</dt><dd>Hedefi, metriği ve karar kuralını sonuca bakmadan önce yazıp tarihli kaydetme.</dd></div>
+          <div><dt>Özellik · feature</dt><dd>Modele verilen açıklayıcı bilgi. Teksas alanı için örnek: zayıf ve çok zayıf ürün payı.</dd></div>
+          <div><dt>Parametre / refit</dt><dd>Modelin öğrendiği değer / tarif sabitken güncel uygun veriyle yeniden eğitme.</dd></div>
+          <div><dt>p-değeri</dt><dd>Sıfır hipotezi ve test varsayımları altında, gözlenen kadar veya daha uç bir test sonucu alma olasılığı.</dd></div>
+          <div><dt>Permütasyon testi</dt><dd>Sıfır hipoteziyle uyumlu yeniden düzenlemelerde test istatistiğinin dağılımını kuran yöntem.</dd></div>
+          <div><dt>Purge / horizon</dt><dd>Bölme sınırına taşan etiketleri eğitimden çıkarma / tahminin kaç adım ileriye baktığı.</dd></div>
+          <div><dt>QLIKE</dt><dd>Varyans tahminini puanlayan kayıp. Bu projedeki biçimi log tahmin ile gerçekleşen/tahmin toplamı.</dd></div>
+          <div><dt>Regresyon / sınıflandırma</dt><dd>Sayı tahmin etme / kategori tahmin etme. Alan bir sayı, yukarı ve aşağı birer kategori.</dd></div>
+          <div><dt>Rekolte / verim</dt><dd>Toplam hasat üretimi / bu projede hasat edilen akre başına üretim.</dd></div>
+          <div><dt>Rolling origin / walk-forward</dt><dd>Tahmin tarihini ileri alıp her adımda yalnız önceki uygun bilgilerle test etme.</dd></div>
+          <div><dt>Seed</dt><dd>Rastgele sayı üreticisinin başlangıç değeri. Eğitimde ve istatistiksel simülasyonda ayrı roller üstlenebilir.</dd></div>
+          <div><dt>Settlement / vadeli kontrat</dt><dd>Borsanın resmî uzlaşma fiyatı / ileri bir vade için standart sözleşme.</dd></div>
+          <div><dt>STAR</dt><dd>Situation, Task, Action, Result. Olayı durum, görev, kendi eylemin ve sonuç sırasıyla anlatma.</dd></div>
+          <div><dt>Sıfır hipotezi · H₀</dt><dd>Test istatistiğinin karşılaştırıldığı varsayım. Örneğin eşleştirilmiş sezon farklarının işaret değiştirmeye uygun olması.</dd></div>
+          <div><dt>Tahmin aralığı</dt><dd>Gelecekteki tek bir hedef değerin düşebileceği aralık. Kapsama ve genişlik birlikte ölçülür.</dd></div>
+          <div><dt>Vintage / point-in-time</dt><dd>Verinin belirli yayın sürümü / karar anında gerçekten erişilebilir olan bilginin kullanılması.</dd></div>
+          <div><dt>Volatilite</dt><dd>Fiyat getirilerinin oynaklığı. Yön tahmininden ayrı ölçülür.</dd></div>
+          <div><dt>XGBoost</dt><dd>Birbirinin hatalarını aşamalı olarak düzelten ağaç topluluğuyla çalışabilen gradyan artırma kütüphanesi.</dd></div>
+          <div><dt>Yüzde puanı</dt><dd>İki yüzde arasındaki mutlak fark. %11,44 ile %6,98 arasındaki fark 4,46 yüzde puanı.</dd></div>
+        </dl>
+      </section>
+      <footer class="muted">Araştırma durumu · 19 Kasım 2026</footer>
+    </main>
+  </div>
+</body>
+</html>

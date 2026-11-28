@@ -6,18 +6,9 @@ const reports = [
   { month: 'Aralık', US: [2.4875, 2.2917], TX: [5.2542, 4.9833], state_w: [4.4620, 4.3439] },
 ];
 
-// research/evidence/t49-anchoring-20261116.json, Texas S0.
-const texasAreaReports = [
-  { month: 'Eylül', area: [12.8128, 7.8611] },
-  { month: 'Ekim', area: [13.1657, 7.6243] },
-  { month: 'Kasım', area: [12.6355, 7.0383] },
-  { month: 'Aralık', area: [12.6355, 7.3017] },
-];
-
 const regionControls = document.querySelector('.region-control');
 const chart = document.querySelector('#error-chart');
 const regionalTrend = document.querySelector('#regional-trend');
-const heroTrend = document.querySelector('#hero-trend');
 const percent = new Intl.NumberFormat('tr-TR', {
   style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2,
 });
@@ -27,7 +18,7 @@ const series = [
 ];
 let activeRegion = 'US';
 
-function plotTrend(canvas, region, maximum, rows = reports) {
+function plotTrend(canvas, region, maximum) {
   const { width, height } = canvas.getBoundingClientRect();
   const scale = window.devicePixelRatio || 1;
   canvas.width = Math.round(width * scale);
@@ -38,7 +29,7 @@ function plotTrend(canvas, region, maximum, rows = reports) {
   const top = 13;
   const bottom = height - 25;
   const right = width - 16;
-  const x = index => left + (right - left) * index / (rows.length - 1);
+  const x = index => left + (right - left) * index / (reports.length - 1);
   const y = value => bottom - (bottom - top) * value / maximum;
 
   context.scale(scale, scale);
@@ -55,13 +46,13 @@ function plotTrend(canvas, region, maximum, rows = reports) {
     context.lineTo(right, y(value));
     context.stroke();
   }
-  rows.forEach(({ month }, index) => {
-    context.textAlign = index === 0 ? 'left' : index === rows.length - 1 ? 'right' : 'center';
+  reports.forEach(({ month }, index) => {
+    context.textAlign = index === 0 ? 'left' : index === reports.length - 1 ? 'right' : 'center';
     context.fillText(month, x(index), height - 8);
   });
 
   for (const [index, { color }] of series.entries()) {
-    const coordinates = rows.map((report, month) => [x(month), y(report[region][index])]);
+    const coordinates = reports.map((report, month) => [x(month), y(report[region][index])]);
     const lineColor = styles.getPropertyValue(`--${color}`).trim();
     context.strokeStyle = lineColor;
     context.fillStyle = lineColor;
@@ -93,35 +84,28 @@ function drawErrors(region, regionName) {
   plotTrend(regionalTrend, activeRegion, 15);
 }
 
-regionControls.addEventListener('click', ({ target }) => {
-  const selected = target.closest('button[data-region]');
-  if (!selected || selected.getAttribute('aria-pressed') === 'true') return;
+if (regionControls) {
+  regionControls.addEventListener('click', ({ target }) => {
+    const selected = target.closest('button[data-region]');
+    if (!selected || selected.getAttribute('aria-pressed') === 'true') return;
 
-  regionControls.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
-  selected.setAttribute('aria-pressed', 'true');
-  drawErrors(selected.dataset.region, selected.textContent);
-});
+    regionControls.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
+    selected.setAttribute('aria-pressed', 'true');
+    drawErrors(selected.dataset.region, selected.textContent);
+  });
+  drawErrors('US', 'ABD');
+}
 
-drawErrors('US', 'ABD');
-
-const trendResize = new ResizeObserver(entries => {
-  for (const { target } of entries) {
-    if (target === heroTrend) plotTrend(target, 'area', 15, texasAreaReports);
-    else plotTrend(target, activeRegion, 15);
-  }
-});
-trendResize.observe(heroTrend);
-trendResize.observe(regionalTrend);
-
-document.fonts.ready.then(() => {
-  plotTrend(heroTrend, 'area', 15, texasAreaReports);
-  plotTrend(regionalTrend, activeRegion, 15);
-});
+if (regionalTrend) {
+  const redrawTrend = () => plotTrend(regionalTrend, activeRegion, 15);
+  new ResizeObserver(redrawTrend).observe(regionalTrend);
+  document.fonts.ready.then(redrawTrend);
+}
 
 const satelliteTrack = document.querySelector('.satellite-track');
-const satelliteGroup = satelliteTrack.firstElementChild;
 
 function repeatSatelliteTiles() {
+  const satelliteGroup = satelliteTrack.firstElementChild;
   const tiles = [...satelliteGroup.children];
   for (const tile of tiles) {
     const copy = tile.cloneNode(true);
@@ -134,4 +118,4 @@ function repeatSatelliteTiles() {
   satelliteTrack.parentElement.classList.add('is-looping');
 }
 
-repeatSatelliteTiles();
+if (satelliteTrack) repeatSatelliteTiles();
