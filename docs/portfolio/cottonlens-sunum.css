@@ -161,8 +161,8 @@ section[id], article[id], div[id], footer[id], main[id] { scroll-margin-top: 86p
 .hero-chart figcaption { font-size: 20px; font-weight: 700; letter-spacing: -.025em; }
 .hero-chart .note { margin-top: 4px; }
 .trend-plot { display: block; width: 100%; height: 205px; margin: 15px 0 0; }
-.outcome-hero .hero-layout { padding-block: clamp(58px, 6.5vw, 96px) clamp(90px, 9vw, 135px); }
-.outcome-hero h1 { font-size: clamp(44px, 5.3vw, 78px); }
+.outcome-hero .hero-layout { padding-block: clamp(40px, 6vh, 96px) clamp(56px, 8vh, 120px); }
+.outcome-hero h1 { font-size: clamp(40px, min(5.3vw, 8vh), 78px); }
 .outcome-hero::after { transform: translate(-50%, 85%); }
 .outcome-hero .hero-description strong { color: var(--ink); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-top: 26px; }
@@ -187,7 +187,7 @@ section[id], article[id], div[id], footer[id], main[id] { scroll-margin-top: 86p
 .scorecard .note { border-top: 1px solid var(--line); padding-top: 14px; }
 .scorecard .note strong { color: var(--ink); }
 @media (min-width: 1000px) {
-  .outcome-hero .hero-layout { align-items: end; gap: clamp(50px, 9vw, 148px); padding-top: clamp(140px, 14vw, 218px); }
+  .outcome-hero .hero-layout { align-items: center; gap: clamp(50px, 9vw, 148px); min-height: calc(100svh - 77px); padding-block: clamp(20px, 4vh, 64px) clamp(96px, 13vh, 140px); }
 }
 @media (max-width: 760px) {
   .score-photo { height: 58%; object-position: 65% center; opacity: .56; }
@@ -197,7 +197,7 @@ section[id], article[id], div[id], footer[id], main[id] { scroll-margin-top: 86p
 .score-model { --score-color: var(--green); }
 .score-row dt { font-size: 14px; font-weight: 720; }
 .score-row dd { display: grid; gap: 9px; margin: 0; }
-.score-row strong { color: var(--score-color); font-size: clamp(39px, 5vw, 70px); line-height: 1.05; letter-spacing: -.07em; }
+.score-row strong { color: var(--score-color); font-size: clamp(36px, min(5vw, 7.5vh), 70px); line-height: 1.05; letter-spacing: -.07em; }
 .score-track { display: block; height: 7px; background: #e9fff21d; border-radius: 999px; }
 .score-track > span {
   display: block;
