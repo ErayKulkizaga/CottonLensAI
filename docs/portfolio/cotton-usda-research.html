@@ -135,11 +135,11 @@ html{scroll-behavior:smooth}
       <div><b>88 / 128</b><span>blind season comparisons closer than USDA, 1987–2011 (p = 0.007)</span></div>
       <div><b>67%</b><span>direction of USDA's next revision called on blind seasons (p = 0.012; Texas 79%)</span></div>
       <div><b>3.8% → 14.9%</b><span>Texas harvested-area error at 1 Sep, 1995–2011 vs 2012–2025</span></div>
-      <div><b>−40%</b><span>USDA's in-season Texas area error, cut in real time by one public signal (2008–2025)</span></div>
+      <div><b>14.6% → 8.0%</b><span>USDA's Sep–Dec Texas area error, cut in real time by one public signal (2008–2025, p = 0.0003)</span></div>
       <div><b>0.65</b><span>USDA's response to the poor-condition share, relative to the final crop's (2012–2025)</span></div>
       <div><b>3</b><span>forecasts locked for 2026: US crop, Texas area, Dec revision directions</span></div>
     </div>
-    <div class="verdict"><span class="pill ok">blind 1987–2011 · beats USDA, p = 0.007</span><span class="pill ok">next-revision direction · 67%, preregistered</span><span class="pill ok">Texas error · moved to harvested area</span><span class="pill mid">since 2012 · edge faded</span><span class="pill ok">OK/KS area · Sep–Dec, p = 0.045</span><span class="pill no">corn/soy correction · failed</span><span class="pill no">winter wheat area · no effect</span><span class="pill mid">sorghum · same sign, no gain</span><span class="pill no">market tests · null (p = 0.30, 0.08)</span><span class="pill no">GPU CNN · data-starved</span></div>
+    <div class="verdict"><span class="pill ok">blind 1987–2011 · beats USDA, p = 0.007</span><span class="pill ok">next-revision direction · 67%, preregistered</span><span class="pill ok">Texas error · moved to harvested area</span><span class="pill mid">since 2012 · edge faded</span><span class="pill ok">Texas 1 Aug area · p = 0.025</span><span class="pill ok">OK/KS area · Sep–Dec, p = 0.045</span><span class="pill mid">production · lower 5/5 months, p = 0.071 (fail)</span><span class="pill no">corn/soy correction · failed</span><span class="pill no">winter wheat area · no effect</span><span class="pill mid">sorghum · same sign, no gain</span><span class="pill no">market tests · null (p = 0.30, 0.08)</span><span class="pill no">GPU CNN · data-starved</span></div>
   </header>
 
   <section id="scale">
@@ -313,7 +313,7 @@ html{scroll-behavior:smooth}
       <thead><tr><th>Texas report, 2008–2025</th><th>USDA area error %</th><th>Adjusted area error %</th></tr></thead>
       <tbody><tr><td>1 Sep</td><td>12.8</td><td>7.9</td></tr><tr><td>1 Oct</td><td>13.2</td><td>7.6</td></tr><tr><td>1 Nov</td><td>12.6</td><td>7.0</td></tr><tr><td>1 Dec</td><td>12.6</td><td>7.3</td></tr></tbody>
     </table></div>
-    <p class="note">Texas was the discovery state, so this is a demonstration (p = 0.0003), not confirmation. Independent test, never examined before: Oklahoma + Kansas cotton show the same sign (corr −0.62) and lower error in all four months. Restoring omitted zero categories changed the pooled p-value from 0.056 to 0.045. Winter wheat shows no effect. Grain sorghum (T54, Kansas + Texas) shows the same signature (corr −0.44) but no usable correction, because USDA's sorghum area errors are already small (about 4–7%). The mechanism generalises in sign; a useful correction appears only where USDA's area error is large. Drought frequency did not change between periods; the response of abandonment to poor condition did. Texas 2026 harvested area is locked at 3,258,029 acres, −16.5% vs USDA's 1 Nov figure.</p>
+    <p class="note">Errors in this table are relative to the forecast. With the standard MAPE (relative to the final), the Sep–Dec error is 14.6% → 8.0% (T51 amendment 1). A separate preregistered test extends the correction to the 1 Aug report: 15.6% → 12.2%, better in 13 of 18 seasons, p = 0.025 (T56). Texas was the discovery state, so this is a demonstration (p = 0.0003), not confirmation. Independent test, never examined before: Oklahoma + Kansas cotton show the same sign (corr −0.62) and lower error in all four months. Restoring omitted zero categories changed the pooled p-value from 0.056 to 0.045. Winter wheat shows no effect. Grain sorghum (T54, Kansas + Texas) shows the same signature (corr −0.44) but no usable correction, because USDA's sorghum area errors are already small (about 4–7%). The mechanism generalises in sign; a useful correction appears only where USDA's area error is large. Drought frequency did not change between periods; the response of abandonment to poor condition did. Texas 2026 harvested area is locked at 3,258,029 acres, −16.5% vs USDA's 1 Nov figure.</p>
   </section>
 
   <section id="momentum">
@@ -399,7 +399,7 @@ html{scroll-behavior:smooth}
     </table></div>
     <p class="note">The monitor computed these independently from the public text and matched the research locks exactly.</p>
     <p class="note">A replay of Nov 2025 met real failures: the October report was cancelled, and condition reports paused during the shutdown. The monitor used the September report for the revision and fell back to USDA for the area, as designed.</p>
-    <p class="note">Baselines (T51): on Texas area the anchoring model beats USDA (7.0% vs 11.4% error) and past-bias corrections (9.6%). Area-corrected production is better than USDA in 4 of 4 months, but p = 0.135, which is not yet significant. On the longest history (T53, 2001–2025) the gain stays in the post-2008 seasons (4/4 months, p = 0.12); earlier seasons had almost no area error to correct.</p>
+    <p class="note">Baselines (T51): on Texas area the anchoring model beats USDA (7.0% vs 11.4% error) and past-bias corrections (9.6%). Area-corrected production is better than USDA in 4 of 4 months, but p = 0.135, which is not yet significant. T56 scales abandoned dryland acres by their historical yield ratio (about 0.72, no free parameter): production error is lower than USDA's in all five months (Aug–Dec) for Texas and the US, and the early-season p-value falls to 0.071 (US, 6.27% → 5.66%) and 0.078 (Texas), still above the preregistered 0.05 gate, so it counts as a fail. On the longest history (T53, 2001–2025) the gain stays in the post-2008 seasons (4/4 months, p = 0.12); earlier seasons had almost no area error to correct.</p>
   </section>
 
   <section id="open">
