@@ -13,6 +13,7 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import pandas as pd
@@ -29,8 +30,15 @@ def get(url, accept='application/json'):
             return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'research-client', 'Accept': accept}),
                                           timeout=180).read()
         except urllib.error.HTTPError as exc:
-            if exc.code == 400:  # QuickStats answers 400 when a query has no rows; 403/429 are throttling: retry
-                raise SystemExit(f'http {exc.code}')
+            if exc.code == 400:
+                if url.startswith('https://quickstats.nass.usda.gov/'):
+                    try:
+                        errors = json.loads(exc.read()).get('error', [])
+                    except (ValueError, AttributeError):
+                        errors = []
+                    if errors in (['no data'], ['no records'], ['no data found']):
+                        return b'{"data":[]}'
+                raise SystemExit('http 400') from None
             time.sleep(10 * (k + 1))
         except OSError:
             time.sleep(10 * (k + 1))
@@ -59,23 +67,25 @@ def cmd_qs(root):
                                   reference_period_desc='YEAR'), key, y))['data']
         rows += [{'year': y, 'planted_final': float(r['Value'].replace(',', ''))} for r in d
                  if r.get('prodn_practice_desc') == 'ALL PRODUCTION PRACTICES' and r['reference_period_desc'] == 'YEAR']
-    pd.DataFrame(rows).to_csv(out / 'tx_planted_final.csv', index=False)
     cond = []
     for y in range(2000, 2026):
         for unit in ('PCT POOR', 'PCT VERY POOR'):
             q = dict(source_desc='SURVEY', commodity_desc='COTTON', statisticcat_desc='CONDITION', unit_desc=unit,
                      agg_level_desc='STATE', state_alpha='TX', year=str(y), format='JSON', key=key)
             import urllib.parse
-            try:
-                d = json.loads(get('https://quickstats.nass.usda.gov/api/api_GET/?' + urllib.parse.urlencode(q)))['data']
-            except SystemExit:
-                d = []
+            d = json.loads(get('https://quickstats.nass.usda.gov/api/api_GET/?' + urllib.parse.urlencode(q)))['data']
             for r in d:
                 s = str(r.get('Value', '')).strip()
                 v = 0.0 if s in ('-', '(Z)') else float(s) if s.replace('.', '', 1).isdigit() else None
                 if r.get('week_ending') and v is not None:
                     cond.append({'year': y, 'unit': unit, 'week_ending': r['week_ending'], 'v': v})
-    pd.DataFrame(cond).to_csv(out / 'tx_condition.csv', index=False)
+    if not rows or not cond:
+        raise ValueError('QuickStats returned no planted area or condition records')
+    with TemporaryDirectory(dir=out) as staging:
+        for name, records in (('tx_planted_final.csv', rows), ('tx_condition.csv', cond)):
+            pd.DataFrame(records).to_csv(Path(staging) / name, index=False)
+        for source in Path(staging).iterdir():
+            source.replace(out / source.name)
     print('planted rows', len(rows), 'condition rows', len(cond))
 
 

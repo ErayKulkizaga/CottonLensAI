@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+import pytest
 
 from research.crop_nowcast.stack import ensemble, grid
 
@@ -217,11 +218,13 @@ def test_monitor_parse_report_skips_contents_and_area_only_tables():
     assert rel.month == 9 and rows['TX'] == (3600.0, 693.0, 5200.0) and rows['US'][2] == 12915.0
 
 
-def test_monitor_publish_writes_latest_and_errors_once_finals_exist(tmp_path):
+def test_monitor_publish_writes_latest_and_errors_once_finals_exist(tmp_path, monkeypatch):
     import json
 
     from research.monitor import publish
     from research.monitor.monitor import append
+
+    assert publish.err(0, 10) == '-100.0%'
 
     log = tmp_path / 'log.jsonl'
     append(log, {'report': '2026-11', 'release': '2026-11-10', 'status': 'ok', 'model_version': 'model_v2',
@@ -230,10 +233,13 @@ def test_monitor_publish_writes_latest_and_errors_once_finals_exist(tmp_path):
                              'tx_harvested_acres': {'value': 8, 'status': 'model', 'interval80': [7, 9]}}})
     finals = tmp_path / 'finals.json'
     finals.write_text(json.dumps({'2026': {'us_production_bales': 98.0}}), encoding='utf-8')
-    publish.FINALS = finals
+    monkeypatch.setattr(publish, 'FINALS', finals)
+    append(log, {'report': '2026-10', 'release': '2026-10-10', 'status': 'ok', 'model_version': 'model_v2',
+                 'usda': {}, 'outputs': {}})
     assert publish.main(['--log', str(log), '--out', str(tmp_path / 'site')]) == 0
     assert json.loads((tmp_path / 'site/latest.json').read_text(encoding='utf-8'))['report'] == '2026-11'
     page = (tmp_path / 'site/index.html').read_text(encoding='utf-8')
+    assert 'Latest: <b>2026-11</b>' in page
     assert '+2.0%' in page and '+0.0%' in page  # USDA 100 vs final 98; monitor 98 vs 98
 
 
@@ -273,6 +279,8 @@ def test_monitor_rejects_malformed_month():
     from research.monitor.monitor import main
 
     assert main(['run', '2026-11; echo injected']) == 2
+    assert main(['run', '2026-13']) == 2
+    assert main(['typo', '2026-11']) == 2
 
 
 def test_pvp_at_preserves_weeks_with_omitted_zero_category():
@@ -301,13 +309,58 @@ def test_monitor_clamps_extreme_tx_revision_and_skips_dec_next_direction(monkeyp
     monkeypatch.setattr(mon, 'git_commit', lambda: 'test')
     monkeypatch.setattr(mon, 'condition_tx', lambda ref: (ref - dt.timedelta(days=5), 0.4, 'sha', '/c.txt'))
 
-    nov = mon.build_record(2026, 11)  # log(2.0) > 0.5 -> clamped to r=0 so TX production passes USDA through
+    nov = mon.build_record(2026, 11)
     assert nov['status'] == 'partial_fallback'
-    assert nov['outputs']['tx_production_bales']['value'] == 10_000_000
+    assert nov['outputs']['tx_production_bales'] == {'value': 10_000_000, 'status': 'fallback_usda'}
     assert 'next_revision_direction' in nov['outputs']
 
     dec = mon.build_record(2026, 12)
     assert 'next_revision_direction' not in dec['outputs']
+    for ratio in (0.49, 0.5, 0.55, 1.5, 1.6):
+        reports[11] = report(ratio)
+        output = mon.build_record(2026, 11)['outputs']['tx_production_bales']
+        assert output['status'] == ('model' if 0.5 <= ratio <= 1.5 else 'fallback_usda')
+
+
+def test_revision_score_requires_a_prior_call_and_observed_change():
+    from research.monitor.publish import direction_results
+
+    nov = {'report': '2026-11', 'logged_utc': '2026-11-16T19:00:00Z',
+           'outputs': {'next_revision_direction': {'TX': 'down', 'US': 'down'}},
+           'usda': {'tx_production_bales': 50, 'us_production_bales': 100}}
+    dec = {'report': '2026-12', 'release': '2026-12-10', 'usda': {'tx_production_bales': 50, 'us_production_bales': 98}}
+    result = direction_results([nov, dec])
+    assert 'US: called down, USDA down (correct)' in result
+    assert 'TX: called down, USDA unchanged (unscored)' in result
+    nov['logged_utc'] = '2026-12-11T00:00:00Z'
+    assert direction_results([nov, dec]) == ''
+
+
+def test_m1_outage_preserves_cached_inputs(tmp_path, monkeypatch):
+    from research.crop_nowcast import m1_data, nass_pull
+
+    def outage(*args):
+        raise SystemExit('failed QuickStats')
+
+    files = [tmp_path / name for name in ('tx_planted_final.csv', 'tx_condition.csv')]
+    for path in files:
+        path.write_bytes(b'existing')
+    monkeypatch.setattr(nass_pull, 'nass_key', lambda: 'fixture')
+    monkeypatch.setattr(nass_pull, 'fetch', lambda *args: b'{"data":[]}')
+    monkeypatch.setattr(m1_data, 'get', outage)
+    with pytest.raises(SystemExit, match='failed QuickStats'):
+        m1_data.cmd_qs(tmp_path)
+    assert all(path.read_bytes() == b'existing' for path in files)
+
+
+def test_t56_requires_pre_2008_input(tmp_path):
+    from research.crop_nowcast.t56_production import practice_yields
+
+    with pytest.raises(FileNotFoundError, match='state_yield_2000_2007.csv'):
+        practice_yields(tmp_path)
+    (tmp_path / 'state_yield_2000_2007.csv').write_text('state,year,practice,v\n', encoding='utf-8')
+    with pytest.raises(ValueError, match='No pre-2008 practice yields'):
+        practice_yields(tmp_path)
 
 
 def test_t56_marginal_yield_scaling_avoids_full_area_overshoot():
@@ -315,7 +368,7 @@ def test_t56_marginal_yield_scaling_avoids_full_area_overshoot():
 
     rng = np.random.default_rng(7)
     cond_rows, panel_rows, yield_rows = [], [], []
-    for y in range(2000, 2026):
+    for y in range(2000, 2027):  # include one later season to check the frozen evaluation window
         yield_rows += [
             {'state': 'TX', 'year': y, 'practice': 'NON-IRRIGATED', 'v': 330.0},
             {'state': 'TX', 'year': y, 'practice': 'ALL PRODUCTION PRACTICES', 'v': 600.0},
@@ -346,5 +399,8 @@ def test_t56_marginal_yield_scaling_avoids_full_area_overshoot():
     assert np.isclose(dryland_rho(piv, 'TX', 2015), 0.55)
     assert dryland_rho(piv, 'KS', 2015) == 1.0
     res = evaluate_panel(pd.DataFrame(panel_rows), pd.DataFrame(cond_rows), piv)
+    assert res['A1_tx_aug_area']['seasons'] == [2008, 2025, 18]
+    assert res['A2_okks_aug_area_loso']['months']['AUG']['seasons'] == 26
+    assert res['B3_us_early_production']['by_month']['AUG']['seasons'] == 18
     assert res['A1_tx_aug_area']['pass'] and res['A2_okks_aug_area_loso']['pass']
     assert res['B1_tx_early_production']['pass'] and res['B3_us_early_production']['pass']

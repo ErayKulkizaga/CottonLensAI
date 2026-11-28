@@ -41,15 +41,18 @@ def cmd_pull(out_dir):
                     s = str(r.get('Value', '')).replace(',', '').strip()
                     if s.replace('.', '', 1).isdigit():
                         rows.append({'state': st, 'year': y, 'practice': r['prodn_practice_desc'], 'v': float(s)})
+    if not rows:
+        raise ValueError('QuickStats returned no pre-2008 practice yields')
     pd.DataFrame(rows).to_csv(out / 'state_yield_2000_2007.csv', index=False)
     print('saved pre-2008 practice yields:', len(rows))
 
 
 def practice_yields(t56_dir):
-    parts = []
     p0 = Path(t56_dir) / 'state_yield_2000_2007.csv'
-    if p0.exists() and p0.stat().st_size > 5:
-        parts.append(pd.read_csv(p0))
+    early = pd.read_csv(p0, usecols=['state', 'year', 'practice', 'v'])
+    if early.empty:
+        raise ValueError(f'No pre-2008 practice yields in {p0}')
+    parts = [early]
     d = pd.DataFrame(json.loads((O / 'crop-nowcast-t39/nass/state_yield.json').read_text())['data'])
     d = d[(d.reference_period_desc == 'YEAR') & d.state_alpha.isin(PLAINS)].copy()
     d['v'] = pd.to_numeric(d.Value.str.replace(',', ''), errors='coerce')
@@ -143,6 +146,7 @@ def score_early_prod(df, months=EARLY):
 
 
 def evaluate_panel(panel, cond, piv):
+    panel = panel[panel.year.between(2000, 2025)]  # frozen T56 evaluation window, including LOSO training
     plains = panel[panel.state.isin(PLAINS)].copy()
     plains['pvp'] = [pvp_at(cond, 'COTTON', s, int(y), ALL_M[m]) for s, y, m in zip(plains.state, plains.year, plains.month)]
     plains['e_area'] = np.log(plains.area_final / plains.area)
