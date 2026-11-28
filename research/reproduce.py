@@ -38,6 +38,8 @@ STEPS = [
      't51-area-production-amendment1-20261128.json'),
     ('T49 amendment 1: OK+KS anchoring PASS (p 0.045)', [f'{CN}/t49_anchoring.py', 'run', O / 't49', '{out}'], {},
      't49-anchoring-amendment1-20261128.json'),
+    ('T56 1 Aug area PASS (p 0.025) & early production (US p 0.071)', [f'{CN}/t56_production.py', 'run', O / 't56', '{out}'], {},
+     't56-early-production-20261128.json'),
     ('T50 next-revision direction (67%, p 0.012)', [f'{CN}/t50_revision_direction.py', '{out}'], {},
      't50-revision-direction-20261116.json'),
     # shortcut: pools the committed per-era results (t47-rolling, t45-blind); the two eras themselves are not re-run here

@@ -48,3 +48,27 @@ For state `s ∈ {TX, OK, KS}`, report month `m ∈ {AUG, SEP, OCT}` (primary pr
 - **Pass B3 (`US` national early-season production, `AUG–OCT`):** US MAPE < USDA in **3 of 3** months (`AUG, SEP, OCT`) and pooled early-season year-block `p < 0.05`.
 
 Secondary check (reported, no pass claim): `NOV` and `DEC` under the same formula, testing whether post-ginning offset (`B2`) eliminates the gain in late reports.
+
+## Result (28 Nov 2026, single run after preregistration commit `71a477ac1`)
+Evidence: `research/evidence/t56-early-production-20261128.json`. Historical Texas `rho` (non-irrigated / all-practices yield) ranged over `0.715–0.742`.
+
+### Part A · 1 August (`AUG`) harvested area
+| Setting | USDA error (%) | Past-bias (%) | Anchoring (%) | Wins / seasons | Year-block p | Verdict |
+|---|---|---|---|---|---|---|
+| **A1 · Texas `1 Aug` (rolling 2008–2025, MAPE)** | 15.6 | 12.7 | **12.2** | 13 / 18 | **0.0248** | **PASS** |
+| **A2 · Oklahoma + Kansas `1 Aug` (LOSO 2000–2025, log MAE)** | 19.6 | — | 18.8 | corr −0.22 (95% ub −0.08) | 0.333 | **FAIL** (sign passes; prediction p misses 0.05) |
+
+### Part B · Early-season pre-ginning cotton production (`AUG, SEP, OCT`, rolling `2008–2025`, MAPE %)
+| Setting | Aug (USDA → model, p) | Sep (USDA → model, p) | Oct (USDA → model, p) | Pooled Aug–Oct | Months better | Wins / losses | Pooled year-block p | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| **B1 · Texas (`TX`)** | 17.5 → **16.5** (0.21) | 14.0 → **12.1** (0.094) | 14.1 → **11.0** (**0.014**) | 15.3 → **13.3** (unscaled 13.0) | **3 / 3** | 11 / 7 | **0.0782** | **FAIL** |
+| **B2 · Oklahoma + Kansas (`OK + KS`, independent)** | 29.4 → 29.5 (0.54) | 17.3 → **15.5** (**0.0055**) | 14.4 → **12.7** (0.12) | 20.6 → **19.5** | **2 / 3** | 13 / 5 | **0.0781** | **FAIL** |
+| **B3 · United States (`US` national total)** | 7.37 → **6.48** (**0.0236**) | 5.84 → **5.24** (0.101) | 5.52 → **5.22** (0.267) | 6.27 → **5.66** | **3 / 3** | 10 / 8 | **0.0706** | **FAIL** |
+
+**Secondary late-season (`NOV, DEC`) check:**
+- Texas `NOV`: `9.85% → 7.95%`; `DEC`: `6.29% → 5.18%` (`marginal_rho` beats `unscaled_area` `5.82%` in Dec, confirming that scaling down the area cut prevents post-ginning overshoot; pooled `NOV–DEC` `p = 0.110`).
+- United States `NOV`: `3.99% → 3.59%`; `DEC`: `2.96% → 2.74%` (`p = 0.233`).
+
+**Reading:**
+1. **1 August Texas harvested area (`A1`) passes (`p = 0.0248`, 13/18 seasons).** Anchoring now beats USDA statistically significantly in **all five monthly reports (`Aug–Dec`)** for Texas harvested area.
+2. **Production improves in every single report month (`5/5` in Texas and `5/5` in the US) and cuts the pooled p-value from `0.135` (`T51-C`) to `0.071–0.078`, but misses the pre-declared `0.05` gate.** Notable single-month cells (`US Aug` `7.37% → 6.48%`, `p = 0.024`; `TX Oct` `14.1% → 11.0%`, `p = 0.014`; `OK+KS Sep` `17.3% → 15.5%`, `p = 0.0055`) show real early-season signal, yet across `18` annual harvests post-cutoff yield variance keeps the pooled 3-month p-values at the 7–8% level (`p = 0.071` US, `0.078` TX and OK+KS). Therefore the honest verdict stands: **we do not claim a 5%-significant edge on total cotton production (bales).**

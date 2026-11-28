@@ -4,16 +4,17 @@ ABD pamuk rekoltesi ve pamuk vadeli fiyatı üzerine bir araştırma projesi. Pr
 
 Her test, verisine bakılmadan önce yazılıp git'e kaydedildi. Başarısız sonuçlar da saklanıyor.
 
-## Sonuçlar (17 Kasım 2026)
+## Sonuçlar (28 Kasım 2026 güncellemesi)
 
 | İddia | Kanıt | Durum |
 |---|---|---|
-| Teksas hasat alanında USDA'dan daha isabetli | Hata %11,4 → %7,0 (2008–2025, p = 0,0005) | Kanıtlı; Teksas keşif eyaleti |
+| Teksas hasat alanında USDA'dan daha isabetli (Ağu–Ara, 5/5 ay) | Eyl–Ara MAPE %14,6 → %8,0 (p = 0,0003; T51 ek-1); 1 Ağu %15,6 → %12,2 (p = 0,025; T56-A1) | **Kanıtlı** |
+| Hasat alanı düzeltmesi bağımsız pamuk eyaletlerinde de çalışıyor | Oklahoma + Kansas (Eyl–Ara, 4/4 ay), r = −0,62, p = 0,045 (T49 ek-1; sıfır-kategori ayrıştırma düzeltmesi) | **Kanıtlı** (bağımsız eyaletler) |
 | USDA'nın Teksas hatası 2012'de verimden hasat alanına kaydı | Eylül alan hatası %3,8 → %14,9; Chow testi p = 0,0005 | Kanıtlı |
 | USDA, kötü ürün durumuna gerekenin üçte ikisi kadar tepki veriyor | Oran 0,65–0,69; korelasyon −0,82 ile −0,88 | Kanıtlı |
 | Kör sezonlarda üretim tahmini USDA'dan daha yakın | 23 sezon, 88/128 karşılaştırma, p = 0,007 | Kanıtlı; dönemleri birleştirme kararı sonradan alındı |
 | USDA'nın bir sonraki revizyon yönü öngörülebilir | Kör pamukta %67, p = 0,012 (ön kayıtlı) | Eski dönemde var; 2012 sonrasında yok (%43) |
-| Bugünkü üretim tahmini USDA'dan anlamlı ölçüde iyi | p = 0,12–0,19 | Hayır; alan ve verim hataları birbirini dengeliyor |
+| Bugünkü toplam üretim tahmini (balya) USDA'dan anlamlı ölçüde iyi | 5/5 ayda daha düşük hata (ABD Ağu–Eki %6,27 → %5,66, p = 0,071; TX %15,3 → %13,3, p = 0,078; T56) | **Hayır (%5 eşiğinde)**; yön tutarlı (%7–8 düzeyi), alan–verim dengelenmesi kazancı sınırlıyor |
 | Piyasada para kazandırır | T52 p = 0,30; T55 p = 0,082 | Hayır |
 | Tahmin aralıkları kalibre | Gerçek zamanlı kapsama %83 / %93 | Evet, ama geniş (%80 aralık için ±%16) |
 
@@ -51,7 +52,7 @@ Büyük veri ve ara çıktılar `output/` klasöründe tutulur ve git'e girmez.
 
 ## Çalıştırma
 
-Rekolte araştırmasının ana sonuçlarını (Teksas alan sonucu T51, T50 ve birleşik kör test dahil) yeniden üretmek; 10/10 sonuç eşleşir. Girdiler `output/` altında, parquet için `pyarrow` gerekir:
+Rekolte araştırmasının ana sonuçlarını (Teksas alan sonucu T51, bağımsız OK+KS T49 ek-1, T56 1 Ağustos/üretim, T50 ve birleşik kör test dahil) yeniden üretmek; 13/13 sonuç eşleşir. Girdiler `output/` altında, parquet için `pyarrow` gerekir:
 
 ```bash
 python research/reproduce.py

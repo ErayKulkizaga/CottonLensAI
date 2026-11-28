@@ -1,0 +1,199 @@
+{
+ "A1_tx_aug_area": {
+  "seasons": [
+   2008,
+   2025,
+   18
+  ],
+  "usda_mape": 15.60387867374475,
+  "bias_mape": 12.697817087681683,
+  "anchor_mape": 12.23094232212772,
+  "p_vs_usda": 0.02475,
+  "p_vs_bias": 0.19155,
+  "years_won_vs_usda": 13,
+  "pass": true
+ },
+ "A2_okks_aug_area_loso": {
+  "pooled_corr": -0.2220881697972666,
+  "pooled_corr_upper95_one_sided": -0.0791596351977879,
+  "mean_gain_log_pts": 0.4451103422988407,
+  "year_block_p": 0.3328,
+  "months_better": 1,
+  "n_months": 1,
+  "pass_sign": true,
+  "pass_prediction": false,
+  "pass": false,
+  "months": {
+   "AUG": {
+    "rows": 47,
+    "seasons": 26,
+    "mae_usda_pct": 19.552887949914062,
+    "mae_adjusted_pct": 18.804732933002608,
+    "corr_pvp_e": -0.2220881697972666
+   }
+  }
+ },
+ "B1_tx_early_production": {
+  "by_month": {
+   "AUG": {
+    "seasons": 18,
+    "usda_mape": 17.53945779918664,
+    "marginal_rho_mape": 16.498161947309704,
+    "unscaled_area_mape": 16.122760530944944,
+    "month_p_vs_usda": 0.21105
+   },
+   "SEP": {
+    "seasons": 18,
+    "usda_mape": 14.029258793131298,
+    "marginal_rho_mape": 12.116969287409066,
+    "unscaled_area_mape": 11.721339146879286,
+    "month_p_vs_usda": 0.0935
+   },
+   "OCT": {
+    "seasons": 16,
+    "usda_mape": 14.107814564467338,
+    "marginal_rho_mape": 11.015478902608375,
+    "unscaled_area_mape": 10.868100766479312,
+    "month_p_vs_usda": 0.01445
+   }
+  },
+  "months_better_than_usda": 3,
+  "n_months": 3,
+  "pooled_usda_mape": 15.268498686407696,
+  "pooled_marginal_rho_mape": 13.294615858974462,
+  "pooled_unscaled_area_mape": 12.982373201240488,
+  "mean_gain_pts": 1.756776058027051,
+  "years_won": 11,
+  "years_lost": 7,
+  "year_block_p": 0.0782,
+  "pass": false
+ },
+ "B2_okks_early_production": {
+  "by_month": {
+   "AUG": {
+    "seasons": 18,
+    "usda_mape": 29.357273388312265,
+    "marginal_rho_mape": 29.49266534527044,
+    "unscaled_area_mape": 29.41971014102941,
+    "month_p_vs_usda": 0.5438
+   },
+   "SEP": {
+    "seasons": 18,
+    "usda_mape": 17.30606841328231,
+    "marginal_rho_mape": 15.54472194820996,
+    "unscaled_area_mape": 15.538013684795617,
+    "month_p_vs_usda": 0.0055
+   },
+   "OCT": {
+    "seasons": 16,
+    "usda_mape": 14.41598773117271,
+    "marginal_rho_mape": 12.74850024089514,
+    "unscaled_area_mape": 13.255234311246904,
+    "month_p_vs_usda": 0.11935
+   }
+  },
+  "months_better_than_usda": 2,
+  "n_months": 3,
+  "pooled_usda_mape": 20.588383771682036,
+  "pooled_marginal_rho_mape": 19.512480291095564,
+  "pooled_unscaled_area_mape": 19.64082265086156,
+  "mean_gain_pts": 1.0297284613503235,
+  "years_won": 13,
+  "years_lost": 5,
+  "year_block_p": 0.0781,
+  "pass": false
+ },
+ "B3_us_early_production": {
+  "by_month": {
+   "AUG": {
+    "seasons": 18,
+    "usda_mape": 7.374891477817458,
+    "marginal_rho_mape": 6.482714989657314,
+    "unscaled_area_mape": 6.311794740584147,
+    "month_p_vs_usda": 0.0236
+   },
+   "SEP": {
+    "seasons": 18,
+    "usda_mape": 5.843849774520795,
+    "marginal_rho_mape": 5.239876706239176,
+    "unscaled_area_mape": 5.072683462259927,
+    "month_p_vs_usda": 0.1006
+   },
+   "OCT": {
+    "seasons": 16,
+    "usda_mape": 5.522447247734149,
+    "marginal_rho_mape": 5.220389641306683,
+    "unscaled_area_mape": 5.136017229800105,
+    "month_p_vs_usda": 0.26665
+   }
+  },
+  "months_better_than_usda": 3,
+  "n_months": 3,
+  "pooled_usda_mape": 6.2749326635737495,
+  "pooled_marginal_rho_mape": 5.664093938212379,
+  "pooled_unscaled_area_mape": 5.52109391015375,
+  "mean_gain_pts": 0.562511532850263,
+  "years_won": 10,
+  "years_lost": 8,
+  "year_block_p": 0.0706,
+  "pass": false
+ },
+ "secondary_tx_late_production": {
+  "by_month": {
+   "NOV": {
+    "seasons": 18,
+    "usda_mape": 9.852209884097638,
+    "marginal_rho_mape": 7.950524240450729,
+    "unscaled_area_mape": 7.852094910119926,
+    "month_p_vs_usda": 0.06705
+   },
+   "DEC": {
+    "seasons": 18,
+    "usda_mape": 6.287937846265678,
+    "marginal_rho_mape": 5.175343525565305,
+    "unscaled_area_mape": 5.815057476600673,
+    "month_p_vs_usda": 0.18845
+   }
+  },
+  "months_better_than_usda": 2,
+  "n_months": 2,
+  "pooled_usda_mape": 8.070073865181657,
+  "pooled_marginal_rho_mape": 6.562933883008017,
+  "pooled_unscaled_area_mape": 6.833576193360299,
+  "mean_gain_pts": 1.5071399821736398,
+  "years_won": 11,
+  "years_lost": 7,
+  "year_block_p": 0.1097
+ },
+ "secondary_us_late_production": {
+  "by_month": {
+   "NOV": {
+    "seasons": 18,
+    "usda_mape": 3.993953611377488,
+    "marginal_rho_mape": 3.5941877757745737,
+    "unscaled_area_mape": 3.5909566152650254,
+    "month_p_vs_usda": 0.18685
+   },
+   "DEC": {
+    "seasons": 18,
+    "usda_mape": 2.961857555531711,
+    "marginal_rho_mape": 2.741766960936294,
+    "unscaled_area_mape": 2.8034881493220474,
+    "month_p_vs_usda": 0.2961
+   }
+  },
+  "months_better_than_usda": 2,
+  "n_months": 2,
+  "pooled_usda_mape": 3.4779055834545995,
+  "pooled_marginal_rho_mape": 3.167977368355434,
+  "pooled_unscaled_area_mape": 3.197222382293536,
+  "mean_gain_pts": 0.3099282150991656,
+  "years_won": 12,
+  "years_lost": 6,
+  "year_block_p": 0.23285
+ },
+ "rho_tx_range": [
+  0.7149,
+  0.7421
+ ]
+}
