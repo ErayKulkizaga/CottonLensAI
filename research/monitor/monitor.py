@@ -159,10 +159,15 @@ def build_record(year, month):
             corr += v * np.exp(b * r / sd)
             base += v
         r_tx = np.log(vals['TX'] / prev[1]['TX'])
+        if abs(r_tx) > 0.5:
+            r_tx = 0.0
         rec['outputs']['us_production_bales'] = {'value': round(vals['US'] * corr / base), 'status': 'model'}
         rec['outputs']['tx_production_bales'] = {'value': round(vals['TX'] * np.exp(b * r_tx / sd)), 'status': 'model'}
-        rec['outputs']['next_revision_direction'] = {'US': 'up' if prev[1]['US'] < vals['US'] else 'down' if prev[1]['US'] > vals['US'] else 'no call',
-                                                    'TX': 'up' if prev[1]['TX'] < vals['TX'] else 'down' if prev[1]['TX'] > vals['TX'] else 'no call'}
+        if m != 'DEC':
+            rec['outputs']['next_revision_direction'] = {
+                'US': 'up' if prev[1]['US'] < vals['US'] else 'down' if prev[1]['US'] > vals['US'] else 'no call',
+                'TX': 'up' if prev[1]['TX'] < vals['TX'] else 'down' if prev[1]['TX'] > vals['TX'] else 'no call',
+            }
     else:
         reasons.append('momentum gates failed: USDA production passed through')
         rec['outputs']['us_production_bales'] = {'value': vals.get('US'), 'status': 'fallback_usda'}

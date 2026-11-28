@@ -75,3 +75,16 @@ The anchoring model beats USDA and both bias baselines. The condition signal add
 - A break in the relation between condition and Texas area error is strongly supported, but its date is not pinned to 2012. The evidence fits a gradual change or a later break.
 
 **E · Point-in-time audit:** both tests pass. Every condition week used was released by the survey date, and later weeks cannot change the value used. Rolling fits use only past seasons.
+
+## Amendment 1 (28 Nov 2026, metric denominator fix; original evidence kept)
+In `t51_area_production.py`, line 83 computed percentage area error as `100 * |expm1(e - eh)| = 100 * |H_final / H_hat - 1|` (dividing by the *forecast* `H_hat`), whereas every other scorer in the repository — including lines 75–76 of the same script for production — computes standard MAPE dividing by the *final* (`100 * |H_hat / H_final - 1| = 100 * |expm1(eh - e)|`). Because USDA overstates Texas area in drought seasons (`H_USDA > H_final`), dividing by `H_USDA` understated USDA's percentage error and compressed the anchoring gain.
+
+The original file `research/evidence/t51-area-production-20261116.json` is kept unchanged. Running with `--mape-by-final` (`research/evidence/t51-area-production-amendment1-20261128.json`) gives standard MAPE on the identical predictions:
+
+| Model (MAPE vs final %) | Sep | Oct | Nov | Dec | All | Anchoring better, p |
+|---|---|---|---|---|---|---|
+| USDA | 14.5 | 15.1 | 14.3 | 14.3 | **14.6** | 0.0003 |
+| Past-mean bias | 11.0 | 11.6 | 11.3 | 11.5 | 11.3 | 0.0039 |
+| **Anchoring** | **8.4** | **8.3** | **7.6** | **7.9** | **8.0** | — |
+
+Sections B, C (`p = 0.135`, already divided by `P_final`), D and E are unaffected.

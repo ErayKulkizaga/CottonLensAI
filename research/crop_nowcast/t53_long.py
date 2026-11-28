@@ -17,7 +17,7 @@ from research.crop_nowcast import momentum as M
 from research.crop_nowcast.nass_pull import fetch, nass_key
 from research.crop_nowcast.state_model import nass_state
 from research.crop_nowcast.t47_blind_old import ocr_rows
-from research.crop_nowcast.t49_anchoring import pvp_at, qs
+from research.crop_nowcast.t49_anchoring import _num_or_zero, pvp_at, qs
 from research.crop_nowcast.t51_area_production import block_p, ols
 
 O = ROOT / 'output'
@@ -34,9 +34,10 @@ def cmd_pull(root):
         for unit in ('PCT POOR', 'PCT VERY POOR'):
             for r in qs(key, commodity_desc='COTTON', statisticcat_desc='CONDITION', unit_desc=unit, agg_level_desc='STATE',
                         state_alpha='TX', year=str(y)):
-                if r.get('week_ending') and r['Value'].strip().replace('.', '').isdigit():
+                v = _num_or_zero(r.get('Value', ''))
+                if r.get('week_ending') and v is not None:
                     cond.append({'crop': 'COTTON', 'state': 'TX', 'year': y, 'unit': unit, 'week_ending': r['week_ending'],
-                                 'v': float(r['Value'])})
+                                 'v': v})
     pd.DataFrame(cond).to_csv(out / 'tx_condition_1986_1999.csv', index=False)
     fin = []
     for y in range(1985, 1995):

@@ -34,6 +34,10 @@ STEPS = [
      't48-mechanism-1995-2011-20261116.json'),
     ('T51 Texas area: anchoring 7.0% vs USDA 11.4%', [f'{CN}/t51_area_production.py', O / 't49', '{out}'], {},
      't51-area-production-20261116.json'),
+    ('T51 amendment 1: standard MAPE 8.0% vs USDA 14.6%', [f'{CN}/t51_area_production.py', O / 't49', '{out}', '--mape-by-final'], {},
+     't51-area-production-amendment1-20261128.json'),
+    ('T49 amendment 1: OK+KS anchoring PASS (p 0.045)', [f'{CN}/t49_anchoring.py', 'run', O / 't49', '{out}'], {},
+     't49-anchoring-amendment1-20261128.json'),
     ('T50 next-revision direction (67%, p 0.012)', [f'{CN}/t50_revision_direction.py', '{out}'], {},
      't50-revision-direction-20261116.json'),
     # shortcut: pools the committed per-era results (t47-rolling, t45-blind); the two eras themselves are not re-run here

@@ -32,6 +32,13 @@ def qs(key, **q):
         raise  # throttling or an outage after all retries must stop the pull, not look like missing data
 
 
+def _num_or_zero(val):
+    s = str(val).strip()
+    if s in ('-', '(Z)'):
+        return 0.0
+    return float(s) if s.replace('.', '', 1).isdigit() else None
+
+
 def cmd_pull(root):
     key = __import__('research.crop_nowcast.nass_pull', fromlist=['nass_key']).nass_key()
     out = Path(root)
@@ -44,9 +51,10 @@ def cmd_pull(root):
                 for unit in ('PCT POOR', 'PCT VERY POOR'):
                     for r in qs(key, commodity_desc=crop, statisticcat_desc='CONDITION', unit_desc=unit, agg_level_desc='STATE',
                                 state_alpha=st, year=str(y), **extra):
-                        if r.get('week_ending') and r['Value'].strip().replace('.', '').isdigit():
+                        v = _num_or_zero(r.get('Value', ''))
+                        if r.get('week_ending') and v is not None:
                             cond.append({'crop': crop, 'state': st, 'year': y, 'unit': unit, 'week_ending': r['week_ending'],
-                                         'v': float(r['Value'])})
+                                         'v': v})
         print(crop, 'condition rows so far', len(cond), flush=True)
     pd.DataFrame(cond).to_csv(out / 'condition.csv', index=False)
     area = []
@@ -69,7 +77,9 @@ def pvp_at(cond, crop, state, year, month):
     if c.empty:
         return np.nan
     last = c[c.week_ending == c.week_ending.max()]
-    return float(last.v.sum()) / 100 if set(last.unit) == {'PCT POOR', 'PCT VERY POOR'} else np.nan
+    # QuickStats omits 0% ('-') category rows in published Crop Progress weeks (verified e.g. OK 2009 PCT VERY POOR).
+    sub = last[last.unit.isin({'PCT POOR', 'PCT VERY POOR'})]
+    return float(sub.v.sum()) / 100 if len(sub) else np.nan
 
 
 def cotton_rows(cond, states):

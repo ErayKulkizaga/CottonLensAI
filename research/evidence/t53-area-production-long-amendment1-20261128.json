@@ -1,0 +1,1197 @@
+{
+ "all": {
+  "by_month": {
+   "SEP": {
+    "seasons": 28,
+    "prod_usda": 12.484330235687333,
+    "prod_adjusted": 11.894397737600368,
+    "area_usda": 8.739322079986938,
+    "area_adjusted": 6.724452242531243
+   },
+   "OCT": {
+    "seasons": 29,
+    "prod_usda": 11.294434205086379,
+    "prod_adjusted": 10.13880154259742,
+    "area_usda": 7.712083984338076,
+    "area_adjusted": 6.1238290360703225
+   },
+   "NOV": {
+    "seasons": 27,
+    "prod_usda": 7.711153170361091,
+    "prod_adjusted": 6.990207604936164,
+    "area_usda": 8.51338688780591,
+    "area_adjusted": 6.517791121311437
+   },
+   "DEC": {
+    "seasons": 31,
+    "prod_usda": 4.90214658816692,
+    "prod_adjusted": 4.952726789154304,
+    "area_usda": 7.792180418962753,
+    "area_adjusted": 6.496449533818869
+   }
+  },
+  "months_better": 3,
+  "year_block_p": 0.2652,
+  "seasons": [
+   1995,
+   2025
+  ]
+ },
+ "before_2008": {
+  "by_month": {
+   "SEP": {
+    "seasons": 11,
+    "prod_usda": 9.934498752915056,
+    "prod_adjusted": 11.03517585159954,
+    "area_usda": 3.5324666715523594,
+    "area_adjusted": 3.5805837867254726
+   },
+   "OCT": {
+    "seasons": 13,
+    "prod_usda": 7.831812224309811,
+    "prod_adjusted": 8.47839660004939,
+    "area_usda": 2.852790710915343,
+    "area_adjusted": 2.968023321348939
+   },
+   "NOV": {
+    "seasons": 9,
+    "prod_usda": 3.4290397428879973,
+    "prod_adjusted": 4.17951810187622,
+    "area_usda": 2.9028413883486346,
+    "area_adjusted": 3.393218076315498
+   },
+   "DEC": {
+    "seasons": 13,
+    "prod_usda": 2.983358692337873,
+    "prod_adjusted": 3.9753133204650997,
+    "area_usda": 2.909363039401804,
+    "area_adjusted": 3.8895230674538803
+   }
+  },
+  "months_better": 0,
+  "year_block_p": 0.91665,
+  "seasons": [
+   1995,
+   2007
+  ]
+ },
+ "from_2008": {
+  "by_month": {
+   "SEP": {
+    "seasons": 17,
+    "prod_usda": 14.13422119512822,
+    "prod_adjusted": 12.450364840306786,
+    "area_usda": 12.108463814856371,
+    "area_adjusted": 8.758720066876151
+   },
+   "OCT": {
+    "seasons": 16,
+    "prod_usda": 14.107814564467338,
+    "prod_adjusted": 11.487880558417697,
+    "area_usda": 11.660259768994045,
+    "area_adjusted": 8.687921179281446
+   },
+   "NOV": {
+    "seasons": 18,
+    "prod_usda": 9.852209884097638,
+    "prod_adjusted": 8.395552356466135,
+    "area_usda": 11.318659637534548,
+    "area_adjusted": 8.080077643809407
+   },
+   "DEC": {
+    "seasons": 18,
+    "prod_usda": 6.287937846265678,
+    "prod_adjusted": 5.658636516540954,
+    "area_usda": 11.318659637534548,
+    "area_adjusted": 8.379229759526918
+   }
+  },
+  "months_better": 4,
+  "year_block_p": 0.13465,
+  "seasons": [
+   2008,
+   2025
+  ]
+ },
+ "pass": false,
+ "data_seasons": {
+  "SEP": [
+   1986,
+   1987,
+   1990,
+   1991,
+   1992,
+   1993,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "OCT": [
+   1986,
+   1987,
+   1989,
+   1990,
+   1991,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "NOV": [
+   1988,
+   1989,
+   1990,
+   1991,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "DEC": [
+   1987,
+   1988,
+   1989,
+   1990,
+   1991,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ "rows": [
+  {
+   "year": 1997,
+   "month": "SEP",
+   "area_err_usda": 1.8867924528301883,
+   "area_err_adj": 1.3365530286321505,
+   "prod_err_usda": 5.058365758754868,
+   "prod_err_adj": 1.7166356679097605
+  },
+  {
+   "year": 1998,
+   "month": "SEP",
+   "area_err_usda": 0.0,
+   "area_err_adj": 2.764953950943417,
+   "prod_err_usda": -16.666666666666664,
+   "prod_err_adj": -14.297018699111453
+  },
+  {
+   "year": 1999,
+   "month": "SEP",
+   "area_err_usda": 2.0000000000000018,
+   "area_err_adj": 2.9461967156785036,
+   "prod_err_usda": -0.990099009900991,
+   "prod_err_adj": -1.9001165348341509
+  },
+  {
+   "year": 2000,
+   "month": "SEP",
+   "area_err_usda": 16.981132075471695,
+   "area_err_adj": 17.079822738559205,
+   "prod_err_usda": 26.903553299492387,
+   "prod_err_adj": 27.054592482438178
+  },
+  {
+   "year": 2001,
+   "month": "SEP",
+   "area_err_usda": 5.555555555555557,
+   "area_err_adj": 2.0294526159639608,
+   "prod_err_usda": 3.2863849765258246,
+   "prod_err_adj": -0.4310427138380035
+  },
+  {
+   "year": 2002,
+   "month": "SEP",
+   "area_err_usda": 2.1739130434782594,
+   "area_err_adj": 1.5955421684837614,
+   "prod_err_usda": -4.761904761904767,
+   "prod_err_adj": -8.295482385588516
+  },
+  {
+   "year": 2003,
+   "month": "SEP",
+   "area_err_usda": 3.3333333333333326,
+   "area_err_adj": 0.5956508083226164,
+   "prod_err_usda": -5.311778290993074,
+   "prod_err_adj": -9.01003481110012
+  },
+  {
+   "year": 2004,
+   "month": "SEP",
+   "area_err_usda": 2.727272727272723,
+   "area_err_adj": 0.671871742816849,
+   "prod_err_usda": -9.560723514211888,
+   "prod_err_adj": -12.614368601202164
+  },
+  {
+   "year": 2005,
+   "month": "SEP",
+   "area_err_usda": 1.8181818181818081,
+   "area_err_adj": 5.392576263084619,
+   "prod_err_usda": -14.691943127962082,
+   "prod_err_adj": -17.585170102770075
+  },
+  {
+   "year": 2006,
+   "month": "SEP",
+   "area_err_usda": 2.380952380952384,
+   "area_err_adj": 1.8067536538464677,
+   "prod_err_usda": -6.896551724137934,
+   "prod_err_adj": -10.726257104304315
+  },
+  {
+   "year": 2007,
+   "month": "SEP",
+   "area_err_usda": 0.0,
+   "area_err_adj": 3.1670479676486494,
+   "prod_err_usda": -15.151515151515149,
+   "prod_err_adj": -17.7562152644982
+  },
+  {
+   "year": 2008,
+   "month": "SEP",
+   "area_err_usda": 4.411764705882348,
+   "area_err_adj": 1.3112276035553396,
+   "prod_err_usda": 18.8340807174888,
+   "prod_err_adj": 15.100631943747933
+  },
+  {
+   "year": 2009,
+   "month": "SEP",
+   "area_err_usda": 5.405405405405405,
+   "area_err_adj": 2.2214430260263436,
+   "prod_err_usda": 16.883116883116877,
+   "prod_err_adj": 13.07705287013019
+  },
+  {
+   "year": 2011,
+   "month": "SEP",
+   "area_err_usda": 10.9375,
+   "area_err_adj": 7.0644581592482325,
+   "prod_err_usda": 19.999999999999996,
+   "prod_err_adj": 14.999060513505125
+  },
+  {
+   "year": 2012,
+   "month": "SEP",
+   "area_err_usda": 22.448979591836736,
+   "area_err_adj": 18.666443950308093,
+   "prod_err_usda": 21.999999999999996,
+   "prod_err_adj": 16.326212074330627
+  },
+  {
+   "year": 2013,
+   "month": "SEP",
+   "area_err_usda": 6.060606060606055,
+   "area_err_adj": 1.3522763763860326,
+   "prod_err_usda": -1.6786570743405282,
+   "prod_err_adj": -6.371409025267905
+  },
+  {
+   "year": 2014,
+   "month": "SEP",
+   "area_err_usda": 10.679611650485432,
+   "area_err_adj": 6.5881587890626285,
+   "prod_err_usda": 6.882591093117418,
+   "prod_err_adj": 2.2011173367365577
+  },
+  {
+   "year": 2015,
+   "month": "SEP",
+   "area_err_usda": 0.0,
+   "area_err_adj": 3.6347629501829175,
+   "prod_err_usda": 0.5244755244755206,
+   "prod_err_adj": -3.0012008877778773
+  },
+  {
+   "year": 2016,
+   "month": "SEP",
+   "area_err_usda": 1.8867924528301883,
+   "area_err_adj": 2.2429930453320255,
+   "prod_err_usda": -18.518518518518523,
+   "prod_err_adj": -21.809707778224553
+  },
+  {
+   "year": 2017,
+   "month": "SEP",
+   "area_err_usda": 6.779661016949157,
+   "area_err_adj": 3.7669878226330153,
+   "prod_err_usda": 0.3236245954692629,
+   "prod_err_adj": -2.8171094181179246
+  },
+  {
+   "year": 2018,
+   "month": "SEP",
+   "area_err_usda": 6.666666666666665,
+   "area_err_adj": 0.23062296976636668,
+   "prod_err_usda": -5.109489051094895,
+   "prod_err_adj": -11.639303177473593
+  },
+  {
+   "year": 2019,
+   "month": "SEP",
+   "area_err_usda": 14.166666666666671,
+   "area_err_adj": 10.499356948699118,
+   "prod_err_usda": 26.582278481012665,
+   "prod_err_adj": 21.39554010495641
+  },
+  {
+   "year": 2020,
+   "month": "SEP",
+   "area_err_usda": 18.181818181818173,
+   "area_err_adj": 12.32908765468943,
+   "prod_err_usda": 29.102844638949676,
+   "prod_err_adj": 20.48420317915245
+  },
+  {
+   "year": 2021,
+   "month": "SEP",
+   "area_err_usda": 5.714285714285717,
+   "area_err_adj": 8.860334281247642,
+   "prod_err_usda": 11.688311688311682,
+   "prod_err_adj": 8.460534966391965
+  },
+  {
+   "year": 2022,
+   "month": "SEP",
+   "area_err_usda": 19.999999999999993,
+   "area_err_adj": 12.03415626045938,
+   "prod_err_usda": 4.575163398692816,
+   "prod_err_adj": -4.894755552320074
+  },
+  {
+   "year": 2023,
+   "month": "SEP",
+   "area_err_usda": 40.845070422535215,
+   "area_err_adj": 32.25763083397674,
+   "prod_err_usda": 55.268022181146016,
+   "prod_err_adj": 35.585292200921124
+  },
+  {
+   "year": 2024,
+   "month": "SEP",
+   "area_err_usda": 20.547945205479458,
+   "area_err_adj": 10.722025979552221,
+   "prod_err_usda": 1.7369727047146455,
+   "prod_err_adj": -9.460181879661722
+  },
+  {
+   "year": 2025,
+   "month": "SEP",
+   "area_err_usda": 11.111111111111118,
+   "area_err_adj": 15.116274485769047,
+   "prod_err_usda": -0.5736137667303964,
+   "prod_err_adj": -4.032889376499316
+  },
+  {
+   "year": 1995,
+   "month": "OCT",
+   "area_err_usda": 0.8771929824561431,
+   "area_err_adj": 3.5291400290356267,
+   "prod_err_usda": 8.744394618834072,
+   "prod_err_adj": 5.95885640166538
+  },
+  {
+   "year": 1996,
+   "month": "OCT",
+   "area_err_usda": 0.0,
+   "area_err_adj": 0.7696249190414178,
+   "prod_err_usda": -11.392405063291145,
+   "prod_err_adj": -12.069142851433224
+  },
+  {
+   "year": 1997,
+   "month": "OCT",
+   "area_err_usda": 1.8867924528301883,
+   "area_err_adj": 0.1109862390507882,
+   "prod_err_usda": 5.058365758754868,
+   "prod_err_adj": 2.9618589476491763
+  },
+  {
+   "year": 1998,
+   "month": "OCT",
+   "area_err_usda": 8.196721311475418,
+   "area_err_adj": 5.436450952586394,
+   "prod_err_usda": -16.666666666666664,
+   "prod_err_adj": -14.485044202810638
+  },
+  {
+   "year": 1999,
+   "month": "OCT",
+   "area_err_usda": 2.0000000000000018,
+   "area_err_adj": 0.5451675905041415,
+   "prod_err_usda": -4.950495049504955,
+   "prod_err_adj": -2.5180650344666433
+  },
+  {
+   "year": 2000,
+   "month": "OCT",
+   "area_err_usda": 8.333333333333337,
+   "area_err_adj": 13.28215725202119,
+   "prod_err_usda": 11.675126903553302,
+   "prod_err_adj": 18.048216012203746
+  },
+  {
+   "year": 2001,
+   "month": "OCT",
+   "area_err_usda": 5.555555555555557,
+   "area_err_adj": 6.1963638659048765,
+   "prod_err_usda": 3.2863849765258246,
+   "prod_err_adj": 3.991973550344863
+  },
+  {
+   "year": 2002,
+   "month": "OCT",
+   "area_err_usda": 2.1739130434782594,
+   "area_err_adj": 0.36982676781804225,
+   "prod_err_usda": -0.7936507936507908,
+   "prod_err_adj": -2.590062535748583
+  },
+  {
+   "year": 2003,
+   "month": "OCT",
+   "area_err_usda": 1.1363636363636354,
+   "area_err_adj": 0.024543349991063466,
+   "prod_err_usda": -7.621247113163976,
+   "prod_err_adj": -8.648584971183881
+  },
+  {
+   "year": 2004,
+   "month": "OCT",
+   "area_err_usda": 2.727272727272723,
+   "area_err_adj": 0.1880300652191521,
+   "prod_err_usda": -5.68475452196382,
+   "prod_err_adj": -8.429169182454565
+  },
+  {
+   "year": 2005,
+   "month": "OCT",
+   "area_err_usda": 1.8181818181818081,
+   "area_err_adj": 4.145067993345453,
+   "prod_err_usda": -9.952606635071092,
+   "prod_err_adj": -11.964512131582584
+  },
+  {
+   "year": 2006,
+   "month": "OCT",
+   "area_err_usda": 2.380952380952384,
+   "area_err_adj": 1.761473069647083,
+   "prod_err_usda": -6.896551724137934,
+   "prod_err_adj": -7.483649900589295
+  },
+  {
+   "year": 2007,
+   "month": "OCT",
+   "area_err_usda": 0.0,
+   "area_err_adj": 2.225471083370982,
+   "prod_err_usda": -9.090909090909093,
+   "prod_err_adj": -11.07002007850948
+  },
+  {
+   "year": 2008,
+   "month": "OCT",
+   "area_err_usda": 2.9850746268656687,
+   "area_err_adj": 1.2432734273128818,
+   "prod_err_usda": 18.8340807174888,
+   "prod_err_adj": 16.73816936517063
+  },
+  {
+   "year": 2009,
+   "month": "OCT",
+   "area_err_usda": 5.405405405405405,
+   "area_err_adj": 3.96785255165287,
+   "prod_err_usda": 8.225108225108224,
+   "prod_err_adj": 6.605032892935081
+  },
+  {
+   "year": 2010,
+   "month": "OCT",
+   "area_err_usda": 0.92592592592593,
+   "area_err_adj": 1.4752829842825634,
+   "prod_err_usda": 13.520408163265296,
+   "prod_err_adj": 10.834175540348067
+  },
+  {
+   "year": 2011,
+   "month": "OCT",
+   "area_err_usda": 10.9375,
+   "area_err_adj": 10.118532203092746,
+   "prod_err_usda": 14.28571428571428,
+   "prod_err_adj": 13.244383720685814
+  },
+  {
+   "year": 2012,
+   "month": "OCT",
+   "area_err_usda": 22.448979591836736,
+   "area_err_adj": 19.921644442687146,
+   "prod_err_usda": 21.999999999999996,
+   "prod_err_adj": 18.14958516505034
+  },
+  {
+   "year": 2014,
+   "month": "OCT",
+   "area_err_usda": 10.679611650485432,
+   "area_err_adj": 7.441395453056959,
+   "prod_err_usda": 1.2145748987854255,
+   "prod_err_adj": -2.3264754169294855
+  },
+  {
+   "year": 2015,
+   "month": "OCT",
+   "area_err_usda": 0.0,
+   "area_err_adj": 2.9262504184379674,
+   "prod_err_usda": -1.2237762237762184,
+   "prod_err_adj": -4.032039081713956
+  },
+  {
+   "year": 2016,
+   "month": "OCT",
+   "area_err_usda": 1.8867924528301883,
+   "area_err_adj": 1.0897497115942754,
+   "prod_err_usda": -19.753086419753085,
+   "prod_err_adj": -22.115920658812794
+  },
+  {
+   "year": 2017,
+   "month": "OCT",
+   "area_err_usda": 5.172413793103447,
+   "area_err_adj": 2.9810061937425214,
+   "prod_err_usda": -2.9126213592232997,
+   "prod_err_adj": -5.105573594744284
+  },
+  {
+   "year": 2018,
+   "month": "OCT",
+   "area_err_usda": 6.666666666666665,
+   "area_err_adj": 1.891034163101329,
+   "prod_err_usda": -2.1897810218978075,
+   "prod_err_adj": -6.9508714782910435
+  },
+  {
+   "year": 2019,
+   "month": "OCT",
+   "area_err_usda": 14.166666666666671,
+   "area_err_adj": 10.963750636518002,
+   "prod_err_usda": 23.417721518987335,
+   "prod_err_adj": 18.977994986439594
+  },
+  {
+   "year": 2020,
+   "month": "OCT",
+   "area_err_usda": 18.181818181818173,
+   "area_err_adj": 13.858366057169412,
+   "prod_err_usda": 33.479212253829324,
+   "prod_err_adj": 26.779885141015814
+  },
+  {
+   "year": 2021,
+   "month": "OCT",
+   "area_err_usda": 5.714285714285717,
+   "area_err_adj": 7.690884144221473,
+   "prod_err_usda": 3.8961038961038863,
+   "prod_err_adj": 1.98915627031917
+  },
+  {
+   "year": 2022,
+   "month": "OCT",
+   "area_err_usda": 19.999999999999993,
+   "area_err_adj": 11.893089275672146,
+   "prod_err_usda": 11.111111111111116,
+   "prod_err_adj": 0.8875332912394507
+  },
+  {
+   "year": 2023,
+   "month": "OCT",
+   "area_err_usda": 40.845070422535215,
+   "area_err_adj": 32.961565967884304,
+   "prod_err_usda": 40.48059149722736,
+   "prod_err_adj": 23.960525286703493
+  },
+  {
+   "year": 2024,
+   "month": "OCT",
+   "area_err_usda": 20.547945205479458,
+   "area_err_adj": 8.583061238076548,
+   "prod_err_usda": 9.181141439205964,
+   "prod_err_adj": -5.108767044284146
+  },
+  {
+   "year": 1999,
+   "month": "NOV",
+   "area_err_usda": 2.0000000000000018,
+   "area_err_adj": 1.3966541230090979,
+   "prod_err_usda": -4.950495049504955,
+   "prod_err_adj": -1.6762624156262396
+  },
+  {
+   "year": 2000,
+   "month": "NOV",
+   "area_err_usda": 8.333333333333337,
+   "area_err_adj": 13.810854084870595,
+   "prod_err_usda": 9.137055837563457,
+   "prod_err_adj": 16.07296965553524
+  },
+  {
+   "year": 2001,
+   "month": "NOV",
+   "area_err_usda": 5.555555555555557,
+   "area_err_adj": 6.1587267403547985,
+   "prod_err_usda": 0.9389671361502261,
+   "prod_err_adj": 1.5877592324751166
+  },
+  {
+   "year": 2002,
+   "month": "NOV",
+   "area_err_usda": 2.1739130434782594,
+   "area_err_adj": 1.8439056963629488,
+   "prod_err_usda": 1.1904761904761862,
+   "prod_err_adj": 0.8502670487223085
+  },
+  {
+   "year": 2003,
+   "month": "NOV",
+   "area_err_usda": 1.1363636363636354,
+   "area_err_adj": 0.41526481489928607,
+   "prod_err_usda": -3.002309468822173,
+   "prod_err_adj": -3.704675350468467
+  },
+  {
+   "year": 2004,
+   "month": "NOV",
+   "area_err_usda": 2.727272727272723,
+   "area_err_adj": 2.421146619827119,
+   "prod_err_usda": -0.5167958656330796,
+   "prod_err_adj": -0.8288963360005397
+  },
+  {
+   "year": 2005,
+   "month": "NOV",
+   "area_err_usda": 1.8181818181818081,
+   "area_err_adj": 2.4832082915965024,
+   "prod_err_usda": -7.5829383886255926,
+   "prod_err_adj": -8.182644365744185
+  },
+  {
+   "year": 2006,
+   "month": "NOV",
+   "area_err_usda": 2.380952380952384,
+   "area_err_adj": 1.6052033928462544,
+   "prod_err_usda": -1.7241379310344862,
+   "prod_err_adj": -2.4989492339089647
+  },
+  {
+   "year": 2007,
+   "month": "NOV",
+   "area_err_usda": 0.0,
+   "area_err_adj": 0.4039989230728825,
+   "prod_err_usda": -1.8181818181818188,
+   "prod_err_adj": -2.2132392784049215
+  },
+  {
+   "year": 2008,
+   "month": "NOV",
+   "area_err_usda": 2.9850746268656687,
+   "area_err_adj": 2.313011015552366,
+   "prod_err_usda": 14.34977578475336,
+   "prod_err_adj": 13.563076101758709
+  },
+  {
+   "year": 2009,
+   "month": "NOV",
+   "area_err_usda": 5.405405405405405,
+   "area_err_adj": 4.532622705501583,
+   "prod_err_usda": 6.060606060606055,
+   "prod_err_adj": 5.090977851113543
+  },
+  {
+   "year": 2010,
+   "month": "NOV",
+   "area_err_usda": 0.92592592592593,
+   "area_err_adj": 0.3034915562959334,
+   "prod_err_usda": 5.867346938775508,
+   "prod_err_adj": 5.206386225257176
+  },
+  {
+   "year": 2011,
+   "month": "NOV",
+   "area_err_usda": 10.9375,
+   "area_err_adj": 8.978301858315287,
+   "prod_err_usda": 10.000000000000009,
+   "prod_err_adj": 7.632303066354007
+  },
+  {
+   "year": 2012,
+   "month": "NOV",
+   "area_err_usda": 22.448979591836736,
+   "area_err_adj": 19.645240739835177,
+   "prod_err_usda": 17.999999999999993,
+   "prod_err_adj": 13.882743130807995
+  },
+  {
+   "year": 2013,
+   "month": "NOV",
+   "area_err_usda": 6.060606060606055,
+   "area_err_adj": 2.250748495453985,
+   "prod_err_usda": -1.6786570743405282,
+   "prod_err_adj": -5.510812373696594
+  },
+  {
+   "year": 2014,
+   "month": "NOV",
+   "area_err_usda": 10.679611650485432,
+   "area_err_adj": 8.359615298700005,
+   "prod_err_usda": 3.6437246963562764,
+   "prod_err_adj": 1.0198480729139758
+  },
+  {
+   "year": 2015,
+   "month": "NOV",
+   "area_err_usda": 0.0,
+   "area_err_adj": 1.7632830823522627,
+   "prod_err_usda": 1.3986013986013957,
+   "prod_err_adj": -0.3583627342837792
+  },
+  {
+   "year": 2016,
+   "month": "NOV",
+   "area_err_usda": 1.8867924528301883,
+   "area_err_adj": 0.24332915606836072,
+   "prod_err_usda": -14.814814814814813,
+   "prod_err_adj": -16.21821695419393
+  },
+  {
+   "year": 2017,
+   "month": "NOV",
+   "area_err_usda": 5.172413793103447,
+   "area_err_adj": 3.7373369905349736,
+   "prod_err_usda": -1.8338727076591121,
+   "prod_err_adj": -3.2973262177845353
+  },
+  {
+   "year": 2018,
+   "month": "NOV",
+   "area_err_usda": 6.666666666666665,
+   "area_err_adj": 0.9008043684426946,
+   "prod_err_usda": -2.1897810218978075,
+   "prod_err_adj": -7.880647132291163
+  },
+  {
+   "year": 2019,
+   "month": "NOV",
+   "area_err_usda": 14.166666666666671,
+   "area_err_adj": 11.368484258424216,
+   "prod_err_usda": 12.341772151898734,
+   "prod_err_adj": 8.795034087948794
+  },
+  {
+   "year": 2020,
+   "month": "NOV",
+   "area_err_usda": 18.181818181818173,
+   "area_err_adj": 12.401540492400764,
+   "prod_err_usda": 33.479212253829324,
+   "prod_err_adj": 24.67144420712195
+  },
+  {
+   "year": 2021,
+   "month": "NOV",
+   "area_err_usda": 5.714285714285717,
+   "area_err_adj": 5.053059504268707,
+   "prod_err_usda": 5.1948051948051965,
+   "prod_err_adj": 5.856923582224582
+  },
+  {
+   "year": 2022,
+   "month": "NOV",
+   "area_err_usda": 19.999999999999993,
+   "area_err_adj": 8.642218747377283,
+   "prod_err_usda": 7.843137254901955,
+   "prod_err_adj": -5.5641362771769565
+  },
+  {
+   "year": 2023,
+   "month": "NOV",
+   "area_err_usda": 40.845070422535215,
+   "area_err_adj": 31.98357606585034,
+   "prod_err_usda": 33.086876155268016,
+   "prod_err_adj": 15.747702264848318
+  },
+  {
+   "year": 2024,
+   "month": "NOV",
+   "area_err_usda": 20.547945205479458,
+   "area_err_adj": 8.6678856223607,
+   "prod_err_usda": 4.218362282878418,
+   "prod_err_adj": -9.337880907291062
+  },
+  {
+   "year": 2025,
+   "month": "NOV",
+   "area_err_usda": 11.111111111111118,
+   "area_err_adj": 14.296847630834703,
+   "prod_err_usda": 1.3384321223709472,
+   "prod_err_adj": -1.4861212293233672
+  },
+  {
+   "year": 1995,
+   "month": "DEC",
+   "area_err_usda": 0.8771929824561431,
+   "area_err_adj": 4.416624249693018,
+   "prod_err_usda": 2.0179372197309364,
+   "prod_err_adj": -1.4401852718663233
+  },
+  {
+   "year": 1996,
+   "month": "DEC",
+   "area_err_usda": 5.128205128205132,
+   "area_err_adj": 8.923886651882702,
+   "prod_err_usda": -3.3371691599539677,
+   "prod_err_adj": -6.7055884509267365
+  },
+  {
+   "year": 1997,
+   "month": "DEC",
+   "area_err_usda": 1.8867924528301883,
+   "area_err_adj": 2.262911681044492,
+   "prod_err_usda": 3.112840466926059,
+   "prod_err_adj": 3.509647069644184
+  },
+  {
+   "year": 1998,
+   "month": "DEC",
+   "area_err_usda": 8.196721311475418,
+   "area_err_adj": 9.024074010192653,
+   "prod_err_usda": -8.333333333333337,
+   "prod_err_adj": -9.02896560297306
+  },
+  {
+   "year": 1999,
+   "month": "DEC",
+   "area_err_usda": 2.0000000000000018,
+   "area_err_adj": 1.0649813176312863,
+   "prod_err_usda": 0.990099009900991,
+   "prod_err_adj": 4.1187461851224905
+  },
+  {
+   "year": 2000,
+   "month": "DEC",
+   "area_err_usda": 8.333333333333337,
+   "area_err_adj": 13.051052707730049,
+   "prod_err_usda": 4.060913705583746,
+   "prod_err_adj": 9.707102693427917
+  },
+  {
+   "year": 2001,
+   "month": "DEC",
+   "area_err_usda": 1.1627906976744204,
+   "area_err_adj": 1.496020643613526,
+   "prod_err_usda": -3.7558685446009377,
+   "prod_err_adj": -3.43028345726345
+  },
+  {
+   "year": 2002,
+   "month": "DEC",
+   "area_err_usda": 2.1739130434782594,
+   "area_err_adj": 2.2800871366560544,
+   "prod_err_usda": -0.7936507936507908,
+   "prod_err_adj": -0.6858616659712324
+  },
+  {
+   "year": 2003,
+   "month": "DEC",
+   "area_err_usda": 1.1363636363636354,
+   "area_err_adj": 1.014473596338975,
+   "prod_err_usda": -3.002309468822173,
+   "prod_err_adj": -3.121751702557729
+  },
+  {
+   "year": 2004,
+   "month": "DEC",
+   "area_err_usda": 2.727272727272723,
+   "area_err_adj": 2.7352778538679283,
+   "prod_err_usda": -1.8087855297157618,
+   "prod_err_adj": -1.80070415051653
+  },
+  {
+   "year": 2005,
+   "month": "DEC",
+   "area_err_usda": 1.8181818181818081,
+   "area_err_adj": 2.047726259463953,
+   "prod_err_usda": -4.028436018957349,
+   "prod_err_adj": -4.244312842875885
+  },
+  {
+   "year": 2006,
+   "month": "DEC",
+   "area_err_usda": 2.380952380952384,
+   "area_err_adj": 2.1415162179485305,
+   "prod_err_usda": -1.7241379310344862,
+   "prod_err_adj": -1.9645953182764186
+  },
+  {
+   "year": 2007,
+   "month": "DEC",
+   "area_err_usda": 0.0,
+   "area_err_adj": 0.1051675508372912,
+   "prod_err_usda": -1.8181818181818188,
+   "prod_err_adj": -1.9213287546243407
+  },
+  {
+   "year": 2008,
+   "month": "DEC",
+   "area_err_usda": 2.9850746268656687,
+   "area_err_adj": 2.6464096813114355,
+   "prod_err_usda": 14.34977578475336,
+   "prod_err_adj": 13.951986032331188
+  },
+  {
+   "year": 2009,
+   "month": "DEC",
+   "area_err_usda": 5.405405405405405,
+   "area_err_adj": 4.806125125474906,
+   "prod_err_usda": 8.225108225108224,
+   "prod_err_adj": 7.543791562264768
+  },
+  {
+   "year": 2010,
+   "month": "DEC",
+   "area_err_usda": 0.92592592592593,
+   "area_err_adj": 0.6693473473406919,
+   "prod_err_usda": 2.678571428571419,
+   "prod_err_adj": 2.413344922908278
+  },
+  {
+   "year": 2011,
+   "month": "DEC",
+   "area_err_usda": 10.9375,
+   "area_err_adj": 9.255915902545876,
+   "prod_err_usda": 5.714285714285716,
+   "prod_err_adj": 3.7552879074429946
+  },
+  {
+   "year": 2012,
+   "month": "DEC",
+   "area_err_usda": 22.448979591836736,
+   "area_err_adj": 19.943812284000753,
+   "prod_err_usda": 10.000000000000009,
+   "prod_err_adj": 6.557812559854304
+  },
+  {
+   "year": 2013,
+   "month": "DEC",
+   "area_err_usda": 6.060606060606055,
+   "area_err_adj": 3.4866266150613487,
+   "prod_err_usda": -1.6786570743405282,
+   "prod_err_adj": -4.300854463914872
+  },
+  {
+   "year": 2014,
+   "month": "DEC",
+   "area_err_usda": 10.679611650485432,
+   "area_err_adj": 8.543827288873095,
+   "prod_err_usda": -3.6437246963562764,
+   "prod_err_adj": -5.8939416017450785
+  },
+  {
+   "year": 2015,
+   "month": "DEC",
+   "area_err_usda": 0.0,
+   "area_err_adj": 0.9069398898615583,
+   "prod_err_usda": 1.3986013986013957,
+   "prod_err_adj": 0.4872425120378221
+  },
+  {
+   "year": 2016,
+   "month": "DEC",
+   "area_err_usda": 1.8867924528301883,
+   "area_err_adj": 0.39052777059639815,
+   "prod_err_usda": -8.64197530864198,
+   "prod_err_adj": -10.014292446007255
+  },
+  {
+   "year": 2017,
+   "month": "DEC",
+   "area_err_usda": 5.172413793103447,
+   "area_err_adj": 5.421292209574681,
+   "prod_err_usda": 2.481121898597616,
+   "prod_err_adj": 2.750795062168798
+  },
+  {
+   "year": 2018,
+   "month": "DEC",
+   "area_err_usda": 6.666666666666665,
+   "area_err_adj": 2.530087124506709,
+   "prod_err_usda": 2.1897810218978186,
+   "prod_err_adj": -2.147107615039423
+  },
+  {
+   "year": 2019,
+   "month": "DEC",
+   "area_err_usda": 14.166666666666671,
+   "area_err_adj": 10.805367091853475,
+   "prod_err_usda": 4.430379746835444,
+   "prod_err_adj": 0.49492108081790054
+  },
+  {
+   "year": 2020,
+   "month": "DEC",
+   "area_err_usda": 18.181818181818173,
+   "area_err_adj": 12.594156334979619,
+   "prod_err_usda": 13.785557986870888,
+   "prod_err_adj": 6.511499475163851
+  },
+  {
+   "year": 2021,
+   "month": "DEC",
+   "area_err_usda": 5.714285714285717,
+   "area_err_adj": 5.190121632345325,
+   "prod_err_usda": 3.8961038961038863,
+   "prod_err_adj": 4.413819866679791
+  },
+  {
+   "year": 2022,
+   "month": "DEC",
+   "area_err_usda": 19.999999999999993,
+   "area_err_adj": 9.00341877353726,
+   "prod_err_usda": 7.843137254901955,
+   "prod_err_adj": -5.189284431235253
+  },
+  {
+   "year": 2023,
+   "month": "DEC",
+   "area_err_usda": 40.845070422535215,
+   "area_err_adj": 32.05363822820758,
+   "prod_err_usda": 14.602587800369694,
+   "prod_err_adj": -0.2255921590714527
+  },
+  {
+   "year": 2024,
+   "month": "DEC",
+   "area_err_usda": 20.547945205479458,
+   "area_err_adj": 7.1261157866101525,
+   "prod_err_usda": -3.2258064516129004,
+   "prod_err_adj": -17.21129579510512
+  },
+  {
+   "year": 2025,
+   "month": "DEC",
+   "area_err_usda": 11.111111111111118,
+   "area_err_adj": 15.452406584803665,
+   "prod_err_usda": -4.397705544933084,
+   "prod_err_adj": -7.992587803949003
+  }
+ ]
+}

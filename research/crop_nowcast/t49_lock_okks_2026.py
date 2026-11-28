@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from research.crop_nowcast.nass_pull import nass_key
 from research.crop_nowcast.state_model import nass_state
-from research.crop_nowcast.t49_anchoring import cotton_rows, fit, pvp_at, qs
+from research.crop_nowcast.t49_anchoring import _num_or_zero, cotton_rows, fit, pvp_at, qs
 
 STATES = ['OK', 'KS']
 
@@ -30,9 +30,10 @@ def main(root, out_json):
         for unit in ('PCT POOR', 'PCT VERY POOR'):
             for r in qs(key, commodity_desc='COTTON', statisticcat_desc='CONDITION', unit_desc=unit, agg_level_desc='STATE',
                         state_alpha=st, year='2026'):
-                if r.get('week_ending') and r['Value'].strip().replace('.', '').isdigit():
+                v = _num_or_zero(r.get('Value', ''))
+                if r.get('week_ending') and v is not None:
                     new.append({'crop': 'COTTON', 'state': st, 'year': 2026, 'unit': unit, 'week_ending': r['week_ending'],
-                                'v': float(r['Value'])})
+                                'v': v})
     cond26 = pd.DataFrame(new)
     hist = cotton_rows(cond, STATES)
     hist = hist[hist.year.between(2000, 2025)].assign(e=lambda d: np.log(d.final / d.area))

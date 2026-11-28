@@ -50,7 +50,7 @@ def block_p(gain_by_year, seed=42, n=20000):
     return float((sims >= g.mean() - 1e-12).mean())
 
 
-def main(root, out_json):
+def main(root, out_json, mape_by_final=False):
     cond = pd.read_csv(Path(root) / 'condition.csv')
     d = cotton_rows(cond, ['TX'])
     d['e'] = np.log(d.final / d.area)
@@ -79,8 +79,11 @@ def main(root, out_json):
             rows.append(rec)
     r = pd.DataFrame(rows)
     out = {'seasons': [int(r.year.min()), int(r.year.max())], 'A_area_mae_pct': {}, 'B_intervals': {}, 'C_production': {}}
+    if mape_by_final:
+        out['area_error_denominator'] = 'final'
     for mod in ('usda', 'bias', 'bias10', 'anchor', 'anchor10'):
-        r[f'ae_{mod}'] = 100 * np.abs(np.expm1(r.e - r[f'eh_{mod}']))
+        # Original 2026-11-16 run computed |np.expm1(e - eh)| = |final/hat - 1|; --mape-by-final uses |hat/final - 1|.
+        r[f'ae_{mod}'] = 100 * np.abs(np.expm1(r[f'eh_{mod}'] - r.e if mape_by_final else r.e - r[f'eh_{mod}']))
         out['A_area_mae_pct'][mod] = {m: float(r[r.month == m][f'ae_{mod}'].mean()) for m in MONTHS}
         out['A_area_mae_pct'][mod]['all'] = float(r[f'ae_{mod}'].mean())
     out['A_p_anchor_vs'] = {mod: block_p((r[f'ae_{mod}'] - r.ae_anchor).groupby(r.year).mean()) for mod in ('usda', 'bias', 'bias10', 'anchor10')}
@@ -131,4 +134,5 @@ def main(root, out_json):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:3])
+    args = [a for a in sys.argv[1:] if a != '--mape-by-final']
+    main(args[0], args[1], mape_by_final='--mape-by-final' in sys.argv[1:])

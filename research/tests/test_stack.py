@@ -273,3 +273,78 @@ def test_monitor_rejects_malformed_month():
     from research.monitor.monitor import main
 
     assert main(['run', '2026-11; echo injected']) == 2
+
+
+def test_pvp_at_preserves_weeks_with_omitted_zero_category():
+    from research.crop_nowcast.t49_anchoring import _num_or_zero, pvp_at
+
+    assert _num_or_zero('-') == 0.0 and _num_or_zero('(Z)') == 0.0 and _num_or_zero('(D)') is None
+    cond = pd.DataFrame([
+        {'crop': 'COTTON', 'state': 'OK', 'year': 2009, 'unit': 'PCT POOR', 'week_ending': '2009-08-30', 'v': 3.0},
+    ])
+    assert np.isclose(pvp_at(cond, 'COTTON', 'OK', 2009, 9), 0.03)
+
+
+def test_monitor_clamps_extreme_tx_revision_and_skips_dec_next_direction(monkeypatch):
+    import datetime as dt
+
+    from research.monitor import monitor as mon
+
+    def report(tx_scale):
+        ay = {'TX': (4000.0, 600.0, 5000.0 * tx_scale), 'OK': (400.0, 600.0, 500.0)}
+        ay['US'] = (4400.0, round((5000.0 * tx_scale + 500.0) * 480 / 4400.0), 5000.0 * tx_scale + 500.0)
+        return ay
+
+    reports = {10: report(1.0), 11: report(2.0), 12: report(2.0)}
+    monkeypatch.setattr(mon, 'crop_production', lambda y, m: (dt.date(y, m, 10), {k: v[2] * 1000 for k, v in reports[m].items()},
+                                                              reports[m], 'sha', '/x.txt') if m in reports else None)
+    monkeypatch.setattr(mon, 'git_commit', lambda: 'test')
+    monkeypatch.setattr(mon, 'condition_tx', lambda ref: (ref - dt.timedelta(days=5), 0.4, 'sha', '/c.txt'))
+
+    nov = mon.build_record(2026, 11)  # log(2.0) > 0.5 -> clamped to r=0 so TX production passes USDA through
+    assert nov['status'] == 'partial_fallback'
+    assert nov['outputs']['tx_production_bales']['value'] == 10_000_000
+    assert 'next_revision_direction' in nov['outputs']
+
+    dec = mon.build_record(2026, 12)
+    assert 'next_revision_direction' not in dec['outputs']
+
+
+def test_t56_marginal_yield_scaling_avoids_full_area_overshoot():
+    from research.crop_nowcast.t56_production import dryland_rho, evaluate_panel
+
+    rng = np.random.default_rng(7)
+    cond_rows, panel_rows, yield_rows = [], [], []
+    for y in range(2000, 2026):
+        yield_rows += [
+            {'state': 'TX', 'year': y, 'practice': 'NON-IRRIGATED', 'v': 330.0},
+            {'state': 'TX', 'year': y, 'practice': 'ALL PRODUCTION PRACTICES', 'v': 600.0},
+            {'state': 'OK', 'year': y, 'practice': 'NON-IRRIGATED', 'v': 360.0},
+            {'state': 'OK', 'year': y, 'practice': 'ALL PRODUCTION PRACTICES', 'v': 600.0},
+        ]
+        pvp = float(rng.uniform(0.1, 0.65))
+        cond_rows += [
+            {'crop': 'COTTON', 'state': st, 'year': y, 'unit': 'PCT POOR', 'week_ending': f'{y}-{mo:02d}-25', 'v': 100 * pvp}
+            for st in ('TX', 'OK', 'KS') for mo in (7, 8, 9, 10, 11)
+        ]
+        e_area = -0.5 * pvp + 0.08 + rng.normal(0, 0.015)
+        # Abandoned acres are dryland (rho ~ 0.55), so only ~0.55 of area error passes into bales in early months
+        for m in ('AUG', 'SEP', 'OCT', 'NOV', 'DEC'):
+            pass_through = 0.55 if m in ('AUG', 'SEP', 'OCT') else 0.1
+            e_prod = pass_through * e_area + rng.normal(0, 0.02)
+            for st, base_p in (('TX', 5000.0), ('OK', 400.0), ('KS', 100.0)):
+                panel_rows.append({
+                    'state': st, 'year': y, 'month': m, 'area': 1000.0, 'area_final': 1000.0 * np.exp(e_area),
+                    'prod': base_p, 'prod_final': base_p * np.exp(e_prod),
+                })
+            panel_rows.append({'state': 'GA', 'year': y, 'month': m, 'area': 1200.0, 'area_final': 1200.0, 'prod': 2500.0, 'prod_final': 2500.0})
+            tot_u = 5000.0 + 400.0 + 100.0 + 2500.0
+            tot_f = (5000.0 + 400.0 + 100.0) * np.exp(e_prod) + 2500.0
+            panel_rows.append({'state': 'US', 'year': y, 'month': m, 'area': 4200.0, 'area_final': 4200.0, 'prod': tot_u, 'prod_final': tot_f})
+
+    piv = pd.DataFrame(yield_rows).pivot_table(index=['state', 'year'], columns='practice', values='v')
+    assert np.isclose(dryland_rho(piv, 'TX', 2015), 0.55)
+    assert dryland_rho(piv, 'KS', 2015) == 1.0
+    res = evaluate_panel(pd.DataFrame(panel_rows), pd.DataFrame(cond_rows), piv)
+    assert res['A1_tx_aug_area']['pass'] and res['A2_okks_aug_area_loso']['pass']
+    assert res['B1_tx_early_production']['pass'] and res['B3_us_early_production']['pass']

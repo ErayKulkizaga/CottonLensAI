@@ -41,3 +41,14 @@ Seasons with 8 earlier seasons of data scored 2001–2025 (data seasons per mont
 - The production gain lives in the post-2008 regime: consistent, 4 of 4 months, but still not significant at 5%.
 - The area result itself holds on the long sample: area error 9.3 → 6.6 % (Sep).
 - Evidence: `research/evidence/t53-area-production-long-20261116.json`.
+
+## Amendment 1 (28 Nov 2026, omitted-zero parsing fix; original evidence kept)
+The same QuickStats omitted-zero behaviour found in T49 Amendment 1 affected 30 early Texas report cutoffs in 1986–1994 (`1986–1991, 1993, 1994`), when `PCT POOR` was reported (`1–21%`) and `PCT VERY POOR` was `0%` (omitted by QuickStats). Restoring those 30 cutoffs expands the scored history to `1995–2025` (data seasons per month: Sep 37, Oct 37, Nov 35, Dec 39). The original file `research/evidence/t53-area-production-long-20261116.json` is kept; the amended run is `research/evidence/t53-area-production-long-amendment1-20261128.json`:
+
+| Period (amended) | Sep | Oct | Nov | Dec | Months better | Year-block p | Verdict |
+|---|---|---|---|---|---|---|---|
+| All 1995–2025 | 12.5 → 11.9 | 11.3 → 10.1 | 7.7 → 7.0 | 4.9 → 5.0 | 3 / 4 | 0.265 | **FAIL** |
+| 1995–2007 | 9.9 → 11.0 | 7.8 → 8.5 | 3.4 → 4.2 | 3.0 → 4.0 | 0 / 4 | 0.917 | — |
+| 2008–2025 | 14.1 → 12.5 | 14.1 → 11.5 | 9.9 → 8.4 | 6.3 → 5.7 | 4 / 4 | 0.135 | — |
+
+The substantive conclusion is reinforced: before 2008 USDA's Texas harvested-area error was only ~2.9–3.5%, so adjusting area hurt production in 4 of 4 months (`1995–2007`), whereas the entire gain lives post-2008.

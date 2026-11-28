@@ -70,8 +70,11 @@ def cmd_qs(root):
                 d = json.loads(get('https://quickstats.nass.usda.gov/api/api_GET/?' + urllib.parse.urlencode(q)))['data']
             except SystemExit:
                 d = []
-            cond += [{'year': y, 'unit': unit, 'week_ending': r['week_ending'], 'v': float(r['Value'])} for r in d
-                     if r.get('week_ending') and r['Value'].strip().replace('.', '').isdigit()]
+            for r in d:
+                s = str(r.get('Value', '')).strip()
+                v = 0.0 if s in ('-', '(Z)') else float(s) if s.replace('.', '', 1).isdigit() else None
+                if r.get('week_ending') and v is not None:
+                    cond.append({'year': y, 'unit': unit, 'week_ending': r['week_ending'], 'v': v})
     pd.DataFrame(cond).to_csv(out / 'tx_condition.csv', index=False)
     print('planted rows', len(rows), 'condition rows', len(cond))
 
@@ -99,7 +102,7 @@ def cmd_build(root):
     d = pd.DataFrame(rows)
     c = pd.read_csv(Path(root) / 'tx_condition.csv', parse_dates=['week_ending'])
     pv = c.pivot_table(index=['year', 'week_ending'], columns='unit', values='v').reset_index()
-    pv['pvp'] = pv['PCT POOR'] + pv['PCT VERY POOR']
+    pv['pvp'] = pv.get('PCT POOR', 0.0).fillna(0.0) + pv.get('PCT VERY POOR', 0.0).fillna(0.0)
     pr = []
     for _, r in d.iterrows():
         ref = pd.Timestamp(int(r.year), MONTHS[r.month], 1)

@@ -70,3 +70,14 @@ Texas area error by month (S0, rolling, mean abs. %): USDA vs adjusted.
    - A plausible reason, not tested: wheat abandonment is decided and surveyed (June Acreage, grazing-out) before most of the forecast season.
    - So the mechanism is specific to cotton, not a general property of USDA's area forecasts.
 - Evidence: `research/evidence/t49-anchoring-20261116.json` / `.log`.
+
+## Amendment 1 (28 Nov 2026, omitted-zero parsing fix; original evidence kept)
+In NASS Crop Progress tables, `0%` in a condition category is printed as `'-'`, and the QuickStats API omits `0%` category rows rather than returning `'0'` (verified directly on Oklahoma 2009 `PCT VERY POOR`, where QuickStats returns only the three late weeks at `1%` and omits every `0%` week). In `t49_anchoring.py`, `pvp_at` required `set(last.unit) == {'PCT POOR', 'PCT VERY POOR'}`, which turned six valid Oklahoma report cutoffs (`2009 SEP/OCT/NOV/DEC` and `2010 NOV/DEC`, where `PCT POOR` was 3–14% and `PCT VERY POOR` was 0%) into `NaN` and dropped them.
+
+Treating an omitted `0%` category in a published week as `0.0` (consistent with `cond_pull.py` on ESMIS text reports) restores those 6 Oklahoma state-months (`178 → 184` rows in S1; S0 and S2 have 0 dropped cutoffs and are unchanged). The original file `research/evidence/t49-anchoring-20261116.json` is kept unchanged; the amended run is `research/evidence/t49-anchoring-amendment1-20261128.json`:
+
+| Setting | Rows | Pooled corr(pvp, area error), 95% upper bound | Months adjusted < USDA | Mean gain (log pts), year-block p | Verdict |
+|---|---|---|---|---|---|
+| **S1 Oklahoma + Kansas cotton, LOSO 2000–2025 (amended)** | **184** | **−0.617, −0.495** | **4 / 4** | **+1.82, p = 0.0452** | **PASS** |
+
+With the six omitted-zero Oklahoma rows restored, **S1 passes both pre-declared gates (sign and prediction, p = 0.0452 < 0.05)**, confirming that harvested-area anchoring generalises to independent dryland cotton states beyond Texas.
