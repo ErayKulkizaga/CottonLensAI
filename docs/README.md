@@ -8,6 +8,7 @@ Belgeler üç gruba ayrılır: **güncel** (rekolte araştırması ve canlı sis
 | [CROP_NOWCAST_TRIALS.md](CROP_NOWCAST_TRIALS.md) | Rekolte araştırmasının deney kaydı (T01–T56), başarısızlar dahil |
 | [FORWARD_LOCK_2026.md](FORWARD_LOCK_2026.md) | 2026 için kilitlenen tahminler ve puanlama tarihleri |
 | [PLAN_REVIEW5_20261117.md](PLAN_REVIEW5_20261117.md) | Güncel plan ve durumu |
+| [AUDIT_PRE_OUTREACH_20261201.md](AUDIT_PRE_OUTREACH_20261201.md) | İletişim öncesi denetim: yeniden üretim, yayım tarihi duyarlılığı, ön kayıt zamanları, düzeltilecek ifadeler |
 | [paper/WORKING_PAPER.md](paper/WORKING_PAPER.md) | Çalışma makalesi taslağı (İngilizce) |
 | [research_package/](research_package/README.md) | Araştırma paketi: özet, sayılar, veri kaynakları, protokol, başarısızlıklar, Türkçe mülakat soru-cevapları, sözlük, açık veri seti |
 | [adr/0001-usda-forecast-monitor.md](adr/0001-usda-forecast-monitor.md) | Canlı monitörün tasarım kararları |
@@ -24,7 +25,7 @@ Her dosya, testin kuralını verisine bakılmadan önce tarihli olarak kaydeder;
 | [T46](prereg/T46_CORN_SOY_PREREG_20261116.md) | Momentum kuralı mısır ve soyada | Başarısız |
 | [T47](prereg/T47_BLIND_1985_1999_PREREG_20261116.md) | Kör test 1985–1999 | Sabit katsayılarla başarısız |
 | [T48](prereg/T48_MECHANISM_PREREG_20261116.md) | Hata mekanizması: alan mı, verim mi | 2/4 hipotez |
-| [T49](prereg/T49_ANCHORING_PREREG_20261116.md) | Hasat alanında sabitlenme | Teksas'ta var; OK/KS ek-1 ile geçti (p = 0,045) |
+| [T49](prereg/T49_ANCHORING_PREREG_20261116.md) | Hasat alanında sabitlenme | Teksas'ta var (keşif eyaleti); OK/KS sınırda: ilk koşu p = 0,056, sonuç sonrası ayrıştırma düzeltmesiyle (ek-1) 0,045, 3 gün erken kesimde 0,050 |
 | [T50](prereg/T50_REVISION_DIRECTION_PREREG_20261116.md) | Sonraki revizyonun yönü | Geçti (%67) |
 | [T51](prereg/T51_AREA_PRODUCTION_PREREG_20261116.md) | Alan düzeltmesi, aralıklar, üretim | Alanda geçti (%14,6 → %8,0, p = 0,0003), üretimde başarısız |
 | [T52](prereg/T52_MARKET_PREREG_20261116.md) | Piyasa testi 2010–2021 | Başarısız |
@@ -32,7 +33,7 @@ Her dosya, testin kuralını verisine bakılmadan önce tarihli olarak kaydeder;
 | [T54](prereg/T54_SORGHUM_PREREG_20261116.md) | Sorgum | İşaret var, düzeltme yok |
 | [T55](prereg/T55_MARKET_2000_2009_PREREG_20261117.md) | Piyasa testi 2000–2009 | Başarısız |
 | [CAL1](prereg/CAL1_INTERVAL_CALIBRATION_PREREG_20261117.md) | Tahmin aralığı kalibrasyonu | Yalnızca "2 kat" yöntemi kalibre |
-| [T56](prereg/T56_DRYLAND_MARGINAL_PRODUCTION_PREREG_20261128.md) | 1 Ağu alanı ve marjinal-verimle erken üretim | TX 1 Ağu alanında geçti (p = 0,025); üretimde 5/5 ay daha iyi ama p = 0,071–0,078 (başarısız) |
+| [T56](prereg/T56_DRYLAND_MARGINAL_PRODUCTION_PREREG_20261128.md) | 1 Ağu alanı ve marjinal-verimle erken üretim | TX 1 Ağu alanında geçti (p = 0,025); erken üretimde p = 0,071–0,078 ve ölçekleme ölçeksiz düzeltmeyi geçemedi (başarısız) |
 
 T39 öncesi denemelerin kuralları [CROP_NOWCAST_TRIALS.md](CROP_NOWCAST_TRIALS.md) içinde.
 

@@ -2,19 +2,19 @@
 
 ABD pamuk rekoltesi ve pamuk vadeli fiyatı üzerine bir araştırma projesi. Projenin sorusu: USDA'nın aylık rekolte tahmininden daha isabetli bir tahmin yapılabilir mi? Yapılamıyorsa USDA nerede ve neden yanılıyor?
 
-Her test, verisine bakılmadan önce yazılıp git'e kaydedildi. Başarısız sonuçlar da saklanıyor.
+Testlerin geçme kuralları, sonuçlar hesaplanmadan önce yazılıp GitHub'a gönderildi (sunucu zaman damgalı; depo 17 Kasım 2026'da kamuya açıldı). Teksas alan bulgusu ise keşfedildiği veride sınandı. Başarısız sonuçlar da saklanıyor. İletişim öncesi denetim: [AUDIT_PRE_OUTREACH_20261201.md](docs/AUDIT_PRE_OUTREACH_20261201.md).
 
-## Sonuçlar (28 Kasım 2026 güncellemesi)
+## Sonuçlar (1 Aralık 2026 denetiminden sonra)
 
 | İddia | Kanıt | Durum |
 |---|---|---|
-| Teksas hasat alanında USDA'dan daha isabetli (Ağu–Ara, 5/5 ay) | Eyl–Ara MAPE %14,6 → %8,0 (p = 0,0003; T51 ek-1); 1 Ağu %15,6 → %12,2 (p = 0,025; T56-A1) | **Kanıtlı** |
-| Hasat alanı düzeltmesi bağımsız pamuk eyaletlerinde de çalışıyor | Oklahoma + Kansas (Eyl–Ara, 4/4 ay), r = −0,62, p = 0,045 (T49 ek-1; sıfır-kategori ayrıştırma düzeltmesi) | **Kanıtlı** (bağımsız eyaletler) |
+| Teksas hasat alanında USDA'dan daha isabetli (gerçek zamanlı, keşif eyaleti) | Eyl–Ara MAPE %14,6 → %8,0 (p = 0,0003; sonuç sonrası payda düzeltmesinden önce %11,4 → %7,0); 1 Ağu %15,6 → %12,2 (p = 0,025). Kesim 3–8 gün öne alınınca %8,1–8,3. USDA Kasım ve Aralık'ta Teksas alanını değiştirmediği için bu iki ay bağımsız değil | **Kanıtlı**, ama bağımsız test değil |
+| Hasat alanı düzeltmesi bağımsız pamuk eyaletlerinde de çalışıyor | Oklahoma + Kansas (Eyl–Ara, 4/4 ay, LOSO), r = −0,62, p = 0,045; ilk koşu p = 0,056, sonuç sonrası sıfır-kategori düzeltmesiyle 0,045; 3 gün erken kesimde 0,050; 1 Ağu'da başarısız (p = 0,33) | **Sınırda destek** |
 | USDA'nın Teksas hatası 2012'de verimden hasat alanına kaydı | Eylül alan hatası %3,8 → %14,9; Chow testi p = 0,0005 | Kanıtlı |
 | USDA, kötü ürün durumuna gerekenin üçte ikisi kadar tepki veriyor | Oran 0,65–0,69; korelasyon −0,82 ile −0,88 | Kanıtlı |
 | Kör sezonlarda üretim tahmini USDA'dan daha yakın | 23 sezon, 88/128 karşılaştırma, p = 0,007 | Kanıtlı; dönemleri birleştirme kararı sonradan alındı |
 | USDA'nın bir sonraki revizyon yönü öngörülebilir | Kör pamukta %67, p = 0,012 (ön kayıtlı) | Eski dönemde var; 2012 sonrasında yok (%43) |
-| Bugünkü toplam üretim tahmini (balya) USDA'dan anlamlı ölçüde iyi | 5/5 ayda daha düşük hata (ABD Ağu–Eki %6,27 → %5,66, p = 0,071; TX %15,3 → %13,3, p = 0,078; T56) | **Hayır (%5 eşiğinde)**; yön tutarlı (%7–8 düzeyi), alan–verim dengelenmesi kazancı sınırlıyor |
+| Bugünkü toplam üretim tahmini (balya) USDA'dan anlamlı ölçüde iyi | Ağu–Eki birleşik: ABD %6,27 → %5,66 (p = 0,071), TX %15,3 → %13,3 (p = 0,078). T56'nın kuru tarım ölçeklemesi erken aylarda ölçeksiz düzeltmeyi geçemedi (TX %13,3'e karşı %13,0) | **Hayır**; T56 kendi kuralında başarısız |
 | Piyasada para kazandırır | T52 p = 0,30; T55 p = 0,082 | Hayır |
 | Tahmin aralıkları kalibre | Gerçek zamanlı kapsama %83 / %93 | Evet, ama geniş (%80 aralık için ±%16) |
 
