@@ -152,17 +152,18 @@ def build_record(year, month):
         corr, base = 0.0, 0.0
         for st, v in states.items():
             pv = prev[1].get(st)
-            r = np.log(v / pv) if pv else 0.0
-            if abs(r) > 0.5:
+            ratio = v / pv if pv else 1.0
+            within_limit = 0.5 <= ratio <= 1.5
+            if not within_limit:
                 reasons.append(f'revision out of range for {st}')
-                r = 0.0
-            corr += v * np.exp(b * r / sd)
+            adjusted = v * np.exp(b * np.log(ratio) / sd) if within_limit else v
+            corr += adjusted
             base += v
-        r_tx = np.log(vals['TX'] / prev[1]['TX'])
-        if abs(r_tx) > 0.5:
-            r_tx = 0.0
+            if st == 'TX':
+                rec['outputs']['tx_production_bales'] = {
+                    'value': round(adjusted), 'status': 'model' if within_limit else 'fallback_usda',
+                }
         rec['outputs']['us_production_bales'] = {'value': round(vals['US'] * corr / base), 'status': 'model'}
-        rec['outputs']['tx_production_bales'] = {'value': round(vals['TX'] * np.exp(b * r_tx / sd)), 'status': 'model'}
         if m != 'DEC':
             rec['outputs']['next_revision_direction'] = {
                 'US': 'up' if prev[1]['US'] < vals['US'] else 'down' if prev[1]['US'] > vals['US'] else 'no call',
@@ -221,8 +222,12 @@ def main(argv):
     log = DEFAULT_LOG
     if '--log' in argv:
         log = Path(argv[argv.index('--log') + 1])
-        argv = [a for a in argv if a not in ('--log', str(log))]
+        i = argv.index('--log')
+        argv = argv[:i] + argv[i + 2:]
     cmd = argv[0] if argv else 'run'
+    if cmd not in ('run', 'verify', 'check'):
+        print('expected run, verify or check')
+        return 2
     if cmd == 'verify':
         ok, bad = verify(log)
         print('chain ok' if ok else f'chain broken at record {bad}')
@@ -232,6 +237,9 @@ def main(argv):
         print('month must be YYYY-MM, got', repr(when))
         return 2
     y, mo = map(int, when.split('-'))
+    if not 1 <= mo <= 12:
+        print('month must be between 01 and 12')
+        return 2
     if cmd == 'check':  # freshness alarm: by the 14th of Aug-Dec the month's report should be logged
         today = dt.datetime.now(dt.timezone.utc).date()
         missing = mo in MON and (today.year, today.month) == (y, mo) and today.day >= 14 and \

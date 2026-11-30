@@ -51,7 +51,7 @@ jobs:
         run: python research/monitor/monitor.py check "$MONTH"
       - name: Fail if the new record fell back to USDA
         if: steps.commit.outputs.new_record == 'true'
-        run: python -c "import json,sys; r=json.load(open('docs/monitor/latest.json')); sys.exit(0 if r.get('status') in (None,'ok') else 1)"
+        run: python -c "from research.monitor.monitor import DEFAULT_LOG, read_log; raise SystemExit(read_log(DEFAULT_LOG)[-1]['status'] != 'ok')"
       - name: Open an issue on failure
         if: failure()
         env:

@@ -70,5 +70,5 @@ Evidence: `research/evidence/t56-early-production-20261128.json`. Historical Tex
 - United States `NOV`: `3.99% → 3.59%`; `DEC`: `2.96% → 2.74%` (`p = 0.233`).
 
 **Reading:**
-1. **1 August Texas harvested area (`A1`) passes (`p = 0.0248`, 13/18 seasons).** Anchoring now beats USDA statistically significantly in **all five monthly reports (`Aug–Dec`)** for Texas harvested area.
+1. **1 August Texas harvested area (`A1`) passes (`p = 0.0248`, 13/18 seasons).** Texas harvested-area error is lower in all five report months. The significance tests cover August alone (T56-A1) and September–December pooled (T51 Amendment 1).
 2. **Production improves in every single report month (`5/5` in Texas and `5/5` in the US) and cuts the pooled p-value from `0.135` (`T51-C`) to `0.071–0.078`, but misses the pre-declared `0.05` gate.** Notable single-month cells (`US Aug` `7.37% → 6.48%`, `p = 0.024`; `TX Oct` `14.1% → 11.0%`, `p = 0.014`; `OK+KS Sep` `17.3% → 15.5%`, `p = 0.0055`) show real early-season signal, yet across `18` annual harvests post-cutoff yield variance keeps the pooled 3-month p-values at the 7–8% level (`p = 0.071` US, `0.078` TX and OK+KS). Therefore the honest verdict stands: **we do not claim a 5%-significant edge on total cotton production (bales).**

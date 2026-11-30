@@ -28,7 +28,7 @@ def latest(rec):
 
 
 def err(v, final):
-    return f'{100 * (v / final - 1):+.1f}%' if v and final else '—'
+    return f'{100 * (v / final - 1):+.1f}%' if v is not None and final else '—'
 
 
 def num(v):
@@ -50,8 +50,28 @@ def rows_html(recs, finals):
     return '\n'.join(out)
 
 
+def direction_results(reports):
+    """Score calls issued before the next month's release; unchanged USDA estimates are unscored."""
+    lines = []
+    for previous, current in zip(reports, reports[1:]):
+        year, month = map(int, previous['report'].split('-'))
+        if current['report'] != f'{year}-{month + 1:02d}' or previous['logged_utc'][:10] >= current['release']:
+            continue
+        calls = previous['outputs'].get('next_revision_direction', {})
+        for region, key in (('US', 'us_production_bales'), ('TX', 'tx_production_bales')):
+            before, after = previous['usda'].get(key), current['usda'].get(key)
+            call = calls.get(region)
+            if call not in ('up', 'down') or before is None or after is None:
+                continue
+            actual = 'up' if after > before else 'down' if after < before else 'unchanged'
+            result = 'unscored' if actual == 'unchanged' else 'correct' if actual == call else 'incorrect'
+            lines.append(f"{html.escape(current['report'])} {region}: called {call}, USDA {actual} ({result})")
+    return '<p>Revision outcomes: ' + ' · '.join(lines) + '.</p>' if lines else ''
+
+
 def page(recs, finals):
-    last = recs[-1] if recs else None
+    reports = sorted(recs, key=lambda r: r['report'])
+    last = reports[-1] if reports else None
     dirs = (last or {}).get('outputs', {}).get('next_revision_direction', {})
     meta = (f"Latest: <b>{html.escape(last['report'])}</b> report (released {html.escape(last['release'])}), status "
             f"<b>{html.escape(last['status'])}</b>, model {html.escape(last['model_version'])}. Next revision called: "
@@ -73,13 +93,13 @@ th:nth-child(-n+2),td:nth-child(-n+2){{text-align:left}} th{{background:var(--so
 <h1>USDA cotton forecast monitor</h1>
 <p class="muted">Each USDA Crop Production report (Aug–Dec) is read from the public text, checked by gates, corrected by a frozen
 model, and appended to a hash-chained log. A failed gate passes USDA's own number through. Errors appear when NASS publishes
-the final (May of the next year). Last record logged {html.escape(last['logged_utc']) if last else '—'}.</p>
-<p>{meta}</p>
+the final (May of the next year). Last record logged {html.escape(recs[-1]['logged_utc']) if recs else '—'}.</p>
+<p>{meta}</p>{direction_results(reports)}
 <div class="tbl"><table>
 <thead><tr><th>Report</th><th>Quantity</th><th>USDA</th><th>Monitor</th><th>80% interval</th><th>Status</th><th>Final</th>
 <th>USDA error</th><th>Monitor error</th></tr></thead>
 <tbody>
-{rows_html(recs, finals)}
+{rows_html(reports, finals)}
 </tbody></table></div>
 <p class="muted">Texas area intervals: model_v1 records use hindsight quantiles; from model_v2 on, intervals are calibrated in
 real time (CAL1: 83% / 93% coverage of the 80% / 95% interval, 2011–2025) and wide, about ±16% at 80%.
@@ -95,7 +115,7 @@ def main(argv):
     recs = read_log(log)
     finals = json.loads(FINALS.read_text(encoding='utf-8')) if FINALS.exists() else {}
     out.mkdir(parents=True, exist_ok=True)
-    (out / 'latest.json').write_text(json.dumps(latest(recs[-1]) if recs else {}, indent=1, default=str), encoding='utf-8')
+    (out / 'latest.json').write_text(json.dumps(latest(max(recs, key=lambda r: r['report'])) if recs else {}, indent=1, default=str), encoding='utf-8')
     (out / 'index.html').write_text(page(recs, finals), encoding='utf-8')
     print('published', len(recs), 'records to', out)
     return 0
