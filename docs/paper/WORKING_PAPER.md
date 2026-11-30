@@ -21,11 +21,16 @@ We report all failed tests and release the recovered forecast archive.
   - Isengildina-Massa, MacDonald & Xie (2012) found smoothing to be the most persistent inefficiency in USDA cotton forecasts.
   - Isengildina-Massa et al. (2013) showed that correcting for it improves accuracy only for some series, and that the coefficients are unstable.
   - Goyal & Adjemian (2023) argue that the cause is information rigidity (costly or noisy data) rather than deliberate smoothing.
-- **Contributions:**
-  - a preregistered (server time-stamped), leakage-audited re-test with blind seasons;
-  - the decomposition of USDA's cotton error into area and yield over 1995–2025, which locates a regime change in Texas;
-  - a specific, testable form of information rigidity (harvested-area anchoring against public condition data);
-  - an open archive of recovered monthly forecasts.
+  - **Abandonment is known to be under-forecast at the national level.** Sawadgo (2023) shows that US upland abandonment ended above USDA's August forecast in 15 of the previous 19 seasons, by about 2 percentage points on average.
+  - **Condition ratings are known to track abandonment.** Pro Farmer (Langford 2026) regresses national abandonment on third-week-of-August condition ratings over 40 years; its 2026 estimate (23.4%) is essentially USDA's. This suggests USDA's national figure already reflects conditions; USDA's outlook describes regional abandonment as 10-year averages adjusted for Southwest crop conditions (ERS 2021).
+  - Hudson (2023) documents a rising trend in Texas abandonment and its links to ENSO and crop insurance.
+- **Contributions.** Taking the national under-forecast and the condition–abandonment link as known, this paper quantifies them at the **state level** (Texas; Oklahoma and Kansas as the independent check):
+  - the post-2012 shift of USDA's Texas error from yield to harvested area, from an exact area/yield decomposition over 1995–2025;
+  - USDA's in-season harvested area responds to the public poor/very-poor share at 0.65–0.69 of the rate at which final abandonment does (2012–2025), a specific, measurable form of information rigidity;
+  - the area–yield offset that keeps most of the area gain from reaching production (only 36% passes through);
+  - a real-time, preregistered (server time-stamped) area correction, with dated 2026 forward locks for Texas, Oklahoma and Kansas;
+  - a leakage-audited re-test of revision smoothing with blind seasons;
+  - an open archive of recovered 1985–2011 monthly forecasts.
 
 ## 2. Data
 - **USDA forecasts:**
@@ -119,11 +124,15 @@ They are reported with the same detail as the successes.
 - Intervals: in-sample conformal intervals under-cover (64% for 80%), and so do hindsight out-of-sample quantiles applied in real time (52%). Only a doubled real-time quantile calibrates (CAL1: 83% / 93%), and it is wide (about ±16% of area at 80%); the Texas 2026 80% interval (2.62–4.06 M acres) includes USDA's figure.
 
 ## References
+- Economic Research Service, USDA (2021). *Cotton and Wool Outlook*, CWS-21f, June 2021.
 - Goyal, R. & Adjemian, M. K. (2023). Information rigidities in USDA crop production forecasts. *American Journal of Agricultural Economics* 105(5), 1405–1425.
+- Hudson, D. (2023). Understanding Texas cotton abandonment: climate, weather, and insurance. Briefing Paper BP-23-01, International Center for Agricultural Competitiveness, Texas Tech University.
+- Isengildina, O., Irwin, S. H. & Good, D. L. (2013). Do big crops get bigger and small crops get smaller? *Journal of Agricultural and Applied Economics* 45(1), 95–107.
 - Isengildina-Massa, O., MacDonald, S. & Xie, R. (2012). A comprehensive evaluation of USDA cotton forecasts. *Journal of Agricultural and Resource Economics* 37(1), 98–113.
 - Isengildina-Massa, O., MacDonald, S., Xie, R. & Sharp, J. (2013). Smoothing in USDA's commodity forecasts. NCCC-134 Conference, St. Louis.
-- Isengildina, O., Irwin, S. H. & Good, D. L. (2013). Do big crops get bigger and small crops get smaller? *Journal of Agricultural and Applied Economics* 45(1), 95–107.
+- Langford, S. (2026). Cotton crop conditions point to abandonment rates rising from 2025. *Pro Farmer*, 24 August 2026.
 - Nordhaus, W. D. (1987). Forecasting efficiency: concepts and applications. *Review of Economics and Statistics* 69(4), 667–674.
+- Sawadgo, W. (2023). How is the cotton crop looking in 2023? *Southern Ag Today*, 21 August 2023.
 - You, J., Li, X., Low, M., Lobell, D. & Ermon, S. (2017). Deep Gaussian process for crop yield prediction based on remote sensing data. *AAAI*.
 
 ## Reproducibility
