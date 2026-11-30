@@ -1,0 +1,152 @@
+{
+ "lag_1_days": {
+  "T51_tx_area_sep_dec": {
+   "usda_mape": 14.551480010959187,
+   "anchor_mape": 8.033754635864636,
+   "p_vs_usda": 0.0003,
+   "chow_p_2012": 0.0005126285790836294
+  },
+  "T49": {
+   "S0_texas_cotton_rolling": {
+    "p": 0.0003,
+    "months_better": 4,
+    "pass": true
+   },
+   "S1_ok_ks_cotton_loso": {
+    "p": 0.04515,
+    "months_better": 4,
+    "pass": true
+   },
+   "S2_winter_wheat_loso": {
+    "p": 0.96605,
+    "months_better": 0,
+    "pass": false
+   }
+  },
+  "T56_A1_tx_aug_area": {
+   "usda_mape": 15.60387867374475,
+   "anchor_mape": 12.23094232212772,
+   "p_vs_usda": 0.02475
+  },
+  "T56_production": {
+   "B1_tx_early_production": {
+    "pooled_usda_mape": 15.268498686407696,
+    "pooled_marginal_rho_mape": 13.294615858974462,
+    "pooled_unscaled_area_mape": 12.982373201240488,
+    "year_block_p": 0.0782
+   },
+   "B2_okks_early_production": {
+    "pooled_usda_mape": 20.588383771682036,
+    "pooled_marginal_rho_mape": 19.512480291095564,
+    "pooled_unscaled_area_mape": 19.64082265086156,
+    "year_block_p": 0.0781
+   },
+   "B3_us_early_production": {
+    "pooled_usda_mape": 6.2749326635737495,
+    "pooled_marginal_rho_mape": 5.664093938212379,
+    "pooled_unscaled_area_mape": 5.52109391015375,
+    "year_block_p": 0.0706
+   }
+  }
+ },
+ "lag_3_days": {
+  "T51_tx_area_sep_dec": {
+   "usda_mape": 14.551480010959187,
+   "anchor_mape": 8.106847452534366,
+   "p_vs_usda": 0.0003,
+   "chow_p_2012": 0.0007656630999658409
+  },
+  "T49": {
+   "S0_texas_cotton_rolling": {
+    "p": 0.00035,
+    "months_better": 4,
+    "pass": true
+   },
+   "S1_ok_ks_cotton_loso": {
+    "p": 0.0504,
+    "months_better": 4,
+    "pass": false
+   },
+   "S2_winter_wheat_loso": {
+    "p": 0.95855,
+    "months_better": 0,
+    "pass": false
+   }
+  },
+  "T56_A1_tx_aug_area": {
+   "usda_mape": 15.60387867374475,
+   "anchor_mape": 12.366568566652036,
+   "p_vs_usda": 0.0271
+  },
+  "T56_production": {
+   "B1_tx_early_production": {
+    "pooled_usda_mape": 15.268498686407696,
+    "pooled_marginal_rho_mape": 13.379251032485616,
+    "pooled_unscaled_area_mape": 13.08848968173172,
+    "year_block_p": 0.0892
+   },
+   "B2_okks_early_production": {
+    "pooled_usda_mape": 20.588383771682036,
+    "pooled_marginal_rho_mape": 19.50006190025222,
+    "pooled_unscaled_area_mape": 19.62699074805122,
+    "year_block_p": 0.0634
+   },
+   "B3_us_early_production": {
+    "pooled_usda_mape": 6.2749326635737495,
+    "pooled_marginal_rho_mape": 5.666788794958023,
+    "pooled_unscaled_area_mape": 5.533043073989215,
+    "year_block_p": 0.07395
+   }
+  }
+ },
+ "lag_8_days": {
+  "T51_tx_area_sep_dec": {
+   "usda_mape": 14.551480010959187,
+   "anchor_mape": 8.279532847336023,
+   "p_vs_usda": 0.00035,
+   "chow_p_2012": 0.005847650886828704
+  },
+  "T49": {
+   "S0_texas_cotton_rolling": {
+    "p": 0.00055,
+    "months_better": 4,
+    "pass": true
+   },
+   "S1_ok_ks_cotton_loso": {
+    "p": 0.042,
+    "months_better": 4,
+    "pass": true
+   },
+   "S2_winter_wheat_loso": {
+    "p": 0.92785,
+    "months_better": 0,
+    "pass": false
+   }
+  },
+  "T56_A1_tx_aug_area": {
+   "usda_mape": 15.60387867374475,
+   "anchor_mape": 12.598203894684996,
+   "p_vs_usda": 0.03325
+  },
+  "T56_production": {
+   "B1_tx_early_production": {
+    "pooled_usda_mape": 15.268498686407696,
+    "pooled_marginal_rho_mape": 13.424585148830264,
+    "pooled_unscaled_area_mape": 13.085679069544804,
+    "year_block_p": 0.10105
+   },
+   "B2_okks_early_production": {
+    "pooled_usda_mape": 20.588383771682036,
+    "pooled_marginal_rho_mape": 19.531293258024384,
+    "pooled_unscaled_area_mape": 19.545031249392785,
+    "year_block_p": 0.0671
+   },
+   "B3_us_early_production": {
+    "pooled_usda_mape": 6.2749326635737495,
+    "pooled_marginal_rho_mape": 5.655566989125854,
+    "pooled_unscaled_area_mape": 5.525562519728185,
+    "year_block_p": 0.07255
+   }
+  }
+ }
+}

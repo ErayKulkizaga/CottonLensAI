@@ -8,6 +8,7 @@ Belgeler üç gruba ayrılır: **güncel** (rekolte araştırması ve canlı sis
 | [CROP_NOWCAST_TRIALS.md](CROP_NOWCAST_TRIALS.md) | Rekolte araştırmasının deney kaydı (T01–T56), başarısızlar dahil |
 | [FORWARD_LOCK_2026.md](FORWARD_LOCK_2026.md) | 2026 için kilitlenen tahminler ve puanlama tarihleri |
 | [PLAN_REVIEW5_20261117.md](PLAN_REVIEW5_20261117.md) | Güncel plan ve durumu |
+| [AUDIT_PRE_OUTREACH_20261201.md](AUDIT_PRE_OUTREACH_20261201.md) | İletişim öncesi denetim: yeniden üretim, yayım tarihi duyarlılığı, ön kayıt zamanları, düzeltilecek ifadeler |
 | [paper/WORKING_PAPER.md](paper/WORKING_PAPER.md) | Çalışma makalesi taslağı (İngilizce) |
 | [research_package/](research_package/README.md) | Araştırma paketi: özet, sayılar, veri kaynakları, protokol, başarısızlıklar, Türkçe mülakat soru-cevapları, sözlük, açık veri seti |
 | [adr/0001-usda-forecast-monitor.md](adr/0001-usda-forecast-monitor.md) | Canlı monitörün tasarım kararları |
