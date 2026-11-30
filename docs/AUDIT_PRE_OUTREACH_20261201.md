@@ -106,3 +106,25 @@ Eski ölçütle sonuç 11,4 → 7,0, yani yaklaşık %39. İki ölçütte de p 0
 - Kanıt dosyaları değiştirilmedi.
 - Yeni hipotez testi yapılmadı.
 - Monitör ve kilitler olduğu gibi duruyor.
+
+## G. Uygulanan düzeltmeler (1 Aralık 2026, 2. aşama)
+E bölümündeki maddeler ile 6. ve 7. maddeler şu dosyalarda uygulandı:
+- `docs/paper/WORKING_PAPER.md`
+- `README.md`
+- `docs/README.md`
+- `docs/portfolio/cottonlens-sunum.html` (canlı site)
+- `docs/portfolio/cotton-usda-research.html`
+- `docs/portfolio/cottonlens-mulakat.html`
+
+Bu dosyalarda yapılan değişiklikler:
+- "%45" ve "15/15" ifadeleri kaldırıldı, yerlerine mutlak sayılar yazıldı.
+- Teksas "keşif eyaleti, bağımsız test değil" olarak tanımlandı.
+- Oklahoma/Kansas sonucu "sınırda destek" olarak yazıldı.
+- T56'nın kendi kuralında başarısız olduğu belirtildi.
+- "1 Aug US p = 0.024" özetten çıkarıldı.
+- USDA'nın Kasım ve Aralık Teksas alanının aynı olduğu notu eklendi.
+- Görünürlük ifadesi düzeltildi: "Ön kayıtlar GitHub sunucu zaman damgalarıyla veriden önce kaydedildi; depo 17 Kasım 2026'da kamuya açıldı."
+
+Kalanlar:
+- `docs/research_package/` belgeleri ve deney kaydı (`CROP_NOWCAST_TRIALS.md`) eski ifadeleri koruyor. Bunlar tarihsel kayıt; iletişimde makale ve site esas alınmalı.
+- Canlı site, sayfanın yeniden yayımlanmasıyla güncellenir.

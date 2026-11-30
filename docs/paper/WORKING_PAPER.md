@@ -1,17 +1,18 @@
 # Where USDA's Cotton Forecasts Miss: Revision Smoothing, Harvested-Area Anchoring, and a Preregistered Out-of-Sample Re-test
 
-**Eray Kulkizaga** · Working paper draft, 16 November 2026 · Code and evidence: `github.com/ErayKulkizaga/CottonLensAI` (branch `claude/hls-move3`, PR #78)
+**Eray Kulkizaga** · Independent researcher, Türkiye · Working paper draft, 16 November 2026, revised 1 December 2026 after a pre-outreach audit (`docs/AUDIT_PRE_OUTREACH_20261201.md`) · Code and evidence: `github.com/ErayKulkizaga/CottonLensAI`
 
 > Draft for review. Every number below is reproduced from committed evidence files; see the reproducibility section. AI coding tools (OpenAI Codex, Anthropic Claude) wrote and ran most of the code under the author's direction; all decisions about scope, unsealing and publication were the author's.
 
 ## Abstract
-USDA's monthly Crop Production forecasts are the benchmark for the US cotton market. Earlier work found that their revisions are positively correlated ("smoothing"), but that adjusting for it gives weak and unstable gains. We re-test that finding under a leakage-controlled protocol, with tests preregistered in a public repository and with USDA forecasts recovered for seasons never used in development (1985–2011, partly by OCR of scanned reports).
+USDA's monthly Crop Production forecasts are the benchmark for the US cotton market. Earlier work found that their revisions are positively correlated ("smoothing"), but that adjusting for it gives weak and unstable gains. We re-test that finding under a leakage-controlled protocol, with pass rules time-stamped on GitHub's servers before the data that tests them was scored (the repository was made public on 17 November 2026) and with USDA forecasts recovered for seasons never used in development (1985–2011, partly by OCR of scanned reports).
 
-Four results:
+Five results:
 1. **Blind out-of-sample gains.** Over all 23 blind seasons, a no-intercept correction estimated only from USDA's own past revisions is closer to the final crop than USDA in 88 of 128 season × report × region comparisons (year-block permutation p = 0.007).
 2. **Next-revision direction.** The direction of USDA's next revision is predictable from its last revision 67% of the time on blind cotton seasons (preregistered, p = 0.012), and 57–69% for corn and soybeans. The effect is absent in cotton after 2012.
 3. **The source of the error moved.** Decomposing the error into harvested area and yield shows that Texas misses moved from yield (area error about 3.8% at 1 September, 1995–2011) to harvested area (about 14.9%, 2012–2025). USDA's in-season harvested area responds to the publicly reported share of the crop in poor or very poor condition at only about two-thirds of the rate at which final abandonment does.
-4. **A real-time area correction.** A one-variable model built only from past seasons cuts USDA's in-season Texas area error from 14.6% to 8.0% on Sep–Dec (standard MAPE; 11.4% to 7.0% relative to forecast; `p = 0.0003–0.0005`) and from 15.6% to 12.2% at 1 August (`p = 0.025`, T56). Independent tests confirm the mechanism in Oklahoma/Kansas cotton (`p = 0.045` after restoring six QuickStats omitted-zero rows, T49 Amendment 1; original `p = 0.056`) and find it absent in winter wheat. Scaling the area correction by historical dryland relative yield lowers production MAPE in all five report months for both Texas and the US, reaching `p = 0.071` on pre-ginning US production (`Aug–Oct`, T56; `1 Aug` US `p = 0.024`), short of the 5% gate.
+4. **A real-time area correction, demonstrated on the discovery state.** A one-variable model fitted only on past seasons lowers USDA's in-season Texas harvested-area error (MAPE against the final) from 14.6% to 8.0% over Sep–Dec (`p = 0.0003`; 11.4% to 7.0%, `p = 0.0005`, under the original forecast-denominator metric that was corrected after scoring) and from 15.6% to 12.2% at 1 August (`p = 0.025`). Texas is where the anchoring was discovered, so this is a real-time demonstration, not an independent test. USDA also leaves Texas area unchanged from November to December, so those two months are not independent observations. Results are insensitive to moving the condition cutoff 3–8 days earlier (8.1–8.3%, `p ≤ 0.0004`).
+5. **Independent evidence is borderline; production is not significant.** In Oklahoma and Kansas cotton (never used for discovery; leave-one-season-out, not real time) the correction is better in 4 of 4 months, with `p = 0.045` after a parsing fix made after the first run (`p = 0.056`) and `p = 0.050` with a 3-day-earlier cutoff; at 1 August it fails (`p = 0.33`). The mechanism is absent in winter wheat. Corrected production has lower error than USDA in every report month for Texas and the US, but the pooled pre-ginning `p = 0.071–0.078`, and the preregistered dryland-yield scaling (T56) did not beat the unscaled correction in the early months, so T56 fails its own rule.
 
 We report all failed tests and release the recovered forecast archive.
 
@@ -21,7 +22,7 @@ We report all failed tests and release the recovered forecast archive.
   - Isengildina-Massa et al. (2013) showed that correcting for it improves accuracy only for some series, and that the coefficients are unstable.
   - Goyal & Adjemian (2023) argue that the cause is information rigidity (costly or noisy data) rather than deliberate smoothing.
 - **Contributions:**
-  - a public, preregistered, leakage-audited re-test with blind seasons;
+  - a preregistered (server time-stamped), leakage-audited re-test with blind seasons;
   - the decomposition of USDA's cotton error into area and yield over 1995–2025, which locates a regime change in Texas;
   - a specific, testable form of information rigidity (harvested-area anchoring against public condition data);
   - an open archive of recovered monthly forecasts.
@@ -39,9 +40,9 @@ We report all failed tests and release the recovered forecast archive.
 
 ## 3. Protocol
 - **Rolling fits.** Every model is fitted only on seasons before the one predicted.
-- **Preregistration.** Pass rules were written and pushed before the data that tests them was opened (T39–T55). Amendments are dated and limited to data or parsing fixes, and invalid runs are kept.
+- **Preregistration.** Pass rules were written and pushed to GitHub before the test was scored; GitHub's server-side push events (archived 1 Dec 2026) show each preregistration 3–64 minutes before its evidence. The repository was private until 17 November 2026, so earlier preregistrations are time-stamped, not publicly posted. A push time cannot prove that data was not viewed locally, and Texas 2012–2025 had already been examined when T49/T51 were written (Texas is the discovery set). Amendments are dated and limited to data or parsing fixes, and invalid runs are kept; two amendments made after scoring (T49 omitted-zero rows, T51 MAPE denominator) are reported with both results.
 - **Inference.** Year-block sign-flip permutation (20,000 draws) treats each season as one unit. Holm and Benjamini–Hochberg corrections are reported for multi-cell results.
-- **Point-in-time tests** check that every condition value used was released by the survey date.
+- **Point in time.** Condition data are the last Crop Progress week ending before the 1st of the report month, released by the 2nd of the month, about a week or more before the Crop Production report it adjusts. A robustness run moves the cutoff 3 and 8 days earlier (`research/evidence/pvp-timing-sensitivity-20261201.json`).
 - **Reproduction.** A single command (`python research/reproduce.py`) reproduces the headline results.
 
 ## 4. Results
@@ -72,22 +73,24 @@ log(final / forecast) = area part + yield part, exactly.
 - The correlation between the poor share and USDA's remaining area error is −0.82 to −0.88.
 - The frequency of poor conditions did not change between periods; the response of abandonment to them did.
 
-**Real-time correction (T49, T51).** A rolling one-variable model reduces USDA's Texas area error from 11.4% to 7.0% (p = 0.0005) and beats past-bias corrections (9.6%).
+**Real-time correction on the discovery state (T49, T51).** A rolling one-variable model reduces USDA's Texas Sep–Dec area MAPE from 14.6% to 8.0% (`p = 0.0003`) and beats a past-mean bias correction (11.3%, `p = 0.004`); under the original forecast-denominator metric the figures are 11.4%, 7.0% and 9.6%. By month: Sep 14.5 → 8.4, Oct 15.1 → 8.3, Nov 14.3 → 7.6, Dec 14.3 → 7.9. USDA's Texas harvested area is identical in its November and December reports in every season 2012–2025, so the Nov and Dec cells share USDA's error and are not independent; the year-block test treats each season as one unit. At 1 August (T56) the error falls from 15.6% to 12.2% (`p = 0.025`).
+
+**Timing robustness (post hoc, 1 Dec 2026).** With the condition cutoff 3 or 8 days earlier, Texas Sep–Dec MAPE is 8.11% / 8.28% (`p = 0.0003` / `0.0004`) and 1 August `p = 0.027` / `0.033`.
 
 **Independent tests:**
 
 | Setting | Result |
 |---|---|
-| Oklahoma + Kansas cotton | **confirmed** after T49 Amendment 1 (omitted-zero fix): corr −0.62, 4/4 months better, **p = 0.045** (original run with 6 dropped zero rows: p = 0.056) |
+| Oklahoma + Kansas cotton (leave-one-season-out) | **borderline support**: corr −0.62, 4/4 months better, p = 0.045 after T49 Amendment 1, a parsing fix made after the first run (p = 0.056, 6 omitted-zero rows dropped); p = 0.050 with a 3-day-earlier cutoff, 0.042 with 8 days. 1 August area (T56): fails, p = 0.33 |
 | Winter wheat | none |
 | Grain sorghum (T54) | the same negative relation (corr −0.44), but the correction does not beat USDA's already small area errors (p = 0.70) |
 
 **Why the area gain does not carry over (B2, descriptive; T56, preregistered).** After 2012 the Texas area and yield parts of USDA's error move in opposite directions: corr −0.57 over Sep–Dec (Dec −0.92), slope of the yield part on the area part −0.42; before 2012 the correlation was +0.21. When USDA overstates harvested area it understates yield per harvested acre, because the fields written off are low-yielding dryland fields (and by Nov–Dec NASS aligns production with ginnings while leaving area anchored). Only 36% of the unscaled anchoring model's gain on area survives into production.
 
-**Production (T51, T53, T56).** Area-corrected Texas production is better than USDA in 4 of 4 months on Sep–Dec after 2008 (`p = 0.135`, T51). In T56 (preregistered 28 Nov 2026), adding `1 August` (where Texas area anchoring passes at `15.6% → 12.2%`, `p = 0.025`) and scaling the area adjustment by historical non-irrigated/all-practices yield (`rho ≈ 0.72`) lowers production MAPE below USDA in **5 of 5 months (`Aug–Dec`)** for both Texas and the US, tightening pre-ginning (`Aug–Oct`) pooled year-block p-values to **0.071 for the US** (`6.27% → 5.66%`; `1 Aug` alone `7.37% → 6.48%`, `p = 0.024`), **0.078 for Texas**, and **0.078 for Oklahoma/Kansas** (`13/18` years won) — consistent across regions and months, but still short of the 5% gate on 18 seasons.
+**Production (T51, T53, T56).** Area-corrected Texas production is better than USDA in 4 of 4 months on Sep–Dec after 2008 (`p = 0.135`, T51). T56 (preregistered 28 Nov 2026, after the 17 Nov decision to stop new hypothesis tests; the name was reused from a shelved market test) scaled the area adjustment by historical non-irrigated/all-practices yield (`rho ≈ 0.72`). Production MAPE is below USDA's in every report month (`Aug–Dec`) for Texas and the US, but the preregistered pre-ginning (`Aug–Oct`) pooled tests fail: US `6.27% → 5.66%` (`p = 0.071`), Texas `15.3% → 13.3%` (`p = 0.078`), Oklahoma/Kansas `p = 0.078` (worse than USDA at 1 August). The rule also required the scaled correction to beat the unscaled one; in the early months it does not (Texas 13.3% vs 13.0%, US 5.66% vs 5.52%), so the gain comes from the area correction itself, and scaling helps only in December. **T56 fails.** Single-month cells are not interpreted, as none is corrected for multiple comparisons.
 
 ## 5. What did not work
-The project's ledger records 55 numbered trials and many more in an earlier price phase:
+The project's ledger records 56 numbered trials and many more in an earlier price phase:
 - daily price forecasting (about 33,000 model fits, no edge over a no-change forecast);
 - satellite county models;
 - a histogram CNN on MODIS (data-starved);
@@ -109,7 +112,8 @@ They are reported with the same detail as the successes.
 
 ## 7. Limitations
 - Few seasons per test (14–26).
-- Texas was the discovery state for the anchoring.
+- Texas was the discovery state for the anchoring; its real-time result is a demonstration, and independent support (Oklahoma/Kansas) is borderline and rests partly on a post-scoring parsing fix.
+- Preregistrations before 17 November 2026 were time-stamped in a private repository, not publicly posted.
 - The blind-era pooling was chosen after seeing the eras.
 - The cause of the post-2012 change (FSA failed-acre timing, dryland economics) is untested.
 - Intervals: in-sample conformal intervals under-cover (64% for 80%), and so do hindsight out-of-sample quantiles applied in real time (52%). Only a doubled real-time quantile calibrates (CAL1: 83% / 93%), and it is wide (about ±16% of area at 80%); the Texas 2026 80% interval (2.62–4.06 M acres) includes USDA's figure.
@@ -123,6 +127,8 @@ They are reported with the same detail as the successes.
 - You, J., Li, X., Low, M., Lobell, D. & Ermon, S. (2017). Deep Gaussian process for crop yield prediction based on remote sensing data. *AAAI*.
 
 ## Reproducibility
-- `python research/reproduce.py` re-runs the 13 headline results, including Texas area (T51 and standard-MAPE amendment), Oklahoma/Kansas confirmation (T49 amendment 1), 1 August area and early production (T56), T50 and the pooled blind test; 13/13 match. The pooled step re-derives the pool from the committed per-era results.
+- `python research/reproduce.py` re-runs the 13 headline results, including Texas area (T51 and standard-MAPE amendment), Oklahoma/Kansas (T49 amendment 1), 1 August area and early production (T56), T50 and the pooled blind test; 13/13 match. The pooled step re-derives the pool from the committed per-era results.
 - The preregistrations are in `docs/prereg/` (`T39` to `T56`, `LINK1`, `CAL1`) and the evidence files in `research/evidence/`.
+- `research/crop_nowcast/pvp_timing_sensitivity.py` re-runs T49, T51 and T56 with earlier condition cutoffs.
+- Reproduction reads cached public NASS data; outside users must re-pull it with their own NASS API key (pull scripts are named in each evidence file).
 - The trial ledger is `docs/CROP_NOWCAST_TRIALS.md`.

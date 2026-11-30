@@ -23,8 +23,8 @@
       <div class="shell hero-layout">
         <div class="hero-copy">
           <p class="eyebrow hero-scope">Teksas pamuğu <span>2008–2025 · Tarihsel test</span></p>
-          <h1 id="baslik">Hasat alanında<br><span>%45 daha az hata</span></h1>
-          <p class="hero-description">Teksas’ta ne kadar pamuk tarlasının hasada ulaşacağını tahmin ederken ABD Tarım Bakanlığından (USDA) daha düşük ortalama hata elde ettik. Tek ek bilgi, o hafta durumu zayıf veya çok zayıf olarak bildirilen pamuğun oranıydı.</p>
+          <h1 id="baslik">Hasat alanı hatası<br><span>%14,6 → %8,0</span></h1>
+          <p class="hero-description">Teksas’ta ne kadar pamuk tarlasının hasada ulaşacağını tahmin ederken ABD Tarım Bakanlığından (USDA) daha düşük ortalama hata elde ettik. Tek ek bilgi, o hafta durumu zayıf veya çok zayıf olarak bildirilen pamuğun oranıydı. Bu ilişki Teksas verisinde keşfedildi; sonuç gerçek zamanlı bir geçmiş testtir, bağımsız doğrulama değildir.</p>
           <div class="hero-actions">
             <a class="button primary" href="#yontem">Nasıl yaptık? <span aria-hidden="true">↓</span></a>
             <a class="chart-link" href="#uretim">12/12 üretim sonucu <span aria-hidden="true">↓</span></a>
@@ -37,7 +37,7 @@
             <div class="score-row score-model"><dt>CottonLensAI</dt><dd><strong>%8,03</strong><span class="score-track" aria-hidden="true"><span style="--bar-width:53.6%"></span></span></dd></div>
           </dl>
           <div class="score-axis" aria-hidden="true"><span>%0</span><span>%5</span><span>%10</span><span>%15</span></div>
-          <p class="note"><strong>6,52 yüzde puanı fark.</strong> Eylül–Aralık raporlarındaki 70 karşılaştırma üzerinden hesaplandı.</p>
+          <p class="note"><strong>6,52 yüzde puanı fark.</strong> Eylül–Aralık raporlarındaki 70 karşılaştırma üzerinden hesaplandı. USDA Kasım ve Aralık’ta Teksas alanını değiştirmediği için bu iki ay bağımsız değil.</p>
         </figure>
       </div>
     </section>
@@ -55,14 +55,14 @@
   </ol>
   <p class="note proof-note">Ürün durumu verisi 25 Ekim 2026’da biten haftaya ait. Tahmin, Mayıs 2027’de beklenen nihai hasat alanıyla karşılaştırılacak.</p>
   <div class="validation-strip">
-    <div><strong>%15,6 → %12,2</strong><p>1 Ağustos raporunda Teksas hasat alanı hatası. Projede USDA’yı Ağustos’ta geçen ilk ön kayıtlı test: 18 sezonun 13’ünde daha az hata, p = 0,025 (T56).</p></div>
-    <div><strong>p = 0,045</strong><p>Aynı düzeltme, keşifte kullanılmayan Oklahoma ve Kansas’ta da Eylül–Aralık’ın 4 ayında hatayı düşürdü (T49 ek-1).</p></div>
+    <div><strong>%15,6 → %12,2</strong><p>1 Ağustos raporunda Teksas hasat alanı hatası. 18 sezonun 13’ünde daha az hata, p = 0,025 (T56). Kesim 3–8 gün öne alınınca p = 0,027–0,033.</p></div>
+    <div><strong>Sınırda destek</strong><p>Keşifte kullanılmayan Oklahoma ve Kansas’ta düzeltme Eylül–Aralık’ın 4 ayında hatayı düşürdü. İlk koşuda p = 0,056 idi; sonuç sonrası bir ayrıştırma düzeltmesiyle 0,045, 3 gün erken kesimde 0,050 (T49 ek-1).</p></div>
   </div>
   <details class="result-details evidence-panel">
     <summary><span><strong>Teksas alan tahmininin hesabı</strong><small>Tek ürün durumu değişkeni · 70 karşılaştırma · p = 0,0003</small></span></summary>
     <p>Her rapor ayı için doğrusal düzeltmenin katsayılarını yalnızca önceki sezonlardan öğrendik. Tek açıklayıcı değişken <em>p</em>, zayıf ve çok zayıf ürün payı. Model <code>log(nihai alan / USDA alanı) = a + b × p</code> ilişkisini tahmin eder. Kasım 2026 kilidinde USDA’nın 3.900.000 akresi, <code>exp(0,08514 − 0,50961 × 0,52)</code> ile çarpıldı. Gösterilen katsayılar yuvarlanmıştır.</p>
-    <p>T51 hata metriği <code>100 × ortalama(|nihai alan − tahmin| / nihai alan)</code>. Aynı 70 ay-sezon gözleminde USDA %14,55, CottonLensAI %8,03. Tek yönlü sezon bloklu permütasyon testinde p = 0,0003. Modelin ilk geliştirildiği eyalet Teksas.</p>
-    <p>T56’da aynı düzeltme 1 Ağustos raporuna, 2008–2025 arasında her sezon yalnızca önceki sezonlarla öğrenilerek uygulandı. USDA %15,60, CottonLensAI %12,23, p = 0,025. Teste veriye bakılmadan önce kaydedildi (commit <code>71a477ac1</code>).</p>
+    <p>T51 hata metriği <code>100 × ortalama(|nihai alan − tahmin| / nihai alan)</code>. Aynı 70 ay-sezon gözleminde USDA %14,55, CottonLensAI %8,03. Tek yönlü sezon bloklu permütasyon testinde p = 0,0003. İlk betik hatayı USDA tahminine bölüyordu (%11,4 → %7,0, p = 0,0005); bu payda sonuç görüldükten sonra standart MAPE’ye düzeltildi. Modelin ilk geliştirildiği eyalet Teksas, bu yüzden bu sonuç bağımsız bir test değil. Ürün durumu kesimi 3 ve 8 gün öne alındığında hata %8,11 ve %8,28 (p ≤ 0,0004).</p>
+    <p>T56’da aynı düzeltme 1 Ağustos raporuna, 2008–2025 arasında her sezon yalnızca önceki sezonlarla öğrenilerek uygulandı. USDA %15,60, CottonLensAI %12,23, p = 0,025. Test kuralı, sonuç hesaplanmadan önce GitHub’a gönderildi (commit <code>71a477ac1</code>).</p>
     <p>1995–2011 ile 2012–2025 arasında USDA’nın Teksas Eylül hasat alanı hatası %3,8’den %14,9’a çıktı. 2012 sonrasında USDA’nın terk tahmini, durumu zayıf ürün payına nihai terk oranının yaklaşık üçte ikisi kadar tepki verdi; bu oran geçmiş sezonlardan tahmin edilen eğimlere dayanıyor.</p>
     <p class="evidence-links"><a href="https://github.com/ErayKulkizaga/CottonLensAI/blob/880f153bba28067ddaef2fbd20dbba6ccd94df38/research/evidence/t51-area-production-amendment1-20261128.json">T51 kanıt dosyası <span aria-hidden="true">↗</span></a> <a href="https://github.com/ErayKulkizaga/CottonLensAI/blob/880f153bba28067ddaef2fbd20dbba6ccd94df38/research/crop_nowcast/t51_area_production.py">Hesaplama kodu <span aria-hidden="true">↗</span></a> <a href="https://github.com/ErayKulkizaga/CottonLensAI/blob/880f153bba28067ddaef2fbd20dbba6ccd94df38/research/evidence/t56-early-production-20261128.json">T56 kanıt dosyası <span aria-hidden="true">↗</span></a> <a href="https://github.com/ErayKulkizaga/CottonLensAI/blob/030555f887badbbef154cefc3982ab95276a9f0a/research/evidence/t49-forward-lock-2026-20261116.json">2026 kilidi <span aria-hidden="true">↗</span></a> <a href="https://github.com/ErayKulkizaga/CottonLensAI/blob/030555f887badbbef154cefc3982ab95276a9f0a/research/evidence/m1-anchoring-tx-20261116.json">Teksas mekanizması <span aria-hidden="true">↗</span></a></p>
   </details>
@@ -130,14 +130,14 @@
 <section class="shell section assessment" aria-labelledby="sinirlar-baslik">
   <div class="panel chart-card limits">
     <h2 id="sinirlar-baslik">Sonuçların sınırları</h2>
-    <p class="limits-summary">En güçlü sonuç Teksas’ta hasat edilecek alanı tahmin etmede. Bu düzeltme geçmiş verilerde Oklahoma ve Kansas’ta da doğrulandı. Toplam üretimde hata 5/5 rapor ayında daha düşük ama ön kayıtlı p &lt; 0,05 eşiği karşılanmadı. Vadeli fiyat testleri de eşiği geçmedi. 2026 tahminleri nihai verileri bekliyor.</p>
+    <p class="limits-summary">En güçlü sonuç Teksas’ta hasat edilecek alanı tahmin etmede; Teksas aynı zamanda ilişkinin keşfedildiği eyalet. Oklahoma ve Kansas’taki destek sınırda. Toplam üretimde hata her rapor ayında daha düşük ama ön kayıtlı p &lt; 0,05 eşiği karşılanmadı ve T56’nın kuru tarım ölçeklemesi kendi kuralını geçemedi. Vadeli fiyat testleri de eşiği geçmedi. 2026 tahminleri nihai verileri bekliyor.</p>
     <details class="result-details evidence-panel">
       <summary><span><strong>Üretim ve piyasa testleri</strong><small>Ön kayıtlı eşikler, tahmin aralıkları ve bağımsız eyaletler</small></span></summary>
     <dl class="scope-list">
-      <div><dt>Üretim</dt><dd>T56’da Ağustos–Ekim ABD üretim hatası %6,27’den %5,66’ya (p = 0,071), Teksas’ta %15,3’ten %13,3’e (p = 0,078) düştü. Ön kayıtlı eşik 0,05’ti. <a href="https://github.com/ErayKulkizaga/CottonLensAI/blob/880f153bba28067ddaef2fbd20dbba6ccd94df38/research/evidence/t56-early-production-20261128.json">T56 sonuçları ↗</a> T51 ve T53 de üretim eşiğini geçmedi (p = 0,135 ve p = 0,19). 2012 sonrasında Teksas’ta alan ve verim hatalarının korelasyonu −0,57, Aralık’ta −0,92. Bu desen düşük verimli tarlaların terk edilmesiyle uyumlu. T51’de alan kazancının %36’sı üretime yansıdı. <a href="https://github.com/ErayKulkizaga/CottonLensAI/blob/030555f887badbbef154cefc3982ab95276a9f0a/research/evidence/b2-area-yield-offset-20261117.json">B2 analizi ↗</a></dd></div>
+      <div><dt>Üretim</dt><dd>T56’da Ağustos–Ekim ABD üretim hatası %6,27’den %5,66’ya (p = 0,071), Teksas’ta %15,3’ten %13,3’e (p = 0,078) düştü. Ön kayıtlı eşik 0,05’ti. Kural ayrıca ölçeklemenin ölçeksiz alan düzeltmesinden iyi olmasını istiyordu; erken aylarda olmadı (Teksas %13,3’e karşı %13,0). <a href="https://github.com/ErayKulkizaga/CottonLensAI/blob/880f153bba28067ddaef2fbd20dbba6ccd94df38/research/evidence/t56-early-production-20261128.json">T56 sonuçları ↗</a> T51 ve T53 de üretim eşiğini geçmedi (p = 0,135 ve p = 0,19). 2012 sonrasında Teksas’ta alan ve verim hatalarının korelasyonu −0,57, Aralık’ta −0,92. Bu desen düşük verimli tarlaların terk edilmesiyle uyumlu. T51’de alan kazancının %36’sı üretime yansıdı. <a href="https://github.com/ErayKulkizaga/CottonLensAI/blob/030555f887badbbef154cefc3982ab95276a9f0a/research/evidence/b2-area-yield-offset-20261117.json">B2 analizi ↗</a></dd></div>
       <div><dt>Piyasa</dt><dd>T52 rapor günü fiyat yönü testinde eşik geçilmedi (p = 0,30). T55’te 2000–2009 arasında 30 olay. USDA revizyon yönü doğruluğu %67. Rapor günü fiyat yönü isabeti %53, ortalama işaretli getiri +%0,47, p = 0,082. Ön kayıtlı eşik geçilmedi. Kazancın yaklaşık yarısı 2003’ten geldi. <a href="https://github.com/ErayKulkizaga/CottonLensAI/blob/030555f887badbbef154cefc3982ab95276a9f0a/research/evidence/t55-market-2000-2009-20261117.json">T55 sonuçları ↗</a></dd></div>
       <div><dt>Kalibrasyon</dt><dd>Geçmişe bakmadan yapılan testte eski %80 ve %95 aralıklarının kapsaması %52 ve %79 idi. CAL1 ile %83 ve %93 oldu. %80 aralığının ortalama yarı genişliği yaklaşık ±%16. <a href="https://github.com/ErayKulkizaga/CottonLensAI/blob/030555f887badbbef154cefc3982ab95276a9f0a/research/evidence/cal1-intervals-20261117.json">CAL1 sonuçları ↗</a></dd></div>
-      <div><dt>Bağımsız eyaletler</dt><dd>Oklahoma ve Kansas’ta Eylül–Aralık alan düzeltmesi eşiği geçti (T49 ek-1, p = 0,045). Ayrı Ağustos testi eşiği geçmedi (T56, p = 0,333). 2026 kilitleri puanlama bekliyor. <a href="https://github.com/ErayKulkizaga/CottonLensAI/blob/880f153bba28067ddaef2fbd20dbba6ccd94df38/research/evidence/t49-anchoring-amendment1-20261128.json">T49 sonuçları ↗</a></dd></div>
+      <div><dt>Bağımsız eyaletler</dt><dd>Oklahoma ve Kansas’ta Eylül–Aralık alan düzeltmesi eşiği sınırda geçti: ilk koşu p = 0,056, sonuç sonrası ayrıştırma düzeltmesiyle 0,045 (T49 ek-1), 3 gün erken kesimde 0,050. Ayrı Ağustos testi eşiği geçmedi (T56, p = 0,333). 2026 kilitleri puanlama bekliyor. <a href="https://github.com/ErayKulkizaga/CottonLensAI/blob/880f153bba28067ddaef2fbd20dbba6ccd94df38/research/evidence/t49-anchoring-amendment1-20261128.json">T49 sonuçları ↗</a></dd></div>
     </dl>
     </details>
   </div>
@@ -162,7 +162,7 @@
 <footer class="shell footer audit-line">
   <div class="audit-copy">
     <h2>Bağımsız doğrulanabilir</h2>
-    <p>Kaynak kod ve araştırma sonuçlarının kanıt dosyaları GitHub’da herkese açık. Kod ve belgeler MIT lisanslı.</p>
+    <p>Kaynak kod ve araştırma sonuçlarının kanıt dosyaları GitHub’da herkese açık. Ön kayıtlar GitHub sunucu zaman damgalarıyla sonuçlardan önce kaydedildi; depo 17 Kasım 2026’da kamuya açıldı. Kod ve belgeler MIT lisanslı.</p>
     <p>Depoyu klonlayıp kamu kaynaklarından gelen gerekli girdileri <code>output/</code> altında hazırladıktan sonra <code>python research/reproduce.py</code> komutunu çalıştırabilirsiniz. Kayıtlı çalıştırmada <strong>13/13 ana sonuç</strong> kanıt dosyalarıyla eşleşti. Birleşik kör test, iki dönemin kayıtlı sonuçlarını kullanır. Son CI çalıştırmasında araştırma testlerinin 410’u geçti, 3’ü atlandı.</p>
     <p>Araştırma verileri USDA ve diğer kamu kaynaklarından geliyor. ICE ve Yahoo fiyat verisinin depodaki kapsamı türetilmiş istatistikler ve kısa denetim alıntılarıyla sınırlı. Açılış öncesinde tüm Git geçmişi tarandı. GitHub gizli bilgi taramasında 0 uyarı bildirildi.</p>
   </div>
