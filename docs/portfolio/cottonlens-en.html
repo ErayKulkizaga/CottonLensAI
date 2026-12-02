@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101113">
+  <meta name="description" content="Plain-language summary: does USDA's in-season Texas cotton harvested-area forecast adjust too slowly to drought? A preregistered test.">
+  <title>CottonLensAI | Plain-language summary</title>
+  <style>
+    @font-face { font-family: "DM Sans"; src: url("dm-sans-latin.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+    :root { color-scheme: dark; --paper: #101113; --surface: #17191d; --ink: #f5f6f6; --muted: #a7adb8; --green: #4dff38; --line: #30353b; --font: "DM Sans", system-ui, sans-serif; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 var(--font); }
+    main { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    h1 { font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.08; letter-spacing: -.04em; margin: 0 0 1.25rem; }
+    h2 { font-size: 1.3rem; letter-spacing: -.02em; margin: 2.5rem 0 .6rem; }
+    p, ul { margin: 0 0 1rem; }
+    ul { padding-left: 1.2rem; }
+    li { margin-bottom: .5rem; }
+    a { color: var(--green); text-underline-offset: 3px; }
+    .lead { font-size: 1.15rem; color: var(--ink); }
+    .small { color: var(--muted); font-size: .95rem; }
+    .result { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+    .result strong { color: var(--green); font-size: 1.6rem; letter-spacing: -.03em; }
+    nav { font-size: .95rem; margin-bottom: 2rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+<main>
+  <nav><a href="./">CottonLensAI</a><a href="./" hreflang="tr">Türkçe sürüm</a></nav>
+
+  <h1>Does USDA's Texas cotton area forecast react too slowly to drought?</h1>
+  <p class="lead">Each fall, USDA forecasts how many Texas cotton acres will actually be harvested. In dry years many planted acres are abandoned. This page asks one question: does USDA's in-season forecast adjust to that drought signal too slowly, and can a simple, public-data correction do better?</p>
+
+  <div class="result">
+    <p><strong>14.6% &rarr; 8.0%</strong><br>Average error of the Texas harvested-area forecast, Sept&ndash;Dec reports, 2008&ndash;2025: USDA's forecast vs. USDA's forecast plus one correction.</p>
+    <p class="small" style="margin:0">Texas is where I first noticed the pattern, so this is a real-time demonstration, not independent proof.</p>
+  </div>
+
+  <h2>What I did</h2>
+  <ul>
+    <li>Took USDA's own published forecasts of harvested cotton area for each year and report month.</li>
+    <li>Added one adjustment, using a single public number: the share of the Texas cotton crop that USDA's weekly Crop Progress report rates "poor" or "very poor".</li>
+    <li>The adjustment is fitted only on earlier years, so each forecast uses only what was known at the time.</li>
+    <li>Compared both forecasts with the final harvested area that USDA later published.</li>
+  </ul>
+
+  <h2>What I found</h2>
+  <ul>
+    <li><strong>Texas:</strong> the error falls from 14.6% to 8.0% (p = 0.0003). USDA leaves the Texas area unchanged from November to December, so those two months are not independent of each other.</li>
+    <li><strong>Oklahoma and Kansas</strong> (not used to find the pattern): the correction is better, but only borderline (p = 0.045; it was 0.056 before a documented parsing fix).</li>
+    <li><strong>Production:</strong> the correction gives lower error in every report month, but the gain is not statistically significant (pooled p about 0.07&ndash;0.08).</li>
+    <li><strong>One idea failed its own test:</strong> a preregistered extra step (scaling by yield) did not pass its rule. It is reported, not hidden.</li>
+  </ul>
+
+  <h2>Why trust the process</h2>
+  <ul>
+    <li>Every test was written down before it was run. The GitHub server timestamps show the order. The repository became public on 17 November 2026.</li>
+    <li>Failures and weak points are listed in a separate audit written before I contacted anyone.</li>
+    <li>2026 forecasts are locked in advance and will be scored against USDA's final numbers in May 2027.</li>
+    <li>An AI coding assistant wrote and ran most of the code under my direction.</li>
+  </ul>
+
+  <h2>What I would like to know</h2>
+  <p>Is this already known or explained by the literature on information rigidity in USDA forecasts, and what is the weakest point in the design?</p>
+
+  <h2>Read more</h2>
+  <ul>
+    <li><a href="https://github.com/ErayKulkizaga/CottonLensAI/blob/main/docs/AUDIT_PRE_OUTREACH_20261201.md">Audit: the limits of this result</a></li>
+    <li><a href="https://github.com/ErayKulkizaga/CottonLensAI/blob/main/docs/paper/WORKING_PAPER.md">Working paper draft</a> (technical)</li>
+    <li><a href="https://github.com/ErayKulkizaga/CottonLensAI">Code and evidence</a></li>
+  </ul>
+  <p class="small">Eray Kulkizaga, independent researcher, T&uuml;rkiye. This is a working draft, not a peer-reviewed result.</p>
+</main>
+</body>
+</html>
