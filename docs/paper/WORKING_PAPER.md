@@ -4,6 +4,9 @@
 
 > Draft for review. Every number below is reproduced from committed evidence files; see the reproducibility section. AI coding tools (OpenAI Codex, Anthropic Claude) wrote and ran most of the code under the author's direction; all decisions about scope, unsealing and publication were the author's.
 
+## Summary in plain language
+Each fall USDA forecasts how many Texas cotton acres will be harvested; in drought years many planted acres are abandoned. I test whether USDA's in-season forecast adjusts too slowly to a public drought signal (the share of the crop rated poor or very poor in USDA's weekly Crop Progress report). Adding one correction, fitted only on past years, cut the average Texas forecast error from 14.6% to 8.0% (2008-2025, Sep-Dec reports). Texas is where I found the pattern, so this is a real-time demonstration, not independent proof. In Oklahoma and Kansas the result is only borderline (p = 0.045), and production gains are not statistically significant. All tests were preregistered, failures are reported, and 2026 forecasts are locked for scoring in May 2027. The technical abstract follows.
+
 ## Abstract
 USDA's monthly Crop Production forecasts are the benchmark for the US cotton market. Earlier work found that their revisions are positively correlated ("smoothing"), but that adjusting for it gives weak and unstable gains. We re-test that finding under a leakage-controlled protocol, with pass rules time-stamped on GitHub's servers before the data that tests them was scored (the repository was made public on 17 November 2026) and with USDA forecasts recovered for seasons never used in development (1985–2011, partly by OCR of scanned reports).
 
